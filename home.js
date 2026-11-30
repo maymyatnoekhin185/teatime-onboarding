@@ -225,6 +225,7 @@ function slideMarkup(m, i, f) {
       <p class="glass-pill right" data-count>1 / ${n}</p>
       ${m.kind === "bulk" ? `
       <div class="stories" aria-label="Memories made from this moment">
+        ${typeof seasonOn === "function" && seasonOn() ? `<button class="story-btn" type="button" data-story="g4"><span class="story-ring story-ring-xmas"><img src="assets/photo-dinner.png" alt=""></span><span class="story-label">Christmas</span></button>` : ""}
         <button class="story-btn" type="button" data-story="g2"><span class="story-ring"><img src="assets/story-cover-timeline.png" alt=""></span><span class="story-label">Timeline</span></button>
         <button class="story-btn" type="button" data-story="g3"><span class="story-ring"><img src="assets/story-cover-place.png" alt=""></span><span class="story-label">Daylesford</span></button>
       </div>` : ""}

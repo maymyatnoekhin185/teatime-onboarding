@@ -154,3 +154,43 @@ which entry comes first · app not installed after the scan · are bulk moments 
 
 ### Asset note
 The eight photos are the original Figma exports (~2 MB each, ~16 MB total). Fine for review; they need compressing before real users load them on mobile data.
+
+## Christmas season (proposal, 30 Nov — for the client to review)
+
+A light seasonal layer, like Google's: the app looks the same, with one festive touch that's easy to ignore. Nothing here changes a flow.
+
+### Who gets what
+| | Everyone | TeaTime Family (subscribers) |
+|---|---|---|
+| Fairy lights and a short sparkle on Home | ✓ | ✓ |
+| Festive logo mark on Home | ✓ | ✓ |
+| Star burst on "Shared" | ✓ | ✓ |
+| "Christmas 2026" Memory | ✓ | ✓ |
+| Christmas app icon (4 to choose from) | — | ✓ |
+| Christmas theme (gold and deep green beside violet → pink) | — | ✓ |
+
+### Two looks to compare
+- **Warm (Australian summer), recommended:** gold, pink and violet fairy lights; gold sparkles drifting down.
+- **Snow:** white and ice-blue lights; soft snowflakes falling.
+
+### Behaviour
+- **When:** the real app turns it on by itself from 1 December and off after 6 January. No setting to find. This build keeps it **off** until a reviewer picks a look, so other reviews aren't affected.
+- **Home:** a string of fairy lights along the top (the header moves down to make room, so nothing is covered). The sparkles or snow fall once, for about 10 seconds, each time Home opens, then stop. The lights twinkle slowly (never more than about once every 2 seconds). Nothing is tappable and nothing covers a button or caption.
+- **Shared (a photo is sent to the TV):** gold stars burst out from the tick once.
+- **Christmas 2026 Memory:** an Event Memory made from the family's Christmas Day and Boxing Day photos. In the real app it arrives quietly on 26 December (no pop-up), on Profile → Memories and beside the bulk moment on Home. Here it shows whenever a look is on.
+- **App icon and theme** (Profile → "Christmas app icon and theme"):
+  - Choosing an icon as a subscriber: the phone shows its own message ("You have changed the icon for “TeaTime”"). Apps can't hide it, so it's drawn here too. The icon also shows on TeaTime's notifications.
+  - Choosing a Christmas icon or the theme without a subscription: opens the paywall (F4) with "Unlock the Christmas icon and theme". Subscribing comes back to the picker.
+  - The theme only applies while the season is on. After 6 January the app goes back to the classic look. The icon stays until the person changes it (the phone owns it).
+- **Reduce motion** (phone setting): the lights stay lit without twinkling, and there are no sparkles, snow or burst.
+- **Wording:** neutral. "Christmas" names the Memory and the icons; no religious copy. Families who don't celebrate see only lights and a sparkle.
+- **TV:** TV Home and ambient mode get the same lights and slow sparkles. That lives in the TV repo.
+
+### Logo ideas (built from the TeaTime emblem)
+1. **Star:** the small dot becomes a gold star (used as the festive mark for everyone).
+2. **Santa hat:** a small hat on the top petal.
+3. **Holly:** two leaves and red berries at the base.
+4. **Bauble:** the emblem inside a bauble on deep green.
+
+### Review links
+`#xmas-summer` (warm look) · `#xmas-snow` · `#xmas-off` · `#app-icon` · `#g4` (Christmas Memory) · `#xmas-shared` (Shared with the star burst). The first three fill in "uploaded everything, TV on" if nothing is set up yet.

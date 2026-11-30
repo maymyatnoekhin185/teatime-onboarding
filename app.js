@@ -606,14 +606,14 @@ function initStoryPlayer() {
   tap.addEventListener("pointercancel", () => { clearTimeout(holdTimer); if (held) storyPause(false); });
   tap.addEventListener("contextmenu", (e) => e.preventDefault()); // long-press is pause, not a menu
   document.addEventListener("keydown", (e) => {
-    if (!/^#g[23]$/.test(location.hash)) return;
+    if (!/^#g[2-4]$/.test(location.hash)) return;
     if (e.key === "ArrowRight") storyGoTo(story.i + 1);
     else if (e.key === "ArrowLeft") storyGoTo(story.i - 1);
     else if (e.key === " ") { e.preventDefault(); storyPause(!story.paused); }
   });
   // Switching away from the app pauses the story; coming back carries on.
   document.addEventListener("visibilitychange", () => {
-    if (/^#g[23]$/.test(location.hash)) storyPause(document.hidden);
+    if (/^#g[2-4]$/.test(location.hash)) storyPause(document.hidden);
   });
 }
 
@@ -853,7 +853,7 @@ const NEW_ENTER = {
     screen.querySelector("[data-last-free]").hidden = !(needsPaywall() && !lockedCount());
   },
   story(route) {
-    story.id = route === "g3" ? "g3" : "g2";
+    story.id = STORIES[route] ? route : "g2";
     story.i = 0;
     story.remaining = STORY_MS;
     story.paused = false;
@@ -1057,7 +1057,7 @@ document.addEventListener("keydown", (e) => {
   const menu = device.querySelector("[data-group-menu]:not([hidden]), [data-tv-menu]:not([hidden])");
   if (menu) { menu.hidden = true; device.querySelector("[data-tv-chip]")?.setAttribute("aria-expanded", "false"); return; }
   if (/^#(home-connect|home-sent|home-approve|families-add)$/.test(location.hash)) go(SECTION_OF[location.hash.slice(1)], { replace: true });
-  if (/^#g[23]$/.test(location.hash)) closeStory();
+  if (/^#g[2-4]$/.test(location.hash)) closeStory();
 });
 
 buildGrids();
@@ -1071,4 +1071,5 @@ initTabForms();
 initStoryPlayer();
 initSheetSwipe();
 window.addEventListener("hashchange", render);
-render();
+// Run once every deferred script (season.js too) has loaded.
+document.addEventListener("DOMContentLoaded", render);

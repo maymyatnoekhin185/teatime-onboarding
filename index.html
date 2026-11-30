@@ -9,8 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="season.css">
   <script src="home.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="season.js" defer></script>
 </head>
 <body data-route="tv">
 
@@ -33,6 +35,13 @@
     <a href="#p-care-pending">Care community, waiting to confirm</a>
     <a href="#p-paywall">3 free uploads used</a>
     <a href="#p-locked">4th upload, locked moment</a>
+    <p class="flow-nav-group">Christmas (proposal)</p>
+    <a href="#xmas-summer">Warm Australian look</a>
+    <a href="#xmas-snow">Snow look</a>
+    <a href="#xmas-off">Christmas off</a>
+    <a href="#xmas-shared">Shared, with the star burst</a>
+    <a href="#g4">Christmas 2026 Memory</a>
+    <a href="#app-icon">App icon and theme</a>
     <p class="flow-nav-group">App</p>
     <a href="#home">Home</a>
     <a href="#families">Families</a>
@@ -504,6 +513,7 @@
             <div class="plan-head"><span class="plan-name">TeaTime Family</span><span class="plan-chip">Monthly</span></div>
             <p class="plan-price">$—.— / month</p>
             <ul class="plan-benefits">
+              <li data-season-only hidden>Christmas app icon and theme</li>
               <li>Unlimited uploads — bulk and one-off</li>
               <li>Plays on every TV in the family</li>
               <li>Covers everyone in the family, not just you</li>
@@ -857,6 +867,7 @@
       </div>
       <div class="home-header">
         <div class="home-title-row">
+          <span class="season-mark" data-season-mark aria-hidden="true" hidden></span>
           <h1 id="home-title" class="home-title" tabindex="-1" data-home-title>Your moments</h1>
           <button type="button" aria-label="Switch family" aria-haspopup="menu" aria-expanded="false" data-group-toggle><img src="assets/icon-chevron-down.svg" alt=""></button>
         </div>
@@ -1113,13 +1124,19 @@
             <span class="profile-ring"><span class="profile-avatar" data-profile-avatar></span><button class="edit-badge" type="button" aria-label="Edit profile photo" data-todo="Editing your photo"><img src="assets/icon-pencil-dark.svg" alt="" width="14" height="14"></button></span>
             <span class="profile-name-block"><span class="profile-name" data-profile-name></span><span class="row-sub">Member since Nov 2026</span></span>
           </div>
+          <button class="season-card" type="button" data-go="app-icon" data-season-only hidden>
+            <span class="season-card-icon" data-season-card-icon aria-hidden="true"></span>
+            <span class="season-card-text"><span class="season-card-title">Christmas app icon and theme</span><span class="row-sub" data-season-card-sub>Included with TeaTime Family</span></span>
+            <img src="assets/icon-chevron-right.svg" alt="" width="20" height="20">
+          </button>
           <div class="profile-section">
             <p class="section-head">Your families <span class="count-pill" data-profile-families-count>0</span></p>
             <div class="family-chips" data-profile-families></div>
           </div>
           <div class="profile-section" data-profile-stories>
-            <p class="section-head">Memories <span class="count-pill">2</span></p>
+            <p class="section-head">Memories <span class="count-pill" data-memories-count>2</span></p>
             <div class="highlights">
+              <button class="highlight" type="button" data-story="g4" data-season-only hidden><span class="story-ring story-ring-lg story-ring-xmas"><img src="assets/photo-dinner.png" alt=""></span><span>Christmas</span></button>
               <button class="highlight" type="button" data-story="g2"><span class="story-ring story-ring-lg"><img src="assets/story-cover-timeline.png" alt=""></span><span>Timeline</span></button>
               <button class="highlight" type="button" data-story="g3"><span class="story-ring story-ring-lg"><img src="assets/story-cover-place.png" alt=""></span><span>Daylesford</span></button>
             </div>
@@ -1153,6 +1170,33 @@
           <p class="link-row" data-last-free hidden><span>That was your last free upload. New ones arrive locked.</span><button type="button" data-go="f4">See plans</button></p>
           <button class="btn btn-primary" type="button" data-shared-done>Done</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Christmas (proposal): app icon and theme -->
+    <section class="screen" data-screen="app-icon" hidden aria-labelledby="app-icon-title">
+      <div class="glow top"><img src="assets/glow-top.svg" alt=""></div>
+      <div class="glow bottom"><img src="assets/glow-bottom.svg" alt=""></div>
+      <div class="content">
+        <div class="top-bar">
+          <button class="top-bar-back" type="button" data-go="profile" aria-label="Back"><img src="assets/icon-chevron-left.svg" alt="" width="24" height="24"></button>
+          <h1 id="app-icon-title" class="top-bar-title" tabindex="-1">App icon and theme</h1>
+          <span class="top-bar-end"></span>
+        </div>
+        <div class="body body-scroll season-body">
+          <p class="section-head">App icon</p>
+          <div class="icon-grid" role="radiogroup" aria-label="App icon" data-icon-grid></div>
+          <p class="hint">Your phone confirms the change. The Christmas icons stay until you switch back.</p>
+          <p class="section-head">Theme</p>
+          <div class="theme-cards" role="radiogroup" aria-label="Theme" data-theme-cards></div>
+          <p class="hint">The Christmas theme goes back to classic after 6 January.</p>
+          <p class="season-plan" data-season-plan hidden><span class="lock-icon is-small" aria-hidden="true"></span><span>Christmas icons and the theme come with TeaTime Family.</span></p>
+        </div>
+      </div>
+      <div class="scrim" data-icon-alert hidden></div>
+      <div class="system-alert" role="alertdialog" aria-labelledby="icon-alert-title" data-icon-alert hidden>
+        <div class="system-alert-text"><h2 id="icon-alert-title" class="icon-alert-title">You have changed the icon for “TeaTime”.</h2></div>
+        <button type="button" class="strong" data-icon-alert-ok>OK</button>
       </div>
     </section>
 

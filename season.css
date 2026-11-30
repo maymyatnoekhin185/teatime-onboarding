@@ -1,0 +1,129 @@
+/* Christmas season (proposal, 30 Nov). Only applies while body[data-season] is set (see season.js and UX.md). */
+:root {
+  --xmas-gold: #f2b53b;   /* the gold already in the TeaTime emblem */
+  --xmas-green: #12402f;
+}
+
+/* ---------- Home: fairy lights, festive mark, falling sparkles / snow ---------- */
+.season-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.season-lights { position: absolute; left: 0; top: calc(var(--top) + 2px); width: 100%; height: 44px; overflow: visible; }
+.season-lights .bulb ellipse { filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor); animation: bulb-twinkle 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.45s); }
+@keyframes bulb-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* The header moves down so the lights cover nothing. */
+body[data-season] .home-header { padding-top: 46px; }
+.season-mark { display: block; width: 28px; height: 28px; flex-shrink: 0; }
+.season-mark svg { width: 100%; height: 100%; display: block; }
+
+.season-fall { position: absolute; inset: 0; }
+.season-fall .fall {
+  position: absolute; top: -24px;
+  width: var(--size); height: var(--size);
+  opacity: 0;
+  animation: fall var(--dur) linear var(--delay) 1 both;
+}
+.season-fall.is-summer .fall {
+  background: var(--xmas-gold);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 4px rgba(242, 181, 59, .9));
+}
+.season-fall.is-snow .fall { border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .8); }
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  10% { opacity: .9; }
+  50% { transform: translate(var(--sway), 48vh) rotate(160deg); }
+  85% { opacity: .8; }
+  100% { opacity: 0; transform: translate(0, 96vh) rotate(320deg); }
+}
+@media (min-width: 600px) {
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+    10% { opacity: .9; }
+    50% { transform: translate(var(--sway), 400px) rotate(160deg); }
+    85% { opacity: .8; }
+    100% { opacity: 0; transform: translate(0, 800px) rotate(320deg); }
+  }
+}
+
+/* ---------- Shared: a star burst out of the tick ---------- */
+.season-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.season-burst > span {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px;
+  opacity: 0;
+  animation: burst 1.1s cubic-bezier(.15, .8, .3, 1) var(--delay) 1 both;
+}
+.season-burst svg { width: 100%; height: 100%; display: block; fill: var(--xmas-gold); filter: drop-shadow(0 0 5px rgba(242, 181, 59, .8)); }
+.season-burst.is-snow svg { fill: #fff; filter: drop-shadow(0 0 5px rgba(255, 255, 255, .8)); }
+@keyframes burst {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.3); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(var(--s)); }
+}
+body[data-season] .shared-check { box-shadow: 0 0 0 4px rgba(242, 181, 59, .35); }
+
+/* ---------- Christmas Memory ring ---------- */
+.story-ring-xmas { background: linear-gradient(135deg, var(--xmas-gold), #ec4899); }
+
+/* ---------- Profile: the way into the icon picker ---------- */
+.season-card {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 16px; padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(242, 181, 59, .14), rgba(236, 72, 153, .12));
+  border: 1px solid rgba(242, 181, 59, .3);
+  text-align: left;
+}
+.season-card-icon { width: 44px; height: 44px; flex-shrink: 0; }
+.season-card-icon svg { width: 100%; height: 100%; display: block; }
+.season-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.season-card-title { font: 600 15px/20px var(--font-title); }
+
+/* ---------- App icon and theme ---------- */
+.season-body { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.season-body .section-head { margin-top: 8px; }
+.icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; }
+.icon-choice { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px; border-radius: 16px; }
+.icon-choice[aria-checked="true"] { background: rgba(255, 255, 255, .08); }
+.icon-tile { position: relative; width: 68px; height: 68px; border-radius: 16px; }
+.icon-tile svg { width: 100%; height: 100%; display: block; border-radius: 16px; }
+.icon-choice[aria-checked="true"] .icon-tile { box-shadow: 0 0 0 2px var(--tt-bg-app), 0 0 0 4px #ec4899; }
+.icon-lock { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; background: #2c2c2e; border: 2px solid var(--tt-bg-app); }
+.icon-name { font: 500 13px/16px var(--font-body); color: rgba(255, 255, 255, .9); }
+.theme-cards { display: flex; flex-direction: column; gap: 10px; }
+.theme-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); text-align: left; }
+.theme-card[aria-checked="true"] { border-color: #ec4899; background: rgba(236, 72, 153, .1); }
+.theme-swatch { display: flex; }
+.theme-swatch span { width: 26px; height: 26px; border-radius: 13px; border: 2px solid var(--tt-bg-app); }
+.theme-swatch span + span { margin-left: -8px; }
+.theme-card.is-classic .theme-swatch span:nth-child(1) { background: #8a3ffc; }
+.theme-card.is-classic .theme-swatch span:nth-child(2) { background: #ec4899; }
+.theme-card.is-classic .theme-swatch span:nth-child(3) { background: #0e0c12; border-color: rgba(255, 255, 255, .3); }
+.theme-card.is-xmas .theme-swatch span:nth-child(1) { background: var(--xmas-gold); }
+.theme-card.is-xmas .theme-swatch span:nth-child(2) { background: #1f7a4d; }
+.theme-card.is-xmas .theme-swatch span:nth-child(3) { background: #ec4899; }
+.theme-text { display: flex; flex-direction: column; gap: 2px; }
+.theme-name { display: flex; align-items: center; gap: 6px; font: 600 15px/20px var(--font-title); }
+.season-plan { display: flex; align-items: center; gap: 8px; font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .7); }
+.icon-alert-title { margin: 0; font-size: 17px; font-weight: 600; line-height: 22px; }
+.push-icon.is-custom { background: none; padding: 0; overflow: hidden; }
+.push-icon.is-custom svg { width: 38px; height: 38px; display: block; }
+
+/* ---------- Christmas theme (subscribers, only while the season is on) ---------- */
+body[data-theme="xmas"] .glow img { display: none; }
+body[data-theme="xmas"] .glow.top { background: radial-gradient(circle, rgba(242, 181, 59, .55), transparent 62%); }
+body[data-theme="xmas"] .glow.bottom { background: radial-gradient(circle, rgba(31, 122, 77, .75), transparent 62%); }
+body[data-theme="xmas"] .nav-share { box-shadow: 0 0 0 2px var(--xmas-gold), 0 0 14px rgba(242, 181, 59, .45); }
+body[data-theme="xmas"] .nav-item[aria-current="page"]::after { background: var(--xmas-gold); }
+body[data-theme="xmas"] .count-pill { background: rgba(242, 181, 59, .2); color: #ffe2a3; }
+
+/* ---------- Less motion: lights stay on, nothing falls or bursts ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .season-lights .bulb ellipse { animation: none; opacity: 1; }
+  .season-fall, .season-burst { display: none; }
+}
+
+/* Three Memories beside the bulk moment: a slightly smaller column so it clears the like / comment rail. */
+body[data-season] .stories { gap: 8px; }
+body[data-season] .stories .story-ring { width: 46px; height: 46px; }
+body[data-season] .stories .story-ring img { width: 40px; height: 40px; border-radius: 20px; }
+body[data-season] .stories .story-btn { gap: 4px; }
