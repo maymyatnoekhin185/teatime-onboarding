@@ -210,5 +210,7 @@ The picker shows Classic, then three groups.
 3. **Holly:** holly and berries by the dot.
 4. **Bauble:** deep green with two baubles hanging from the top.
 
+**Earlier version (for choosing, 1 Dec):** the picker also shows the previous version of all 14 icons under "Earlier version · festive / modern / playful". In that version each icon sized and placed the logo its own way, and it had the Petal tree and the Snow globe. Once the client picks, the ones not kept come out. Choosing one shows "(earlier)" after its name on the Profile card.
+
 ### Review links
 `#xmas-summer` (warm look) · `#xmas-snow` · `#xmas-off` · `#app-icon` · `#g4` (Christmas Memory) · `#xmas-shared` (Shared with the star burst). The first three fill in "uploaded everything, TV on" if nothing is set up yet.
