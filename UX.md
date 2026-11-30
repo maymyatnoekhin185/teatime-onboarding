@@ -188,10 +188,10 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 ### Christmas app icons (built from the TeaTime emblem)
 The picker shows Classic, then three groups.
 
-**Festive** (30 Nov, from the client's reference pictures): dressed-up 3D shapes, like the seasonal versions of big social apps.
-1. **Santa ball:** a glossy 3D ball in the brand gradient with the emblem in white, wearing a Santa hat.
-2. **Reindeer:** the same ball in a knitted red beanie, with antlers and ears.
-3. **Bow bauble:** a glossy bauble with a gold cap, a red bow and holly berries, on a dark tile.
+**Festive** (30 Nov, from the client's reference pictures): decorations around the logo, like the seasonal versions of big social apps. The TeaTime logo always keeps its own petal shape (never put inside a circle or ball).
+1. **Santa:** a fluffy Santa hat on the top petal, soft shadow below.
+2. **Reindeer:** antlers and ears tucked behind the petals.
+3. **Ornament:** the logo hangs like a decoration from a gold string, with a gold cap, a red bow and holly berries.
 4. **Pine garland:** the classic white TeaTime tile framed by pine branches, pine cones and gold sparkles on deep red.
 
 **Modern** (1 Dec): bolder, darker tiles that use the emblem's petals and gradient.
