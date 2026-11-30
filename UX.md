@@ -165,7 +165,7 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 | Fairy lights and a short sparkle on Home | ✓ | ✓ |
 | Star burst on "Shared" | ✓ | ✓ |
 | "Christmas 2026" Memory | ✓ | ✓ |
-| Christmas app icon (14 to choose from: 4 festive, 6 modern, 4 playful) | — | ✓ |
+| Christmas app icon (14 to choose from: 4 festive, 6 modern, 4 playful; logo always in the real icon's layout) | — | ✓ |
 | Christmas theme (gold and deep green beside violet → pink) | — | ✓ |
 
 ### Two looks to compare
@@ -185,28 +185,30 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 - **Wording:** neutral. "Christmas" names the Memory and the icons; no religious copy. Families who don't celebrate see only lights and a sparkle.
 - **TV:** TV Home and ambient mode get the same lights and slow sparkles. That lives in the TV repo.
 
-### Christmas app icons (built from the TeaTime emblem)
+### Christmas app icons (built from the TeaTime logo)
+**Layout rule (1 Dec):** every icon keeps the logo exactly where the real TeaTime app icon has it: same size, same place, same colours (petals from 11 to 104 across and 16 to 101 down on a 120 tile). The logo is never shrunk, recoloured (except Gold) or put inside another shape. Decorations only use the free corners and edges around it, and may tuck behind the petals. A white backing under the see-through petals keeps the logo's colours true on dark or coloured tiles.
+
 The picker shows Classic, then three groups.
 
-**Festive** (30 Nov, from the client's reference pictures): decorations around the logo, like the seasonal versions of big social apps. The TeaTime logo always keeps its own petal shape (never put inside a circle or ball).
-1. **Santa:** a fluffy Santa hat on the top petal, soft shadow below.
-2. **Reindeer:** antlers and ears tucked behind the petals.
-3. **Ornament:** the logo hangs like a decoration from a gold string, with a gold cap, a red bow and holly berries.
-4. **Pine garland:** the classic white TeaTime tile framed by pine branches, pine cones and gold sparkles on deep red.
+**Festive** (from the client's reference pictures):
+1. **Santa:** a fluffy Santa hat on the right petal.
+2. **Reindeer:** antlers and ears behind the petals.
+3. **Ornament:** dark plum tile; the logo hangs from a gold string with a gold cap, a small red bow and holly by the dot.
+4. **Pine garland:** deep red tile, pine branches and cones in the corners, gold sparkles.
 
-**Modern** (1 Dec): bolder, darker tiles that use the emblem's petals and gradient.
-1. **Midnight:** the emblem glowing on a deep violet night sky with small stars.
-2. **Gold:** the emblem in gold on deep green.
-3. **Petal wreath:** twelve petals in the brand gradient form a wreath around a gold star.
-4. **Petal tree:** three soft petal tiers make a tree, with a gold star on top.
-5. **Gift:** a violet-to-pink present with a gold ribbon; the emblem is the bow.
-6. **Snow globe:** the emblem inside a snow globe.
+**Modern:**
+1. **Midnight:** deep violet night sky, soft glow and stars.
+2. **Gold:** the logo in gold on deep green.
+3. **Petal wreath:** a ring of brand-gradient petals around the logo on a dark tile.
+4. **Fairy lights:** strings of lights across the top and bottom of a dark tile (replaces the Petal tree, which had no room once the logo is full size).
+5. **Gift:** violet-to-pink wrapping with a gold ribbon and bow.
+6. **Snowfall:** pale blue, falling snow and a snowdrift along the bottom (replaces the Snow globe, for the same reason).
 
-**Playful** (first round, kept for comparison):
-1. **Star:** the small dot becomes a gold star.
-2. **Santa hat:** a small hat on the top petal.
-3. **Holly:** two leaves and red berries at the base.
-4. **Bauble:** the emblem inside a bauble on deep green.
+**Playful:**
+1. **Star:** a gold star in the top-right corner.
+2. **Santa hat:** a small hat on the left petal.
+3. **Holly:** holly and berries by the dot.
+4. **Bauble:** deep green with two baubles hanging from the top.
 
 ### Review links
 `#xmas-summer` (warm look) · `#xmas-snow` · `#xmas-off` · `#app-icon` · `#g4` (Christmas Memory) · `#xmas-shared` (Shared with the star burst). The first three fill in "uploaded everything, TV on" if nothing is set up yet.
