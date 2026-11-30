@@ -6,14 +6,11 @@
 
 /* ---------- Home: fairy lights, festive mark, falling sparkles / snow ---------- */
 .season-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.season-lights { position: absolute; left: 0; top: calc(var(--top) + 2px); width: 100%; height: 44px; overflow: visible; }
-.season-lights .bulb ellipse { filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor); animation: bulb-twinkle 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.45s); }
+.season-lights { position: absolute; left: 0; top: var(--top); width: 100%; height: auto; overflow: visible; }
+.season-lights .bulb ellipse { filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 5px currentColor); animation: bulb-twinkle 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.45s); }
 @keyframes bulb-twinkle { from { opacity: .55; } to { opacity: 1; } }
 
-/* The header moves down so the lights cover nothing. */
-body[data-season] .home-header { padding-top: 46px; }
-.season-mark { display: block; width: 28px; height: 28px; flex-shrink: 0; }
-.season-mark svg { width: 100%; height: 100%; display: block; }
+/* The thin string sits in the gap above the title: Home's layout doesn't move. */
 
 .season-fall { position: absolute; inset: 0; }
 .season-fall .fall {

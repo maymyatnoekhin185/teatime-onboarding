@@ -80,8 +80,6 @@ const ICONS = {
 };
 const CHRISTMAS_ICONS = ["star", "hat", "holly", "bauble"];
 const iconSvg = (key, label = "") => `<svg viewBox="0 0 120 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} xmlns="http://www.w3.org/2000/svg">${(ICONS[key] || ICONS.classic).art()}</svg>`;
-// The festive mark for everyone on Home: the Star emblem on its own, no tile.
-const festiveMark = () => `<svg viewBox="0 0 108 108" aria-hidden="true">${emblem({ dot: false })}<path d="${starPath(89, 71, 15, 6.5)}" fill="#F2B53B"/></svg>`;
 
 /* ---------- Fairy lights and falling sparkles / snow ---------- */
 
@@ -90,21 +88,22 @@ const BULBS = {
   snow: ["#F4FBFF", "#9FD3FF", "#F2B53B", "#C9B3FF"],
 };
 
-// Two swags of wire across the top, a bulb every so often, hanging just below the wire.
+// A thin string with two swags across the top, small bulbs hanging just below the wire.
+// It fits the gap above the title, so nothing on Home moves.
 function lightsSvg(look) {
   const W = 375, colours = BULBS[look] || BULBS.summer;
-  const swags = [[0, 6, 94, 30, 188, 8], [188, 8, 282, 30, 375, 6]];
+  const swags = [[0, 2, 94, 16, 188, 3], [188, 3, 282, 16, 375, 2]];
   const q = (p0, c, p1, t) => (1 - t) ** 2 * p0 + 2 * (1 - t) * t * c + t * t * p1;
   let bulbs = "", n = 0;
   swags.forEach(([x0, y0, cx, cy, x1, y1]) => {
-    [0.1, 0.27, 0.44, 0.61, 0.78, 0.95].forEach((t) => {
+    [0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93].forEach((t) => {
       const x = q(x0, cx, x1, t), y = q(y0, cy, y1, t);
       const c = colours[n % colours.length];
-      bulbs += `<g class="bulb" style="--i:${n}"><rect x="${(x - 2).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="4" height="4" rx="1" fill="#3b3346"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 7).toFixed(1)}" rx="4" ry="5.5" fill="${c}" style="color:${c}"/></g>`;
+      bulbs += `<g class="bulb" style="--i:${n}"><rect x="${(x - 1.4).toFixed(1)}" y="${(y - .6).toFixed(1)}" width="2.8" height="2.6" rx=".6" fill="#3b3346"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 4.6).toFixed(1)}" rx="2.6" ry="3.5" fill="${c}" style="color:${c}"/></g>`;
       n++;
     });
   });
-  return `<svg class="season-lights" viewBox="0 0 ${W} 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 6Q94 30 188 8Q282 30 375 6" fill="none" stroke="#3b3346" stroke-width="1.6"/>${bulbs}</svg>`;
+  return `<svg class="season-lights" viewBox="0 0 ${W} 20" aria-hidden="true"><path d="M0 2Q94 16 188 3Q282 16 375 2" fill="none" stroke="#4a4156" stroke-width="1"/>${bulbs}</svg>`;
 }
 
 // Falls once (about 10 seconds), then stops. Nothing when the phone asks for less motion.
@@ -125,7 +124,7 @@ function fallingLayer(look) {
 function paintHomeSeason(screen) {
   const look = seasonLook();
   let layer = screen.querySelector("[data-season-layer]");
-  if (!look) { layer?.remove(); screen.querySelector("[data-season-mark]").hidden = true; return; }
+  if (!look) { layer?.remove(); return; }
   if (!layer) {
     layer = document.createElement("div");
     layer.className = "season-layer";
@@ -133,9 +132,6 @@ function paintHomeSeason(screen) {
     screen.querySelector(".home-header").before(layer);
   }
   layer.innerHTML = lightsSvg(look) + fallingLayer(look);
-  const mark = screen.querySelector("[data-season-mark]");
-  mark.innerHTML = festiveMark();
-  mark.hidden = false;
 }
 
 // Gold stars burst out of the tick once when a moment is shared.

@@ -163,7 +163,6 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 | | Everyone | TeaTime Family (subscribers) |
 |---|---|---|
 | Fairy lights and a short sparkle on Home | ✓ | ✓ |
-| Festive logo mark on Home | ✓ | ✓ |
 | Star burst on "Shared" | ✓ | ✓ |
 | "Christmas 2026" Memory | ✓ | ✓ |
 | Christmas app icon (4 to choose from) | — | ✓ |
@@ -175,7 +174,7 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 
 ### Behaviour
 - **When:** the real app turns it on by itself from 1 December and off after 6 January. No setting to find. This build keeps it **off** until a reviewer picks a look, so other reviews aren't affected.
-- **Home:** a string of fairy lights along the top (the header moves down to make room, so nothing is covered). The sparkles or snow fall once, for about 10 seconds, each time Home opens, then stop. The lights twinkle slowly (never more than about once every 2 seconds). Nothing is tappable and nothing covers a button or caption.
+- **Home:** a thin string of small fairy lights along the top, in the gap above the title. Nothing on Home moves and nothing is covered. No extra logo on Home: the festive logo shows where the logo already is (app icon, notifications, TV header). The sparkles or snow fall once, for about 10 seconds, each time Home opens, then stop. The lights twinkle slowly (never more than about once every 2 seconds). Nothing is tappable and nothing covers a button or caption.
 - **Shared (a photo is sent to the TV):** gold stars burst out from the tick once.
 - **Christmas 2026 Memory:** an Event Memory made from the family's Christmas Day and Boxing Day photos. In the real app it arrives quietly on 26 December (no pop-up), on Profile → Memories and beside the bulk moment on Home. Here it shows whenever a look is on.
 - **App icon and theme** (Profile → "Christmas app icon and theme"):
@@ -187,7 +186,7 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 - **TV:** TV Home and ambient mode get the same lights and slow sparkles. That lives in the TV repo.
 
 ### Logo ideas (built from the TeaTime emblem)
-1. **Star:** the small dot becomes a gold star (used as the festive mark for everyone).
+1. **Star:** the small dot becomes a gold star.
 2. **Santa hat:** a small hat on the top petal.
 3. **Holly:** two leaves and red berries at the base.
 4. **Bauble:** the emblem inside a bauble on deep green.
