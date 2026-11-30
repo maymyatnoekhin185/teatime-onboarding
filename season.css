@@ -124,3 +124,7 @@ body[data-season] .stories { gap: 8px; }
 body[data-season] .stories .story-ring { width: 46px; height: 46px; }
 body[data-season] .stories .story-ring img { width: 40px; height: 40px; border-radius: 20px; }
 body[data-season] .stories .story-btn { gap: 4px; }
+/* …and the photo count and Memories column sit a little higher, so three Memories clear the like button. */
+body[data-season] .home:not(.has-nudge) .moment-slide .glass-pill.right { top: calc(var(--top) + 100px); }
+body[data-season] .home:not(.has-nudge) .moment-slide .stories { top: calc(var(--top) + 140px); }
+body[data-season] .home.has-nudge .moment-slide .stories { top: calc(var(--top) + 254px); }
