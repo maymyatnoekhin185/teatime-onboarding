@@ -165,7 +165,7 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 | Fairy lights and a short sparkle on Home | ✓ | ✓ |
 | Star burst on "Shared" | ✓ | ✓ |
 | "Christmas 2026" Memory | ✓ | ✓ |
-| Christmas app icon (10 to choose from: 6 modern, 4 playful) | — | ✓ |
+| Christmas app icon (14 to choose from: 4 festive, 6 modern, 4 playful) | — | ✓ |
 | Christmas theme (gold and deep green beside violet → pink) | — | ✓ |
 
 ### Two looks to compare
@@ -186,7 +186,13 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 - **TV:** TV Home and ambient mode get the same lights and slow sparkles. That lives in the TV repo.
 
 ### Christmas app icons (built from the TeaTime emblem)
-The picker shows Classic, then two groups.
+The picker shows Classic, then three groups.
+
+**Festive** (30 Nov, from the client's reference pictures): dressed-up 3D shapes, like the seasonal versions of big social apps.
+1. **Santa ball:** a glossy 3D ball in the brand gradient with the emblem in white, wearing a Santa hat.
+2. **Reindeer:** the same ball in a knitted red beanie, with antlers and ears.
+3. **Bow bauble:** a glossy bauble with a gold cap, a red bow and holly berries, on a dark tile.
+4. **Pine garland:** the classic white TeaTime tile framed by pine branches, pine cones and gold sparkles on deep red.
 
 **Modern** (1 Dec): bolder, darker tiles that use the emblem's petals and gradient.
 1. **Midnight:** the emblem glowing on a deep violet night sky with small stars.

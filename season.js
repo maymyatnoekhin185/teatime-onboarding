@@ -25,8 +25,10 @@ const EMBLEM_DOT = "M93.28 75.16C91.27 77.73 87.55 78.18 84.99 76.16 82.42 74.15
 let svgSeq = 0;
 
 // The emblem in a 108 × 108 box. `dot: false` leaves out the small dot (the Star version puts a star there).
-function emblem({ dot = true, gold = false } = {}) {
+function emblem({ dot = true, gold = false, white = false } = {}) {
   const id = `em${++svgSeq}`;
+  // White petals for a coloured background (the 3D balls); the overlaps show through as brighter white.
+  if (white) return `${EMBLEM_PATHS.map(([d]) => `<path d="${d}" fill="#fff" fill-opacity=".6"/>`).join("")}${dot ? `<path d="${EMBLEM_DOT}" fill="#fff"/>` : ""}`;
   if (gold) {
     // One gold gradient for every petal; the overlaps show through as deeper gold.
     return `<defs><linearGradient id="${id}au" x1="12" y1="14" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEDB8"/><stop offset=".5" stop-color="#F2B53B"/><stop offset="1" stop-color="#B8781C"/></linearGradient></defs>${EMBLEM_PATHS.map(([d]) => `<path d="${d}" fill="url(#${id}au)" fill-opacity=".78"/>`).join("")}${dot ? `<path d="${EMBLEM_DOT}" fill="url(#${id}au)"/>` : ""}`;
@@ -46,6 +48,33 @@ function starPath(cx, cy, outer, inner, points = 5) {
   }
   return d + "Z";
 }
+
+// A glossy 3D ball in the TeaTime gradient with the emblem in white (the festive set).
+function ball(cx, cy, r, { shadow = true } = {}) {
+  const u = ++svgSeq, s = (r * 1.12) / 85;
+  return `<defs>
+      <linearGradient id="bl${u}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9B4DFF"/><stop offset=".55" stop-color="#EC4899"/><stop offset="1" stop-color="#F7B548"/></linearGradient>
+      <radialGradient id="bh${u}" cx=".34" cy=".28" r=".7"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bs${u}" cx=".5" cy=".5" r=".5" fx=".36" fy=".3"><stop offset=".72" stop-color="#2B0A3D" stop-opacity="0"/><stop offset="1" stop-color="#2B0A3D" stop-opacity=".38"/></radialGradient></defs>
+    ${shadow ? `<ellipse cx="${cx}" cy="${cy + r + 3}" rx="${r * .78}" ry="3.6" fill="#2B1650" opacity=".18"/>` : ""}
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#bl${u})"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#bh${u})"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#bs${u})"/>
+    <g transform="translate(${(cx - 52 * s).toFixed(1)} ${(cy - 50 * s).toFixed(1)}) scale(${s.toFixed(3)})">${emblem({ white: true })}</g>
+    <ellipse cx="${cx - r * .38}" cy="${cy - r * .52}" rx="${r * .3}" ry="${r * .13}" transform="rotate(-35 ${cx - r * .38} ${cy - r * .52})" fill="#fff" opacity=".7"/>`;
+}
+
+// A pine sprig: a stem with needles both sides, pointing along `angle` (degrees, 0 = right).
+function sprig(x, y, angle, len, colour) {
+  let d = `M0 0L${len} 0`;
+  for (let t = 3; t < len - 1; t += 2.1) {
+    const n = 6.5 - (t / len) * 3.5;
+    d += `M${t} 0L${t + n * .9} ${-n * .75}M${t} 0L${t + n * .9} ${n * .75}`;
+  }
+  return `<path d="${d}" transform="translate(${x} ${y}) rotate(${angle})" stroke="${colour}" stroke-width="1.1" stroke-linecap="round" fill="none"/>`;
+}
+
+const HOLLY = `<path d="M8 98C11 92 9 88 14 86 17 89 21 87 24 89 23 94 27 97 25 101 20 100 17 104 13 102 13 99 9 100 8 98Z" fill="#1F7A4D"/>
+      <path d="M22 104C26 99 30 101 32 96 36 97 38 93 42 95 41 100 44 103 41 106 37 105 33 109 30 106 28 103 24 106 22 104Z" fill="#2E9B62"/>
+      <circle cx="22" cy="95" r="4.6" fill="#D7263D"/><circle cx="29" cy="99" r="4.6" fill="#E63950"/><circle cx="21" cy="103" r="4.2" fill="#C21D33"/>`;
 
 // Each icon is drawn on a 120 × 120 rounded tile, like the home-screen icon.
 const ICONS = {
@@ -68,10 +97,7 @@ const ICONS = {
   holly: {
     name: "Holly",
     art: () => `<rect width="120" height="120" rx="27" fill="#fff"/><g transform="translate(14 -1) scale(.96)">${emblem()}</g>
-      <g transform="translate(36 92) scale(1.4) translate(-26 -97)">
-      <path d="M8 98C11 92 9 88 14 86 17 89 21 87 24 89 23 94 27 97 25 101 20 100 17 104 13 102 13 99 9 100 8 98Z" fill="#1F7A4D"/>
-      <path d="M22 104C26 99 30 101 32 96 36 97 38 93 42 95 41 100 44 103 41 106 37 105 33 109 30 106 28 103 24 106 22 104Z" fill="#2E9B62"/>
-      <circle cx="22" cy="95" r="4.6" fill="#D7263D"/><circle cx="29" cy="99" r="4.6" fill="#E63950"/><circle cx="21" cy="103" r="4.2" fill="#C21D33"/></g>`,
+      <g transform="translate(36 92) scale(1.4) translate(-26 -97)">${HOLLY}</g>`,
   },
   bauble: {
     name: "Bauble",
@@ -151,10 +177,78 @@ const ICONS = {
       <path d="M40 34A28 28 0 0 1 58 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
       <path d="M36 86H84L90 102H30Z" fill="#2B1650"/><rect x="36" y="86" width="48" height="4" fill="#F2B53B"/>`; },
   },
+
+  /* Festive set (30 Nov, from the client's references): glossy 3D balls dressed up, and a garland frame. */
+  santaBall: {
+    name: "Santa ball",
+    art: () => { const u = ++svgSeq; return `<defs><linearGradient id="lt${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#F1E8FA"/></linearGradient></defs>
+      <rect width="120" height="120" rx="27" fill="url(#lt${u})"/>
+      ${ball(58, 72, 32)}
+      <g transform="translate(66 44) rotate(18) scale(.74) translate(-62 -44)">
+        <path d="M34 46C36 24 54 10 72 12 86 13 98 24 104 40L92 46Z" fill="#D7263D"/>
+        <path d="M72 12C86 13 98 24 104 40L96 44C93 30 86 19 72 12Z" fill="#B01A2E"/>
+        ${[36, 45, 54, 63, 72, 81, 90].map((x, i) => `<circle cx="${x}" cy="${47 + (i % 2) * 1.4}" r="${i % 2 ? 6.6 : 7.4}" fill="#fff"/>`).join("")}
+        <rect x="34" y="44" width="58" height="9" rx="4.5" fill="#fff"/>
+        <circle cx="106" cy="44" r="8" fill="#fff"/><circle cx="108" cy="47" r="4" fill="#E7E1EA" opacity=".7"/>
+      </g>`; },
+  },
+  reindeer: {
+    name: "Reindeer",
+    art: () => { const u = ++svgSeq; return `<defs><linearGradient id="lt${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#F1E8FA"/></linearGradient></defs>
+      <rect width="120" height="120" rx="27" fill="url(#lt${u})"/>
+      <g stroke="#A0622D" stroke-width="4.2" stroke-linecap="round" fill="none">
+        <path d="M44 40L34 20L28 6M34 20L20 16M31 12L38 4"/><path d="M76 40L86 20L92 6M86 20L100 16M89 12L82 4"/></g>
+      <ellipse cx="27" cy="58" rx="10" ry="5.5" transform="rotate(-24 27 58)" fill="#A0622D"/><ellipse cx="28" cy="58" rx="6" ry="2.8" transform="rotate(-24 28 58)" fill="#F6B8C8"/>
+      <ellipse cx="93" cy="58" rx="10" ry="5.5" transform="rotate(24 93 58)" fill="#A0622D"/><ellipse cx="92" cy="58" rx="6" ry="2.8" transform="rotate(24 92 58)" fill="#F6B8C8"/>
+      ${ball(60, 74, 31)}
+      <path d="M34 54Q34 26 60 26Q86 26 86 54Z" fill="#D7263D"/><path d="M60 26Q86 26 86 54H78Q78 32 60 26Z" fill="#B01A2E"/>
+      <rect x="31" y="47" width="58" height="12" rx="6" fill="#fff"/>
+      ${[40, 50, 60, 70, 80].map((x) => `<path d="${starPath(x, 53, 3, 1, 4)}" fill="#D7263D"/>`).join("")}
+      <circle cx="60" cy="23" r="7" fill="#fff"/><circle cx="62" cy="26" r="3.6" fill="#E7E1EA" opacity=".7"/>`; },
+  },
+  bowBauble: {
+    name: "Bow bauble",
+    art: () => { const u = ++svgSeq; return `<defs><linearGradient id="dk${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2A2238"/><stop offset="1" stop-color="#16121C"/></linearGradient></defs>
+      <rect width="120" height="120" rx="27" fill="url(#dk${u})"/>
+      <circle cx="58" cy="21" r="5" fill="none" stroke="#F2B53B" stroke-width="2.6"/><rect x="57" y="25" width="2" height="8" fill="#F2B53B"/>
+      ${ball(58, 70, 31, { shadow: false })}
+      <rect x="49" y="32" width="18" height="9" rx="2.5" fill="#F2B53B"/><rect x="49" y="37" width="18" height="2" fill="#B8781C" opacity=".5"/>
+      <g transform="translate(96 92) scale(1.05) rotate(-28) translate(-26 -97)">${HOLLY}</g>
+      <g transform="translate(58 38) scale(.66) translate(-58 -37)">
+      <path d="M57 38L46 56L52 54L54 60L60 40Z" fill="#B01A2E"/><path d="M59 38L70 56L64 54L62 60L56 40Z" fill="#C21D33"/>
+      <path d="M58 37C46 24 30 28 34 39 37 47 50 44 58 37Z" fill="#D7263D"/><path d="M58 37C70 24 86 28 82 39 79 47 66 44 58 37Z" fill="#D7263D"/>
+      <path d="M58 37C48 31 38 31 38 37" stroke="#B01A2E" stroke-width="1.6" fill="none"/><path d="M58 37C68 31 78 31 78 37" stroke="#B01A2E" stroke-width="1.6" fill="none"/>
+      <circle cx="58" cy="37.5" r="4.6" fill="#B01A2E"/></g>`; },
+  },
+  garland: {
+    name: "Pine garland",
+    art: () => {
+      const u = ++svgSeq;
+      // Branches fan in from the four corners (heavier at top left and bottom right), in three greens.
+      const GREENS = ["#1F6B44", "#2E8A57", "#3FA36A"];
+      const corner = (cx, cy, base, n, len) => Array.from({ length: n }, (_, k) =>
+        sprig(cx, cy, base + (90 / (n - 1)) * k, len - (k % 2) * 6, GREENS[k % 3])).join("");
+      const sprigs = corner(-6, -6, -4, 9, 56) + corner(126, 126, 176, 9, 56) + corner(126, -6, 92, 6, 40) + corner(-6, 126, 268, 6, 40)
+        + corner(-4, 30, -30, 4, 30) + corner(124, 90, 150, 4, 30);
+      const cone = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -9C6 -7 7.5 1 0 9.5C-7.5 1 -6 -7 0 -9Z" fill="#8A5530"/>${[-5, -1.5, 2, 5.5].map((dy, i) => `<path d="M${-5 + i * .8} ${dy}L0 ${dy + 2.6}L${5 - i * .8} ${dy}" stroke="#4E2C14" stroke-width="1.1" stroke-linejoin="round" fill="none"/>`).join("")}</g>`;
+      const sparkles = [[20, 44, 3.4], [100, 30, 4], [96, 82, 3], [28, 92, 3.6], [44, 18, 2.4], [82, 104, 2.6], [14, 70, 2.2], [106, 58, 2.4]]
+        .map(([x, y, r]) => `<path d="${starPath(x, y, r, r * .32, 4)}" fill="#FFD77A"/>`).join("");
+      const dots = [[36, 30], [86, 22], [104, 44], [16, 56], [32, 104], [74, 112], [108, 96], [58, 10]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#FFE7A8"/>`).join("");
+      return `<defs><radialGradient id="rd${u}" cx=".5" cy=".5" r=".7"><stop stop-color="#B8243A"/><stop offset="1" stop-color="#6A0F1E"/></radialGradient>
+          <radialGradient id="rg${u}" cx=".5" cy=".5" r=".5"><stop stop-color="#FFD77A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD77A" stop-opacity="0"/></radialGradient>
+          <clipPath id="rc${u}"><rect width="120" height="120" rx="27"/></clipPath></defs>
+        <g clip-path="url(#rc${u})"><rect width="120" height="120" fill="url(#rd${u})"/>
+        <circle cx="60" cy="60" r="42" fill="url(#rg${u})"/>${sprigs}${cone(26, 24, -35)}${cone(96, 98, 145)}${sparkles}${dots}</g>
+        <rect x="33" y="33" width="54" height="54" rx="15" fill="#fff"/>
+        <g transform="translate(37.6 37.6) scale(.43)">${emblem()}</g>`;
+    },
+  },
 };
+const FESTIVE_ICONS = ["santaBall", "reindeer", "bowBauble", "garland"];
 const MODERN_ICONS = ["midnight", "gold", "wreath", "tree", "gift", "globe"];
 const PLAYFUL_ICONS = ["star", "hat", "holly", "bauble"];
-const CHRISTMAS_ICONS = [...MODERN_ICONS, ...PLAYFUL_ICONS];
+const CHRISTMAS_ICONS = [...FESTIVE_ICONS, ...MODERN_ICONS, ...PLAYFUL_ICONS];
 const iconSvg = (key, label = "") => `<svg viewBox="0 0 120 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} xmlns="http://www.w3.org/2000/svg">${(ICONS[key] || ICONS.classic).art()}</svg>`;
 
 /* ---------- Fairy lights and falling sparkles / snow ---------- */
@@ -265,7 +359,7 @@ function paintIconPicker(screen) {
   };
   const group = (label, keys) => `<p class="icon-group-label">${label}</p>${keys.map(tile).join("")}`;
   screen.querySelector("[data-icon-grid]").innerHTML =
-    tile("classic") + group("Christmas · modern", MODERN_ICONS) + group("Christmas · playful", PLAYFUL_ICONS);
+    tile("classic") + group("Christmas · festive", FESTIVE_ICONS) + group("Christmas · modern", MODERN_ICONS) + group("Christmas · playful", PLAYFUL_ICONS);
   const xmas = themeOn();
   screen.querySelector("[data-theme-cards]").innerHTML = [
     { key: "classic", name: "Classic", sub: "Violet to pink", on: !xmas },
