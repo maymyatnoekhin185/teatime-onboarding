@@ -165,7 +165,7 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 | Fairy lights and a short sparkle on Home | ✓ | ✓ |
 | Star burst on "Shared" | ✓ | ✓ |
 | "Christmas 2026" Memory | ✓ | ✓ |
-| Christmas app icon (4 to choose from) | — | ✓ |
+| Christmas app icon (10 to choose from: 6 modern, 4 playful) | — | ✓ |
 | Christmas theme (gold and deep green beside violet → pink) | — | ✓ |
 
 ### Two looks to compare
@@ -185,7 +185,18 @@ A light seasonal layer, like Google's: the app looks the same, with one festive 
 - **Wording:** neutral. "Christmas" names the Memory and the icons; no religious copy. Families who don't celebrate see only lights and a sparkle.
 - **TV:** TV Home and ambient mode get the same lights and slow sparkles. That lives in the TV repo.
 
-### Logo ideas (built from the TeaTime emblem)
+### Christmas app icons (built from the TeaTime emblem)
+The picker shows Classic, then two groups.
+
+**Modern** (1 Dec): bolder, darker tiles that use the emblem's petals and gradient.
+1. **Midnight:** the emblem glowing on a deep violet night sky with small stars.
+2. **Gold:** the emblem in gold on deep green.
+3. **Petal wreath:** twelve petals in the brand gradient form a wreath around a gold star.
+4. **Petal tree:** three soft petal tiers make a tree, with a gold star on top.
+5. **Gift:** a violet-to-pink present with a gold ribbon; the emblem is the bow.
+6. **Snow globe:** the emblem inside a snow globe.
+
+**Playful** (first round, kept for comparison):
 1. **Star:** the small dot becomes a gold star.
 2. **Santa hat:** a small hat on the top petal.
 3. **Holly:** two leaves and red berries at the base.

@@ -25,8 +25,12 @@ const EMBLEM_DOT = "M93.28 75.16C91.27 77.73 87.55 78.18 84.99 76.16 82.42 74.15
 let svgSeq = 0;
 
 // The emblem in a 108 × 108 box. `dot: false` leaves out the small dot (the Star version puts a star there).
-function emblem({ dot = true } = {}) {
+function emblem({ dot = true, gold = false } = {}) {
   const id = `em${++svgSeq}`;
+  if (gold) {
+    // One gold gradient for every petal; the overlaps show through as deeper gold.
+    return `<defs><linearGradient id="${id}au" x1="12" y1="14" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEDB8"/><stop offset=".5" stop-color="#F2B53B"/><stop offset="1" stop-color="#B8781C"/></linearGradient></defs>${EMBLEM_PATHS.map(([d]) => `<path d="${d}" fill="url(#${id}au)" fill-opacity=".78"/>`).join("")}${dot ? `<path d="${EMBLEM_DOT}" fill="url(#${id}au)"/>` : ""}`;
+  }
   const grads = EMBLEM_PATHS.map(([, [x1, y1, x2, y2], [a, b, c]], i) =>
     `<linearGradient id="${id}g${i}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" gradientUnits="userSpaceOnUse"><stop offset="${a}" stop-color="#6100A5"/><stop offset="${b}" stop-color="#D20661" stop-opacity=".6"/><stop offset="${c}" stop-color="#F2B53B"/></linearGradient>`).join("");
   const dotGrad = `<linearGradient id="${id}gd" x1="105" y1="59.5" x2="79.4" y2="75.7" gradientUnits="userSpaceOnUse"><stop offset=".26" stop-color="#6100A5"/><stop offset=".72" stop-color="#D20661" stop-opacity=".6"/><stop offset="1" stop-color="#F2B53B"/></linearGradient>`;
@@ -77,8 +81,80 @@ const ICONS = {
       <circle cx="60" cy="18" r="6" fill="none" stroke="#F2B53B" stroke-width="3"/>
       <g transform="translate(29.5 41) scale(.56)">${emblem()}</g>`,
   },
+
+  /* Modern set (1 Dec): bolder, darker tiles, built from the emblem's petals and gradient. */
+  midnight: {
+    name: "Midnight",
+    art: () => { const u = ++svgSeq; return `<defs>
+        <linearGradient id="mn${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2B1650"/><stop offset="1" stop-color="#0E0C12"/></linearGradient>
+        <radialGradient id="mg${u}" cx=".5" cy=".5" r=".5"><stop stop-color="#EC4899" stop-opacity=".6"/><stop offset=".6" stop-color="#8A3FFC" stop-opacity=".18"/><stop offset="1" stop-color="#8A3FFC" stop-opacity="0"/></radialGradient></defs>
+      <rect width="120" height="120" rx="27" fill="url(#mn${u})"/>
+      <circle cx="58" cy="62" r="50" fill="url(#mg${u})"/>
+      ${[[18, 22, 1.4], [34, 14, .9], [92, 18, 1.2], [104, 40, .9], [14, 52, .8], [100, 96, 1], [22, 100, 1.1], [80, 106, .8], [70, 12, .8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".85"/>`).join("")}
+      <path d="${starPath(96, 26, 6, 1.6, 4)}" fill="#FFE7A8"/>
+      <g transform="translate(14 13) scale(.86)">${emblem()}</g>`; },
+  },
+  gold: {
+    name: "Gold",
+    art: () => { const u = ++svgSeq; return `<defs><linearGradient id="gd${u}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1A5A41"/><stop offset="1" stop-color="#0A2A1E"/></linearGradient></defs>
+      <rect width="120" height="120" rx="27" fill="url(#gd${u})"/>
+      <g transform="translate(9 8) scale(.94)">${emblem({ gold: true })}</g>
+      <path d="${starPath(98, 24, 6.5, 1.8, 4)}" fill="#FFE7A8"/><path d="${starPath(22, 98, 4, 1.2, 4)}" fill="#F2B53B" opacity=".8"/>`; },
+  },
+  wreath: {
+    name: "Petal wreath",
+    art: () => {
+      const u = ++svgSeq;
+      const petals = Array.from({ length: 12 }, (_, k) => {
+        const a = k * 30, r = (a * Math.PI) / 180;
+        const x = 60 + 30 * Math.sin(r), y = 60 - 30 * Math.cos(r);
+        return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="15.5" transform="rotate(${a + 38} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#wr${u})" fill-opacity=".85"/>`;
+      }).join("");
+      return `<defs><linearGradient id="wb${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1D1230"/><stop offset="1" stop-color="#0E0C12"/></linearGradient>
+        <linearGradient id="wr${u}" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#8A3FFC"/><stop offset=".5" stop-color="#EC4899"/><stop offset="1" stop-color="#F2B53B"/></linearGradient></defs>
+        <rect width="120" height="120" rx="27" fill="url(#wb${u})"/>${petals}
+        <path d="${starPath(60, 61, 11, 4.6)}" fill="#F2B53B"/>`;
+    },
+  },
+  tree: {
+    name: "Petal tree",
+    art: () => {
+      const u = ++svgSeq;
+      // Three soft, petal-like tiers (curved sides, rounded hem), smallest at the top; the overlaps show through.
+      const tier = (top, h, w) => `<path d="M60 ${top}C${60 + w * .35} ${top + h * .45} ${60 + w * .75} ${top + h * .8} ${60 + w} ${top + h}Q60 ${top + h * 1.28} ${60 - w} ${top + h}C${60 - w * .75} ${top + h * .8} ${60 - w * .35} ${top + h * .45} 60 ${top}Z" fill="url(#tr${u})" fill-opacity=".88"/>`;
+      const tiers = tier(30, 22, 17) + tier(44, 26, 26) + tier(59, 30, 35);
+      return `<defs><linearGradient id="tb${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1D1230"/><stop offset="1" stop-color="#0E0C12"/></linearGradient>
+        <linearGradient id="tr${u}" x1="60" y1="30" x2="60" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#F2B53B"/><stop offset=".45" stop-color="#EC4899"/><stop offset="1" stop-color="#8A3FFC"/></linearGradient></defs>
+        <rect width="120" height="120" rx="27" fill="url(#tb${u})"/>${tiers}
+        <rect x="55.5" y="96" width="9" height="9" rx="2" fill="#F2B53B" opacity=".85"/>
+        <path d="${starPath(60, 26, 9, 3.8)}" fill="#F2B53B"/>`;
+    },
+  },
+  gift: {
+    name: "Gift",
+    art: () => { const u = ++svgSeq; return `<defs><linearGradient id="gb${u}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8A3FFC"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
+      <rect width="120" height="120" rx="27" fill="#FFF4E6"/>
+      <rect x="27" y="58" width="66" height="44" rx="8" fill="url(#gb${u})"/>
+      <rect x="22" y="48" width="76" height="15" rx="6" fill="url(#gb${u})"/><rect x="22" y="59" width="76" height="4" fill="#000" opacity=".12"/>
+      <rect x="55" y="48" width="10" height="54" fill="#F2B53B"/>
+      <g transform="translate(37.5 9) scale(.45)">${emblem()}</g>`; },
+  },
+  globe: {
+    name: "Snow globe",
+    art: () => { const u = ++svgSeq; return `<defs>
+        <linearGradient id="sb${u}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E7F0FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+        <radialGradient id="sg${u}" cx=".4" cy=".35" r=".7"><stop stop-color="#F4F8FF"/><stop offset="1" stop-color="#C9DAF5"/></radialGradient></defs>
+      <rect width="120" height="120" rx="27" fill="url(#sb${u})"/>
+      <circle cx="60" cy="54" r="35" fill="url(#sg${u})" stroke="#AFC3E8" stroke-width="1.5"/>
+      <g transform="translate(32 27) scale(.52)">${emblem()}</g>
+      ${[[42, 36, 1.8], [76, 40, 1.5], [50, 70, 1.4], [82, 64, 1.8], [36, 56, 1.3], [66, 30, 1.2], [70, 76, 1.5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#AFC3E8" stroke-width=".5"/>`).join("")}
+      <path d="M40 34A28 28 0 0 1 58 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <path d="M36 86H84L90 102H30Z" fill="#2B1650"/><rect x="36" y="86" width="48" height="4" fill="#F2B53B"/>`; },
+  },
 };
-const CHRISTMAS_ICONS = ["star", "hat", "holly", "bauble"];
+const MODERN_ICONS = ["midnight", "gold", "wreath", "tree", "gift", "globe"];
+const PLAYFUL_ICONS = ["star", "hat", "holly", "bauble"];
+const CHRISTMAS_ICONS = [...MODERN_ICONS, ...PLAYFUL_ICONS];
 const iconSvg = (key, label = "") => `<svg viewBox="0 0 120 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} xmlns="http://www.w3.org/2000/svg">${(ICONS[key] || ICONS.classic).art()}</svg>`;
 
 /* ---------- Fairy lights and falling sparkles / snow ---------- */
@@ -172,7 +248,7 @@ function paintProfileSeason(screen) {
   const count = screen.querySelector("[data-memories-count]");
   if (count) count.textContent = seasonOn() ? "3" : "2";
   const icon = screen.querySelector("[data-season-card-icon]");
-  if (icon) icon.innerHTML = iconSvg(chosenIcon() === "classic" ? "star" : chosenIcon());
+  if (icon) icon.innerHTML = iconSvg(chosenIcon() === "classic" ? "wreath" : chosenIcon());
   const sub = screen.querySelector("[data-season-card-sub]");
   if (sub) sub.textContent = hasPlan() ? `Icon: ${ICONS[chosenIcon()].name} · Theme: ${themeOn() ? "Christmas" : "Classic"}` : "Included with TeaTime Family";
 }
@@ -180,13 +256,16 @@ function paintProfileSeason(screen) {
 function paintIconPicker(screen) {
   const plan = hasPlan();
   const current = chosenIcon();
-  screen.querySelector("[data-icon-grid]").innerHTML = ["classic", ...CHRISTMAS_ICONS].map((key) => {
+  const tile = (key) => {
     const locked = key !== "classic" && !plan;
     return `<button class="icon-choice" type="button" role="radio" aria-checked="${key === current}" data-icon-choice="${key}">
       <span class="icon-tile">${iconSvg(key)}${locked ? `<span class="icon-lock"><span class="lock-icon is-small" aria-hidden="true"></span></span>` : ""}</span>
       <span class="icon-name">${ICONS[key].name}${locked ? '<span class="sr-only">, needs TeaTime Family</span>' : ""}</span>
     </button>`;
-  }).join("");
+  };
+  const group = (label, keys) => `<p class="icon-group-label">${label}</p>${keys.map(tile).join("")}`;
+  screen.querySelector("[data-icon-grid]").innerHTML =
+    tile("classic") + group("Christmas · modern", MODERN_ICONS) + group("Christmas · playful", PLAYFUL_ICONS);
   const xmas = themeOn();
   screen.querySelector("[data-theme-cards]").innerHTML = [
     { key: "classic", name: "Classic", sub: "Violet to pink", on: !xmas },
