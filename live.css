@@ -1,10 +1,8 @@
 /* TeaTime — Live on the phone (live.js). Same red LIVE dot as the TV's pill; chat bubbles like the TV's family chat. */
 
-/* Home: the moment on the TV right now. "Live" under its chat button, "On Lisa's TV now" under the caption */
-.action-rail .rail-live { position: relative; }
-.rail-live-tag { padding: 1px 6px; border-radius: 8px; background: #ff3b5c; color: #fff; font: 600 10px/13px var(--font-title); letter-spacing: .05em; text-transform: uppercase; }
-.seen-on.is-live { opacity: 1; color: rgba(255, 255, 255, .9); }
-.seen-on .live-dot { width: 7px; height: 7px; }
+/* Home: the strip while someone is watching (takes the status pill's place) */
+.live-strip { display: flex; align-items: center; gap: 8px; z-index: 3; }
+.live-strip[hidden] { display: none; }
 .live-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: #ff3b5c; animation: live-dot 1.8s ease-out infinite; }
 @keyframes live-dot { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 92, .6); } 100% { box-shadow: 0 0 0 8px rgba(255, 59, 92, 0); } }
 
