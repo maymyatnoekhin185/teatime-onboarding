@@ -24,7 +24,7 @@
   function startWatch({ minutesAgo = 1, msgs = [] } = {}) {
     const started = Date.now() - minutesAgo * 60000;
     const id = `w${Date.now()}`;
-    saveSession({ live: { id, viewer: "Lisa", call: "Mum", tv: "Lisa’s TV", show: "Christmas at Mum’s", started, ended: null, msgs, edSaid: msgs.some((m) => m.by === "Ed"), draft: "" } });
+    saveSession({ live: { id, viewer: "Lisa", call: "Mum", tv: "Lisa’s TV", show: "Christmas at Mum’s", momentId: "j1", started, ended: null, msgs, edSaid: msgs.some((m) => m.by === "Ed"), draft: "" } });
     addEvent({ kind: "person", who: "Lisa", text: "<b>Lisa</b> is watching Christmas at Mum’s. Say hi", go: "live", tag: "Live", liveId: id, at: started });
   }
 
@@ -205,19 +205,13 @@
     if (e.key === "Escape" && onLive() && !e.target.closest("input")) go(from);
   });
 
-  /* ---------- Home: the strip while she's watching ---------- */
+  /* ---------- Home: the way in sits on the moment she's watching, never in the header ---------- */
 
-  const beforeHome = ENTER.home;
-  ENTER.home = (route, screen) => {
-    beforeHome?.(route, screen);
+  // 2 Dec (May): the Home header already has the TV chip, members and the photo counter, so Live adds nothing there.
+  // The moment on her TV right now gets "Live" on its chat button and "On Lisa’s TV now" under the caption (home.js).
+  window.liveOnMoment = (id) => {
     const l = liveState();
-    const strip = screen.querySelector("[data-live-strip]");
-    const show = isLive(l) && currentFamily()?.id === "johnsons";
-    strip.hidden = !show;
-    if (show) {
-      strip.querySelector("[data-live-strip-text]").textContent = `${l.viewer} is watching now · Say hi`;
-      screen.querySelector("[data-home-pill]").hidden = true; // the strip takes the status pill's place while it lasts
-    }
+    return isLive(l) && l.momentId === id && currentFamily()?.id === "johnsons" ? l : null;
   };
 
   /* ---------- Review links ---------- */

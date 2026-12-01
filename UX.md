@@ -220,20 +220,20 @@ The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live sta
 
 ### Who hears about it
 - Only the people whose photos are on screen get the notification, and only they can open the Live screen. These are the people the TV names in its pill ("Sarah and Ed can say hi"), so the TV never says someone can say hi who wasn't told.
-- One notification per watch, at most one every 3 hours, none at night. A second watch inside 3 hours still shows the Live strip on Home, but sends no notification.
+- One notification per watch, at most one every 3 hours, none at night. A second watch inside 3 hours still shows Live on the moment, but sends no notification.
 - Live switched off on the TV (This TV → Manage) means nobody is told and the phone shows nothing.
 
 ### Pathways
 | Moment | What the phone shows |
 |---|---|
 | Lisa starts watching | Notification: "**Lisa is watching Christmas at Mum’s.** Say hi". In-app it shows as the banner at the top. A row also lands in Notifications with a pink **LIVE** tag. |
-| Tap the notification, the row or the Home strip | **Live screen** (`#live`). |
-| On Home while it's live | A strip under the title, "● Lisa is watching now · Say hi", which opens the Live screen. It takes the place of the status pill while the watch lasts. |
+| Tap the notification, the row or the moment's Live button | **Live screen** (`#live`). |
+| On Home while it's live | **Nothing in the header** (2 Dec, May: the TV chip, members and the photo counter are enough up there). The way in sits on the moment Lisa is watching (her TV is showing "Christmas at Mum’s", Sarah's Christmas moment): its chat button in the right-hand rail has a red **LIVE** tag and opens the Live screen, and the line under the caption reads "● On Lisa’s TV now · Lisa is watching" instead of "Seen on Lisa’s TV". Other moments are unchanged. (Tried and dropped, 2 Dec: a strip under the title, a live state on the TV chip, Lisa's face with a live ring, a floating "Say hi" bubble.) |
 | Live screen | Top: back, "Lisa’s TV" and "● LIVE". **On Lisa’s TV now:** the photo on her TV right now, following along (title, "4 of 12", caption). **Family chat:** the same messages the TV shows, newest at the bottom. Others are on the left with their face, name and time; yours are on the right in the brand gradient, with "On Lisa’s TV" under them. A first line explains it: "Lisa started watching at 6:40 pm. What you send shows on her TV, beside the photos." |
 | Saying hi | Quick replies ("Hi Mum! 👋", "Love this one ❤️", "Miss you", "Such a good day") send in one tap. Or type in the field (up to 120 characters, so it reads well on the TV; a counter shows from 100) and tap the send button. The send button stays dimmed while the field is empty. |
 | Lisa reacts (Up on the remote) | The emoji lands on the corner of your bubble, and a line reads "Lisa reacted ❤️ to your message". If you have left the Live screen it comes as a notification instead ("Lisa reacted ❤️ to your message: ‘Hi Mum! 👋’") and a Notifications row. |
 | Others say hi too | Ed's message appears the same way. The phone never notifies you about other people's messages, only about reactions to yours. |
-| Lisa stops watching | The pill becomes grey "Ended". The TV card dims with "Lisa stopped watching · 6:58 pm". Quick replies and the field go away and are replaced by "She can’t see new messages now. Your chat stays here." and **Share a moment** (picker). The Home strip goes away. The Notifications row loses its LIVE tag and reads "Lisa watched Christmas at Mum’s". |
+| Lisa stops watching | The pill becomes grey "Ended". The TV card dims with "Lisa stopped watching · 6:58 pm". Quick replies and the field go away and are replaced by "She can’t see new messages now. Your chat stays here." and **Share a moment** (picker). On Home the LIVE tag and the "On Lisa’s TV now" line go away. The Notifications row loses its LIVE tag and reads "Lisa watched Christmas at Mum’s". |
 | Late tap (it already ended) | Opens straight to the ended Live screen. Nothing is sent by accident. |
 | Typing when it ends | What you typed stays in the field, and send is dimmed with "Lisa stopped watching before you sent this". Nothing is lost and nothing is sent. |
 | Leave and come back | The draft, the chat and the reactions are kept for the session (refresh too). |

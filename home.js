@@ -216,6 +216,8 @@ function slideMarkup(m, i, f) {
     ? `<p class="caption">${escapeHtml(m.caption)}</p>`
     : mine ? `<button class="caption" type="button" data-todo="Adding a caption">${m.kind === "bulk" ? "Six months in one go — add a caption" : "Add a caption"}</button>` : "";
   const shown = Math.min(photos.length, 12);
+  // Live (live.js): the moment someone is watching on the TV right now. Its chat button opens the Live screen.
+  const live = typeof liveOnMoment === "function" ? liveOnMoment(m.id) : null;
   return `
     <article class="moment-slide" data-moment="${m.id}" aria-label="${escapeHtml(m.author)}, ${n} photos" aria-roledescription="moment">
       <div class="moment-track" data-track>
@@ -232,7 +234,7 @@ function slideMarkup(m, i, f) {
       ${n > 1 ? `<span class="pagination${n <= 3 ? " dots-3" : ""}" data-dots aria-hidden="true"></span>` : ""}
       <div class="action-rail">
         <button type="button" data-like aria-pressed="${!!m.liked}"><span class="rail-heart" aria-hidden="true"></span><span data-like-count>${(m.likes || 0) + (m.liked ? 1 : 0)}</span><span class="sr-only"> likes</span></button>
-        <button type="button" aria-label="Comments" data-todo="Comments"><img src="assets/icon-message-circle.svg" alt=""></button>
+        ${live ? `<button type="button" class="rail-live" data-go="live" aria-label="${escapeHtml(live.viewer)} is watching this now. Say hi"><img src="assets/icon-message-circle.svg" alt=""><span class="rail-live-tag">Live</span></button>` : `<button type="button" aria-label="Comments" data-todo="Comments"><img src="assets/icon-message-circle.svg" alt=""></button>`}
         <button type="button" data-save><img src="assets/icon-download.svg" alt="">Save</button>
         <button type="button" aria-label="More" data-more><img src="assets/icon-more-horizontal.svg" alt=""></button>
       </div>
@@ -242,7 +244,7 @@ function slideMarkup(m, i, f) {
           <span class="author"><span class="author-name">${escapeHtml(m.author)}</span><span class="author-meta">${escapeHtml(m.meta)}</span></span>
         </div>
         ${caption}
-        ${m.seen ? `<p class="seen-on"><img src="assets/icon-tv-small.svg" alt="" width="14" height="14">${escapeHtml(m.seen)}</p>` : ""}
+        ${live ? `<p class="seen-on is-live"><span class="live-dot" aria-hidden="true"></span>On ${escapeHtml(live.tv)} now · ${escapeHtml(live.viewer)} is watching</p>` : m.seen ? `<p class="seen-on"><img src="assets/icon-tv-small.svg" alt="" width="14" height="14">${escapeHtml(m.seen)}</p>` : ""}
       </div>
     </article>`;
 }
