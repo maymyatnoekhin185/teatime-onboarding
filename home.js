@@ -607,9 +607,9 @@ const TAB_ENTER = {
     screen.querySelector("[data-notifications-list]").innerHTML = groups.filter(([, l]) => l.length).map(([label, l]) => `
       <p class="list-label">${label}</p>
       ${l.map((e) => `
-        <div class="note-row${e.unread ? " is-unread" : ""}"${e.go === "f4" && lockedCount() ? " data-unlock role=\"button\" tabindex=\"0\"" : ""}>
+        <div class="note-row${e.unread ? " is-unread" : ""}"${e.go === "f4" ? (lockedCount() ? " data-unlock role=\"button\" tabindex=\"0\"" : "") : e.go ? ` data-go="${e.go}" role="button" tabindex="0"` : ""}>
           ${e.icon ? `<span class="note-icon"><span class="mask-icon" style="--icon:url(assets/icon-${e.icon}.svg)"></span></span>` : `<span class="avatar-disc">${escapeHtml((e.who || "T")[0])}</span>`}
-          <span class="note-text"><span class="note-body">${e.text}</span><span class="note-time">${e.ago || timeAgo(e.at)}</span></span>
+          <span class="note-text">${e.tag ? `<span class="note-tag">${escapeHtml(e.tag)}</span>` : ""}<span class="note-body">${e.text}</span><span class="note-time">${e.ago || timeAgo(e.at)}</span></span>
           ${e.thumb ? `<img class="note-thumb" src="${photoSrc(e.thumb)}" alt="">` : ""}
         </div>`).join("")}`).join("");
     paintNav(screen, "notifications");

@@ -214,3 +214,36 @@ The picker shows Classic, then three groups.
 
 ### Review links
 `#xmas-summer` (warm look) · `#xmas-snow` · `#xmas-off` · `#app-icon` · `#g4` (Christmas Memory) · `#xmas-shared` (Shared with the star burst). The first three fill in "uploaded everything, TV on" if nothing is set up yet.
+
+## Live on the phone (1 Dec: the phone side of the TV's Live; ships after the 14 Dec launch)
+The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live starts only when the person in front of the TV **chooses** to watch (Play the timeline, a story, a memory, a moment, the first viewing). The phone side is how the family hears about it, says hi and sees the reaction. Demo: Sarah's phone, while Lisa (Mum) watches "Christmas at Mum’s" on Lisa’s TV.
+
+### Who hears about it
+- Only the people whose photos are on screen get the notification, and only they can open the Live screen. These are the people the TV names in its pill ("Sarah and Ed can say hi"), so the TV never says someone can say hi who wasn't told.
+- One notification per watch, at most one every 3 hours, none at night. A second watch inside 3 hours still shows the Live strip on Home, but sends no notification.
+- Live switched off on the TV (This TV → Manage) means nobody is told and the phone shows nothing.
+
+### Pathways
+| Moment | What the phone shows |
+|---|---|
+| Lisa starts watching | Notification: "**Lisa is watching Christmas at Mum’s.** Say hi". In-app it shows as the banner at the top. A row also lands in Notifications with a pink **LIVE** tag. |
+| Tap the notification, the row or the Home strip | **Live screen** (`#live`). |
+| On Home while it's live | A strip under the title, "● Lisa is watching now · Say hi", which opens the Live screen. It takes the place of the status pill while the watch lasts. |
+| Live screen | Top: back, "Lisa’s TV" and "● LIVE". **On Lisa’s TV now:** the photo on her TV right now, following along (title, "4 of 12", caption). **Family chat:** the same messages the TV shows, newest at the bottom. Others are on the left with their face, name and time; yours are on the right in the brand gradient, with "On Lisa’s TV" under them. A first line explains it: "Lisa started watching at 6:40 pm. What you send shows on her TV, beside the photos." |
+| Saying hi | Quick replies ("Hi Mum! 👋", "Love this one ❤️", "Miss you", "Such a good day") send in one tap. Or type in the field (up to 120 characters, so it reads well on the TV; a counter shows from 100) and tap the send button. The send button stays dimmed while the field is empty. |
+| Lisa reacts (Up on the remote) | The emoji lands on the corner of your bubble, and a line reads "Lisa reacted ❤️ to your message". If you have left the Live screen it comes as a notification instead ("Lisa reacted ❤️ to your message: ‘Hi Mum! 👋’") and a Notifications row. |
+| Others say hi too | Ed's message appears the same way. The phone never notifies you about other people's messages, only about reactions to yours. |
+| Lisa stops watching | The pill becomes grey "Ended". The TV card dims with "Lisa stopped watching · 6:58 pm". Quick replies and the field go away and are replaced by "She can’t see new messages now. Your chat stays here." and **Share a moment** (picker). The Home strip goes away. The Notifications row loses its LIVE tag and reads "Lisa watched Christmas at Mum’s". |
+| Late tap (it already ended) | Opens straight to the ended Live screen. Nothing is sent by accident. |
+| Typing when it ends | What you typed stays in the field, and send is dimmed with "Lisa stopped watching before you sent this". Nothing is lost and nothing is sent. |
+| Leave and come back | The draft, the chat and the reactions are kept for the session (refresh too). |
+| Back | Goes to where the Live screen was opened from (Home or Notifications). |
+| Reduced motion | The LIVE dot doesn't pulse, and the TV card changes photos without a fade. |
+
+### Not built / to confirm
+- 120 characters per message (the TV shows it in a chat bubble): to confirm with the TV design.
+- Unsending a message, muting Live for one family from the phone, the 3-hour limit and night-time quiet are rules only; they aren't simulated here.
+- Care TV: the same screen ("Margaret is watching…"), and staff can't see the chat.
+
+### Review links
+`#p-live` (Lisa starts watching: the notification arrives on Home) · `#p-live-chat` (Live screen mid-chat: Ed has said hi, Lisa reacted to yours) · `#live-end` (Lisa stops watching: ended state) · `#live` (the Live screen as it is).
