@@ -40,9 +40,9 @@ function buildGrids() {
 
 function loadSession() {
   try {
-    return { path: "a", phone: "", first: "Sarah", last: "Johnson", ...JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}") };
+    return { path: "a", phone: "", first: "May", last: "Johnson", ...JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}") };
   } catch {
-    return { path: "a", phone: "", first: "Sarah", last: "Johnson" };
+    return { path: "a", phone: "", first: "May", last: "Johnson" };
   }
 }
 
@@ -147,9 +147,9 @@ function startSigningIn(provider) {
       toast(`Couldn’t sign in with ${PROVIDER[provider]}. Try again.`);
       return;
     }
-    // Demo identities: whoever scanned the TV’s small QR is Tom, asking to join Sarah’s family.
+    // Demo identities: the person using the phone is May Johnson (3 Dec); whoever scanned the TV’s small QR is Tom, asking to join Sarah’s family.
     startNewAccount();
-    saveSession({ provider, ...(loadSession().joinVia === "tvqr" ? { first: "Tom", last: "Nguyen" } : { first: "Sarah", last: "Johnson" }) });
+    saveSession({ provider, ...(loadSession().joinVia === "tvqr" ? { first: "Tom", last: "Nguyen" } : { first: "May", last: "Johnson" }) });
     go(afterSignIn());
   }, 1400);
 }
@@ -522,7 +522,7 @@ const STORIES = {
     count: 20,
     photo: (i) => STORY_PHOTOS[i % STORY_PHOTOS.length],
     chip: (i) => `${MONTHS[Math.min(5, Math.floor((i * 6) / 20))]} 2026`,
-    caption: (i, p) => `${STORY_CAPTIONS[p]} · ${3 + ((i * 7) % 25)} ${MONTHS[Math.min(5, Math.floor((i * 6) / 20))]} 2026 · from Sarah’s upload`,
+    caption: (i, p) => `${STORY_CAPTIONS[p]} · ${3 + ((i * 7) % 25)} ${MONTHS[Math.min(5, Math.floor((i * 6) / 20))]} 2026 · from ${loadSession().first || "your"}’s upload`,
   },
   g3: {
     title: "Moments in Daylesford",

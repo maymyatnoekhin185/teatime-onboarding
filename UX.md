@@ -67,6 +67,9 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Keyboard / screen reader | Each screen moves focus to its heading, forms to their first field. Sheets close with Esc. Visible focus ring. |
 | Reduced motion | Sheets, notification and press feedback don't animate. |
 
+## Demo person (3 Dec)
+The person using the phone is **May Johnson** (the Apple and Google sheets, Home, notifications, "from May’s upload"), so the journey follows May from sign-up to her own TV ("May’s TV"). Sarah Johnson stays in The Johnsons as another family member: the admin a joiner asks (F2, F3), her moments in the feed. Whoever scans the TV’s small QR is Tom Nguyen.
+
 ## Language
 All wording uses **Australian English**: -ise spellings and colour/favourite, Mum and Nan, mobile number, suburb and postcode, lounge room, footy, afternoon tea; dates as 25 December 2026; times as 6:40 pm; single quotation marks (‘You’re in’). Demo people and places are Australian (Victorian suburbs, +61 numbers, Daylesford). Apple and Google system sheets keep their own wording.
 
@@ -226,10 +229,10 @@ The contract (both repos' `CLAUDE.md`): right after connecting, either way, the 
 | They skip it on the TV | With no name from the family, it stays "New TV" and the family screen row reads "Not named yet" with a pink **Name it**. |
 | **Name this TV** (family screen → tap a TV) | A sheet: "Whose TV is it? Their name shows on everyone’s phone, and the TV greets them with it." One field, Their first name, and a live preview, "Shows as Lisa’s TV". Typing "Lisa’s TV" or "Lisa's" still gives "Lisa’s TV". Save stays dimmed until a name is typed. Saving shows the toast "Saved. It’s Lisa’s TV now." Cancel, tap outside or Esc changes nothing. A named TV can be renamed the same way. While the TV is asking right now, the sheet says so ("You can name it here instead"). A TV still waiting for its code can't be named yet. |
 
-Demo: the name typed on the TV is "Lisa", 6 s after Home opens. Review links: `#p-tv-naming` (connected, naming itself → Lisa’s TV) · `#p-tv-unnamed` (skipped on the TV: name it on the family screen).
+Demo: 6 s after Home opens, a name is typed on the TV: a TV scanned in front of you is your own, so it becomes **May’s TV**; a TV set up by message is someone else’s, so it becomes **Lisa’s TV**. Review links: `#p-tv-naming` (connected, naming itself → Lisa’s TV) · `#p-tv-unnamed` (skipped on the TV: name it on the family screen).
 
 ## Live on the phone (1 Dec: the phone side of the TV's Live; ships after the 14 Dec launch)
-The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live starts only when the person in front of the TV **chooses** to watch (Play the timeline, a story, a memory, a moment, or "Watch while you wait" on the TV's first use). The phone side is how the family hears about it, says hi and sees the reaction. Demo: Sarah's phone, while Lisa (Mum) watches "Christmas at Mum’s" on Lisa’s TV.
+The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live starts only when the person in front of the TV **chooses** to watch (Play the timeline, a story, a memory, a moment, or "Watch while you wait" on the TV's first use). The phone side is how the family hears about it, says hi and sees the reaction. Demo: May's phone (May Johnson, Lisa's daughter), while Lisa (Mum) watches "Christmas at Mum’s" on Lisa’s TV.
 
 ### Who hears about it
 - Only the people whose photos are on screen get the notification, and only they can open the Live screen. These are the people the TV names in its pill ("Sarah and Ed can say hi"), so the TV never says someone can say hi who wasn't told.

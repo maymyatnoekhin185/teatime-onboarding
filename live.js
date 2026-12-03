@@ -2,7 +2,7 @@
 // The TV is live only when the person in front of it CHOSE to watch. The people whose photos are on screen get one
 // notification ("Lisa is watching Christmas at Mum’s. Say hi"), open the Live screen, see what's on her TV, and say hi.
 // Lisa can't type back; she reacts with the remote, and the sender sees it here. The TV side lives in the TV repo.
-// Demo: Sarah's phone. The other phones (Ed) and the TV (Lisa's reactions, the watch ending) are simulated.
+// Demo: May's phone (May Johnson, Lisa's daughter). The other phones (Ed) and the TV (Lisa's reactions, the watch ending) are simulated.
 (() => {
   const SWAP_MS = 4000; // the TV card follows her TV: one photo every few seconds
   const MAX = 120; // characters per message, so it reads well on the TV (to confirm with the TV design)
@@ -20,7 +20,7 @@
 
   /* ---------- State: a watch starting, messages, reactions, the watch ending ---------- */
 
-  // Lisa chose to watch "Christmas at Mum’s" on her TV. Sarah's photos are on screen, so Sarah is told.
+  // Lisa chose to watch "Christmas at Mum’s" on her TV. May's photos are on screen, so May is told.
   function startWatch({ minutesAgo = 1, msgs = [] } = {}) {
     const started = Date.now() - minutesAgo * 60000;
     const id = `w${Date.now()}`;
@@ -222,7 +222,7 @@
 
   /* ---------- Review links ---------- */
 
-  // Sarah in The Johnsons (admin), Lisa’s TV on.
+  // May in The Johnsons (admin, in Sarah's place), Lisa’s TV on.
   function seedFamily() {
     freshState();
     const fam = johnsonsFamily("admin");

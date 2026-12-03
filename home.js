@@ -409,10 +409,12 @@ function runHomeTimers(route, screen) {
 
 // The TV was named on the TV: every phone now says "Lisa's TV", and whoever connected it is told it's ready.
 // Repaints the chip and shows the banner in place, so the photos counting in on Home carry on.
-function tvNamedItself(screen, typed = "Lisa") {
+function tvNamedItself(screen, typed) {
   const f = currentFamily();
   const tv = f?.tvs.find((t) => t.naming);
   if (!tv) return;
+  // Demo: a TV set up by message is someone else's (Lisa types her name); a TV scanned in front of you is your own.
+  typed = typed || (tv.who ? "Lisa" : me().first);
   const name = `${typed}’s TV`;
   updateFamily(f.id, { tvs: f.tvs.map((t) => (t.naming && t.name === tv.name ? { ...t, name, naming: false, who: typed } : t)) });
   const n = f.moments.reduce((sum, m) => sum + (m.count || m.photos.length), 0);
@@ -897,7 +899,7 @@ function initTabForms() {
 // Each preset fills in the choices a person would have made, then opens the screen it leads to.
 function freshState(extra = {}) {
   sessionStorage.removeItem(SESSION_KEY);
-  saveSession({ path: "a", first: "Sarah", last: "Johnson", provider: "google", uploads: 0, events: [], families: [], ...extra });
+  saveSession({ path: "a", first: "May", last: "Johnson", provider: "google", uploads: 0, events: [], families: [], ...extra });
 }
 function bulkMoment() {
   return { kind: "bulk", photos: cycle(PHOTO_SET, 8), count: TOTAL_FOUND, meta: `${TOTAL_FOUND} photos · May – Oct 2026`, caption: "" };
