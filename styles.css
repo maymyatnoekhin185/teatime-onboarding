@@ -1470,3 +1470,8 @@ button.group-row:active { background: rgba(255, 255, 255, .06); }
   .art-scan { opacity: 0; }
   .art-tick { transform: scale(1); }
 }
+
+/* Name this TV (family screen): the row's "Name it" link and the sheet's field */
+.name-tv-link { flex-shrink: 0; color: var(--accent); font: 600 14px/18px var(--font-title); }
+.name-tv-sheet .body-small { margin: 6px 0 14px; }
+.name-tv-sheet .hint { margin: 8px 0 16px; }

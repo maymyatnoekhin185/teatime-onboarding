@@ -401,7 +401,8 @@ function initFamilyForms() {
     if (!name) return familyForm.family.focus();
     saveSession({ family: name, familyDraft: name, community: null, resident: null });
     // Path A started on the TV: that TV is added to the family named here (A1 note).
-    ensureOwnFamily(name, loadSession().path === "a" ? { tvs: [{ name: "Lisa’s TV", place: "Lounge room", state: "on" }] } : {});
+    // It asks "Who's watching?" on the TV next, and takes the name typed there (home.js: tvNamedItself).
+    ensureOwnFamily(name, loadSession().path === "a" ? { tvs: [{ name: NEW_TV, place: "Lounge room", state: "on", naming: true }] } : {});
     go(photoPrompt());
   });
 
@@ -848,7 +849,7 @@ const NEW_ENTER = {
     screen.querySelector("[data-shared-photo]").src = photoSrc(m.photos[0]);
     screen.querySelector("[data-shared-title]").textContent = `Shared to ${f?.name || "your family"}`;
     screen.querySelector("[data-shared-sub]").textContent = tv
-      ? (ownerOf(tv.name) && tv.name !== "Lounge room TV" ? `${ownerOf(tv.name)} will see it on the TV within a minute.` : "It’ll be on the TV within a minute.")
+      ? (!unnamedTv(tv) && ownerOf(tv.name) ? `${ownerOf(tv.name)} will see it on the TV within a minute.` : "It’ll be on the TV within a minute.")
       : tvWaiting(f) ? `It plays as soon as ${tvWaiting(f).name} is connected.` : "It plays as soon as a TV is connected.";
     screen.querySelector("[data-last-free]").hidden = !(needsPaywall() && !lockedCount());
   },
@@ -978,7 +979,7 @@ function render() {
 /* ---------- Clicks ---------- */
 
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-go], [data-todo], [data-share], [data-push], [data-signin], [data-sheet-close], [data-sheet-confirm], [data-email-option], [data-back], [data-picker], [data-photos-found], [data-all-confirm], [data-pick-tile], [data-picker-photo], [data-picker-close], [data-picker-next], [data-tv-later], [data-tv-scan], [data-connect-close], [data-invite], [data-story], [data-story-close], [data-approve], [data-not-family], [data-resident-join], [data-care-continue], [data-subscribe], [data-not-now], [data-paywall-back], [data-community], [data-nav], [data-group-toggle], [data-switch-family], [data-like], [data-save], [data-more], [data-save-item], [data-save-confirm], [data-more-action], [data-confirm-yes], [data-overlay-close], [data-dismiss-nudge], [data-open-family], [data-connect-family], [data-share-pin], [data-leave-family], [data-delete-family], [data-mark-read], [data-send-all], [data-keep-all], [data-skip-photos], [data-ask-join], [data-shared-done], [data-upload-cancel], [data-toggle-members], [data-unlock], [data-tv-chip], [data-tv-add], [data-feed-tab]");
+  const el = e.target.closest("[data-go], [data-todo], [data-share], [data-push], [data-signin], [data-sheet-close], [data-sheet-confirm], [data-email-option], [data-back], [data-picker], [data-photos-found], [data-all-confirm], [data-pick-tile], [data-picker-photo], [data-picker-close], [data-picker-next], [data-tv-later], [data-tv-scan], [data-connect-close], [data-invite], [data-story], [data-story-close], [data-approve], [data-not-family], [data-resident-join], [data-care-continue], [data-subscribe], [data-not-now], [data-paywall-back], [data-community], [data-nav], [data-group-toggle], [data-switch-family], [data-like], [data-save], [data-more], [data-save-item], [data-save-confirm], [data-more-action], [data-confirm-yes], [data-overlay-close], [data-dismiss-nudge], [data-open-family], [data-connect-family], [data-share-pin], [data-leave-family], [data-delete-family], [data-mark-read], [data-send-all], [data-keep-all], [data-skip-photos], [data-ask-join], [data-shared-done], [data-upload-cancel], [data-toggle-members], [data-unlock], [data-tv-chip], [data-tv-add], [data-feed-tab], [data-name-tv]");
   if (!el) return;
   if (handleNewClick(el)) return;
   if (el.dataset.go) {

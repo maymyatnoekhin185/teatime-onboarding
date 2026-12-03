@@ -41,7 +41,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | `#a3` / `#b2` | 128 photos | Send now → Home with the bulk moment arriving (path A) / Keep these → B3 · "+120" → All 128 · Choose my own → picker · Skip → empty Home |
 | `#all-photos` | All 128 photos | All ticked; tap to leave out; button counts what's left ("Send 127 photos" / "Keep 127 photos") → A4 / B3. Back discards changes |
 | `#picker` | Choose my own · picker | Tap to number photos (max 10, toast past that); preview shows the last tapped; Next · N → New moment. X → where it was opened from |
-| `#moment` | New moment | Caption optional; "Sharing to" = current family + free uploads left. Share → uploads over the preview → Shared → Home (D3 sheet on the first share with no TV; B3 during path B onboarding) |
+| `#moment` | New moment | Caption optional, up to 250 characters (the TV shows all of it, 3 Dec contract); "Sharing to" = current family + free uploads left. Share → uploads over the preview → Shared → Home (D3 sheet on the first share with no TV; B3 during path B onboarding) |
 | `#b3` | Where should they play? | Row 1 → B4 · row 2 → B5 · Later → Home (moments waiting for a TV) |
 | `#b4` | Open TeaTime on the TV | Three steps as a vertical stepper (number, title, line). Each time it opens they play in order: number pops in, its text slides in, the line draws down to the next number (reduced motion: shown at once). Scan the TV’s code → TV on → Home (kept photos arrive) · Later as B3 |
 | `#b5` | Add another TV | Send set-up → B6 |
@@ -115,7 +115,7 @@ Figma draws many Home frames (A4, A5, A6, B7, B8, D1, D4, D5, G1, the joined fam
 Bottom nav on Home and every tab: Home · Families · + (share) · Notifications · Profile. The selected tab is a filled white icon with a white dot, the others are white at 60%, and the gradient "+" is the only colour.
 
 ### Review list: "Start as…" presets
-Each fills in the choices a person would have made and opens Home (or its sheet): uploaded everything + TV on · uploading · chose 6 photos + TV on · kept photos, waiting for Mum's TV · skipped everything · shared, no TV · TV on, invite family · joined by PIN · asked to join, waiting · admin with a request · two families, two TVs (one off) · care community, linked · care community, waiting to confirm · 3 free uploads used · 4th upload, locked moment. Everything else is reached by clicking through.
+Each fills in the choices a person would have made and opens Home (or its sheet): uploaded everything + TV on · uploading · chose 6 photos + TV on · kept photos, waiting for Mum's TV · skipped everything · shared, no TV · TV on, invite family · joined by PIN · asked to join, waiting · admin with a request · two families, two TVs (one off) · care community, linked · care community, waiting to confirm · 3 free uploads used · 4th upload, locked moment · TV connected, naming itself · TV skipped its name. Everything else is reached by clicking through.
 
 ### Colours (Option 3, chosen by the client on 25 Nov)
 The client picked Option 3 "Analogous" from the four options in Figma `13960:30674` ("CTA colour options"). The other three options, the colour switcher and the Compare view have been removed. The Figma source for every colour is the Uplift V2 colour styles on the page "Style Guide + assets for version 2".
@@ -215,8 +215,21 @@ The picker shows Classic, then three groups.
 ### Review links
 `#xmas-summer` (warm look) · `#xmas-snow` · `#xmas-off` · `#app-icon` · `#g4` (Christmas Memory) · `#xmas-shared` (Shared with the star burst). The first three fill in "uploaded everything, TV on" if nothing is set up yet.
 
+## The TV names itself: the phone side (3 Dec)
+The contract (both repos' `CLAUDE.md`): right after connecting, either way, the TV asks **"Who's watching?"** and the person in front of it types their first name. That name labels the TV everywhere. If they skip it, the TV keeps the name the family gave it on the phone.
+
+| Moment | What the phone shows |
+|---|---|
+| Just connected (scanned on B4, or path A at E1) | The TV is a **New TV**. Home chip "TV on". TV list and family screen: "New TV · Asking “Who’s watching?”". Notification row: "Your TV is connected. It’s asking who’s watching." |
+| Connected from a set-up message (B5/B6) | It keeps the name the family gave it ("Mum’s TV") while it asks. |
+| They type their name on the TV | Every phone updates to **"Lisa’s TV"**: the chip ("Lisa’s TV on"), the TV list, the family screen, "Seen on Lisa’s TV". Whoever connected it gets the banner and a row: "**Lisa’s TV is ready.** Your 128 moments are on it." (the same words as the phone the TV draws on "Who's watching?"). The photos counting in on Home carry on underneath. |
+| They skip it on the TV | With no name from the family, it stays "New TV" and the family screen row reads "Not named yet" with a pink **Name it**. |
+| **Name this TV** (family screen → tap a TV) | A sheet: "Whose TV is it? Their name shows on everyone’s phone, and the TV greets them with it." One field, Their first name, and a live preview, "Shows as Lisa’s TV". Typing "Lisa’s TV" or "Lisa's" still gives "Lisa’s TV". Save stays dimmed until a name is typed. Saving shows the toast "Saved. It’s Lisa’s TV now." Cancel, tap outside or Esc changes nothing. A named TV can be renamed the same way. While the TV is asking right now, the sheet says so ("You can name it here instead"). A TV still waiting for its code can't be named yet. |
+
+Demo: the name typed on the TV is "Lisa", 6 s after Home opens. Review links: `#p-tv-naming` (connected, naming itself → Lisa’s TV) · `#p-tv-unnamed` (skipped on the TV: name it on the family screen).
+
 ## Live on the phone (1 Dec: the phone side of the TV's Live; ships after the 14 Dec launch)
-The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live starts only when the person in front of the TV **chooses** to watch (Play the timeline, a story, a memory, a moment, the first viewing). The phone side is how the family hears about it, says hi and sees the reaction. Demo: Sarah's phone, while Lisa (Mum) watches "Christmas at Mum’s" on Lisa’s TV.
+The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live starts only when the person in front of the TV **chooses** to watch (Play the timeline, a story, a memory, a moment, or "Watch while you wait" on the TV's first use). The phone side is how the family hears about it, says hi and sees the reaction. Demo: Sarah's phone, while Lisa (Mum) watches "Christmas at Mum’s" on Lisa’s TV.
 
 ### Who hears about it
 - Only the people whose photos are on screen get the notification, and only they can open the Live screen. These are the people the TV names in its pill ("Sarah and Ed can say hi"), so the TV never says someone can say hi who wasn't told.

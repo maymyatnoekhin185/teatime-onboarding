@@ -81,6 +81,12 @@ const isMineMoment = (m) => m.kind === "bulk" || m.kind === "own";
 const tvOnList = (f) => (f?.tvs || []).filter((t) => t.state === "on");
 const tvWaiting = (f) => (f?.tvs || []).find((t) => t.state === "waiting");
 const ownerOf = (tvName) => (tvName || "").replace(/’s TV$/, "");
+// The TV names itself (30 Nov contract): right after connecting it asks "Who's watching?" (`naming`). Until a name is
+// typed there, or given on the phone, it is a "New TV" ("Lounge room TV" is the older demo name for the same thing).
+const NEW_TV = "New TV";
+// A name the family gave it on the phone ("Mum’s TV" from a set-up message) shows until the TV is named.
+const unnamedTv = (t) => !!t && (t.name === NEW_TV || t.name === "Lounge room TV");
+const tvSub = (t) => t.state === "waiting" ? "Waiting for the code" : t.naming ? "Asking “Who’s watching?”" : unnamedTv(t) ? "Not named yet" : null;
 
 // Add a moment the person made to the current family (newest first).
 // Locked moments: uploaded after the 3 free ones, waiting for a subscription.
@@ -124,9 +130,8 @@ function startBulkUpload() {
 function connectTvHere() {
   const f = currentFamily();
   if (!f) return;
-  const name = loadSession().path === "a" ? "Lisa’s TV" : "Lounge room TV";
-  updateFamily(f.id, { tvs: [{ name, place: "Lounge room", state: "on" }] });
-  addEvent({ kind: "tv", text: `<b>${name}</b> is connected`, icon: "tv" });
+  updateFamily(f.id, { tvs: [{ name: NEW_TV, place: "Lounge room", state: "on", naming: true }] });
+  addEvent({ kind: "tv", text: "<b>Your TV</b> is connected. It’s asking who’s watching.", icon: "tv" });
   if (f.moments.some((m) => m.kind === "bulk")) startBulkUpload();
   else if (f.moments.length) saveSession({ inviteNudge: true });
 }
@@ -161,7 +166,7 @@ function tvChip(f) {
   if (s.uploading && on.length) return { label: "TV on", on: true };
   if (paired.length > 1 && on.length < paired.length) return { label: `${on.length} of ${paired.length} TVs on`, on: on.length > 0 };
   if (on.length > 1) return { label: `${on.length} TVs on`, on: true };
-  if (on.length === 1) return { label: on[0].name === "Lounge room TV" ? "TV on" : `${on[0].name} on`, on: true };
+  if (on.length === 1) return { label: unnamedTv(on[0]) ? "TV on" : `${on[0].name} on`, on: true };
   if (paired.length) return { label: paired.length > 1 ? "TVs off" : "TV off", on: false };
   return { label: "No TV yet", on: false, toTv: true };
 }
@@ -169,7 +174,7 @@ function tvChip(f) {
 // The chip's popup: every TV in the family with its state, then Send a moment now / Add new TV.
 function tvMenuMarkup(f) {
   const rows = (f?.tvs || []).map((t) => {
-    const sub = t.state === "on" ? `On · ${t.seen || "seen just now"}` : t.state === "off" ? `Off · ${t.seen || "last seen yesterday"}` : "Waiting for the code";
+    const sub = tvSub(t) || (t.state === "on" ? `On · ${t.seen || "seen just now"}` : `Off · ${t.seen || "last seen yesterday"}`);
     return `
       <div class="tv-menu-row">
         <img src="assets/icon-tv-small.svg" alt="" width="22" height="22">
@@ -379,7 +384,7 @@ function runHomeTimers(route, screen) {
     // In real life this happens whenever the other TV types the code.
     later(() => {
       const f = currentFamily();
-      updateFamily(f.id, { tvs: f.tvs.map((t) => (t.state === "waiting" ? { ...t, state: "on" } : t)) });
+      updateFamily(f.id, { tvs: f.tvs.map((t) => (t.state === "waiting" ? { ...t, state: "on", naming: true } : t)) });
       addEvent({ kind: "tv", text: `<b>${waiting.name}</b> is connected`, icon: "tv" });
       queuePush(setupText(loadSetup()).push);
       if (f.moments.some((m) => m.kind === "bulk")) startBulkUpload();
@@ -387,6 +392,8 @@ function runHomeTimers(route, screen) {
       renderHome("home", screen);
     }, 5000);
   }
+  // The person in front of the TV types their name on "Who's watching?" (in real life whenever they do).
+  if (route === "home" && currentFamily()?.tvs.some((t) => t.naming)) later(() => tvNamedItself(screen), 6000);
   if (s.joinPending && route === "home") {
     // Stand-in for the admin tapping Approve on their phone.
     later(() => {
@@ -398,6 +405,52 @@ function runHomeTimers(route, screen) {
       renderHome("home", screen);
     }, 5000);
   }
+}
+
+// The TV was named on the TV: every phone now says "Lisa's TV", and whoever connected it is told it's ready.
+// Repaints the chip and shows the banner in place, so the photos counting in on Home carry on.
+function tvNamedItself(screen, typed = "Lisa") {
+  const f = currentFamily();
+  const tv = f?.tvs.find((t) => t.naming);
+  if (!tv) return;
+  const name = `${typed}’s TV`;
+  updateFamily(f.id, { tvs: f.tvs.map((t) => (t.naming && t.name === tv.name ? { ...t, name, naming: false, who: typed } : t)) });
+  const n = f.moments.reduce((sum, m) => sum + (m.count || m.photos.length), 0);
+  const more = n ? ` Your ${n} moments are on it.` : "";
+  addEvent({ kind: "tv", icon: "tv", text: `<b>${escapeHtml(name)}</b> is ready.${more}` });
+  if (!screen?.isConnected || location.hash.slice(1) !== "home") return queuePush(`${name} is ready.${more}`);
+  const chip = tvChip(currentFamily());
+  screen.querySelector("[data-tv-chip]").innerHTML = `<img src="assets/status-dot-${chip.on ? "green" : "grey"}.svg" alt="">${escapeHtml(chip.label)}`;
+  const push = screen.querySelector("[data-push]");
+  screen.querySelector("[data-push-body]").textContent = `${name} is ready.${more}`;
+  push.dataset.pushGo = "";
+  push.classList.add("is-shown");
+  later(() => push.classList.remove("is-shown"), 6000);
+  paintNav(screen, "home");
+}
+
+// Name this TV from the phone (when it was skipped on the TV, or to change it): "{first name}’s TV".
+function openNameTv(familyId, index) {
+  const f = families().find((x) => x.id === familyId);
+  const tv = f?.tvs[index];
+  if (!tv) return;
+  openOverlay("name-tv", (layer) => {
+    const form = layer.querySelector("form");
+    form.dataset.family = familyId;
+    form.dataset.index = index;
+    form.first.value = unnamedTv(tv) ? "" : ownerOf(tv.name);
+    layer.querySelector("[data-name-tv-sub]").textContent = tv.naming
+      ? "It’s asking “Who’s watching?” on the TV right now. You can name it here instead."
+      : "Whose TV is it? Their name shows on everyone’s phone, and the TV greets them with it.";
+    paintNameTv(form);
+  });
+  device.querySelector('[data-overlay="name-tv"] input').focus({ preventScroll: true });
+}
+const typedFirst = (v) => v.trim().replace(/[’']s\s+TV$/i, "").replace(/[’']s$/i, "").trim();
+function paintNameTv(form) {
+  const first = typedFirst(form.first.value);
+  form.querySelector("[data-name-tv-preview]").textContent = first ? `Shows as ${first}’s TV` : "Shows as “…’s TV”";
+  form.querySelector("[type=submit]").disabled = !first;
 }
 
 // What a family member's notifications look like once they're in a family with others.
@@ -547,12 +600,20 @@ const TAB_ENTER = {
       + (f.members.length > 5 ? `<span class="member-disc is-stack is-more">+${f.members.length - 5}</span>` : "");
     // TVs: one grouped card, a row per TV with its state, and "Add a TV" at the end.
     screen.querySelector("[data-tv-label]").textContent = f.tvs.length > 1 ? `TVs · ${f.tvs.length}` : "TV";
-    screen.querySelector("[data-family-tvs]").innerHTML = f.tvs.map((t) => `
-        <div class="group-row">
+    // A paired TV can be named (or renamed) here: "Name it" while it has no name yet.
+    screen.querySelector("[data-family-tvs]").innerHTML = f.tvs.map((t, i) => {
+      const tag = t.state === "waiting" ? "div" : "button";
+      const attrs = tag === "button" ? ` type="button" data-name-tv="${i}" aria-label="${escapeHtml(t.name)}. ${unnamedTv(t) ? "Name this TV" : "Rename this TV"}"` : "";
+      const end = tag === "button" && unnamedTv(t)
+        ? `<span class="name-tv-link">Name it</span>`
+        : `<span class="state-pill ${t.state === "on" ? "is-on" : "is-waiting"}">${t.state === "on" ? "On" : t.state === "off" ? "Off" : "Waiting"}</span>`;
+      return `
+        <${tag} class="group-row"${attrs}>
           <span class="row-icon is-glass"><img src="assets/icon-tv.svg" alt="" width="20" height="20"></span>
-          <span class="row-text"><span class="row-title">${escapeHtml(t.name)}</span><span class="row-sub">${t.state === "on" ? (t.place ? escapeHtml(t.place) : "Playing now") : t.state === "off" ? `Off · ${escapeHtml(t.seen || "last seen yesterday")}` : "Waiting for the code"}</span></span>
-          <span class="state-pill ${t.state === "on" ? "is-on" : "is-waiting"}">${t.state === "on" ? "On" : t.state === "off" ? "Off" : "Waiting"}</span>
-        </div>`).join("") + `
+          <span class="row-text"><span class="row-title">${escapeHtml(t.name)}</span><span class="row-sub">${escapeHtml(tvSub(t) || (t.state === "on" ? (t.place || "Playing now") : `Off · ${t.seen || "last seen yesterday"}`))}</span></span>
+          ${end}
+        </${tag}>`;
+    }).join("") + `
         <button class="group-row group-add" type="button" data-connect-family="${f.id}">
           <span class="row-icon is-add"><img src="assets/icon-plus.svg" alt="" width="18" height="18"></span>
           <span class="row-text"><span class="row-title">${f.tvs.length ? "Add another TV" : "Connect a TV"}</span>${f.tvs.length ? "" : `<span class="row-sub">So moments play on the big screen</span>`}</span>
@@ -768,6 +829,8 @@ function handleHomeClick(el, e) {
         toast(del ? `${f.name} deleted` : `You left ${f.name}`);
       },
     });
+  } else if (el.dataset.nameTv) {
+    openNameTv(loadSession().familyView || currentFamily()?.id, Number(el.dataset.nameTv));
   } else if (el.hasAttribute("data-mark-read")) {
     markAllRead();
     TAB_ENTER.notifications("notifications", screen);
@@ -796,6 +859,19 @@ function initTabForms() {
     updateFamily(id, { name: edit.name.value.trim(), forWhom: edit.forWhom.value.trim() });
     go("family", { replace: true });
     toast("Family updated");
+  });
+  const nameTv = document.getElementById("name-tv-form");
+  nameTv.addEventListener("input", () => paintNameTv(nameTv));
+  nameTv.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const first = typedFirst(nameTv.first.value);
+    if (!first) return nameTv.first.focus();
+    const name = `${first}’s TV`;
+    const index = Number(nameTv.dataset.index);
+    updateFamily(nameTv.dataset.family, (fam) => ({ tvs: fam.tvs.map((t, k) => (k === index ? { ...t, name, naming: false, who: first } : t)) }));
+    closeOverlays();
+    TAB_ENTER.family("family", device.querySelector('[data-screen="family"]'));
+    toast(`Saved. It’s ${name} now.`);
   });
   const create = document.getElementById("family-new-form");
   create.addEventListener("input", () => {
@@ -869,6 +945,10 @@ const PRESETS = {
     saveSession({ homeFeed: "community", connectSeen: true });
     return "home";
   },
+  // The TV names itself: connected, asking "Who's watching?" on the TV, then it becomes Lisa’s TV with a notification.
+  "p-tv-naming": () => { freshState({ path: "b" }); ensureOwnFamily("The Johnsons"); addMyMoment(bulkMoment()); saveSession({ uploads: 1 }); connectTvHere(); saveSession({ uploading: null }); return "home"; },
+  // Skipped on the TV, so it has no name: name it from the family screen.
+  "p-tv-unnamed": () => { freshState({ path: "b" }); ensureOwnFamily("The Johnsons", { tvs: [{ name: NEW_TV, place: "Lounge room", state: "on" }] }); addMyMoment(bulkMoment()); saveSession({ uploads: 1, familyView: "own" }); return "family"; },
   "p-paywall": () => { PRESETS["p-bulk"](); saveSession({ uploads: 3 }); return "home"; },
   "p-locked": () => {
     PRESETS["p-bulk"]();

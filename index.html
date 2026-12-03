@@ -37,6 +37,8 @@
     <a href="#p-care-pending">Care community, waiting to confirm</a>
     <a href="#p-paywall">3 free uploads used</a>
     <a href="#p-locked">4th upload, locked moment</a>
+    <a href="#p-tv-naming">TV connected, naming itself</a>
+    <a href="#p-tv-unnamed">TV skipped its name: name it here</a>
     <p class="flow-nav-group">Christmas (proposal)</p>
     <a href="#xmas-summer">Warm Australian look</a>
     <a href="#xmas-snow">Snow look</a>
@@ -835,7 +837,7 @@
           </div>
           <label class="caption-field">
             <span class="sr-only">Caption (optional)</span>
-            <textarea name="caption" rows="1" placeholder="Write a caption…" maxlength="200" enterkeyhint="done"></textarea>
+            <textarea name="caption" rows="1" placeholder="Write a caption…" maxlength="250" enterkeyhint="done"></textarea>
           </label>
           <button class="share-to" type="button" data-todo="Choosing another group">
             <span class="share-to-avatar" data-family-initial-share><img src="assets/icon-users-choose.svg" alt="" width="18" height="18"></span>
@@ -963,6 +965,18 @@
         <div class="save-grid" data-save-grid></div>
         <button class="btn btn-primary" type="button" data-save-confirm>Save</button>
       </div>
+    </div>
+    <div class="sheet-overlay" data-overlay="name-tv" hidden>
+      <div class="connect-dim" data-overlay-close></div>
+      <form class="option-sheet confirm-sheet name-tv-sheet" id="name-tv-form" role="dialog" aria-modal="true" aria-labelledby="name-tv-title" novalidate>
+        <span class="connect-grabber" aria-hidden="true"></span>
+        <h2 id="name-tv-title" class="confirm-title">Name this TV</h2>
+        <p class="body-small" data-name-tv-sub></p>
+        <label class="field"><span class="field-label">Their first name</span><input class="field-box is-glass" name="first" type="text" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Lisa"></label>
+        <p class="hint" data-name-tv-preview></p>
+        <button class="btn btn-primary" type="submit" disabled>Save</button>
+        <button class="btn btn-tertiary" type="button" data-overlay-close>Cancel</button>
+      </form>
     </div>
     <div class="sheet-overlay" data-overlay="confirm" hidden>
       <div class="connect-dim" data-overlay-close></div>
