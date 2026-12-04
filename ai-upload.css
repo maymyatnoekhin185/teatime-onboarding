@@ -1,0 +1,103 @@
+/* TeaTime — AI bulk upload (#3156): the scan on A3 / B2, one event's sheet, Who's in your photos?, the Home card. */
+
+/* ---------- A3 / B2: scanning, then the events ---------- */
+.scan { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+.scan-progress { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 2px; }
+.scan-bar { position: relative; height: 4px; border-radius: 2px; background: var(--tt-glass-light-8); overflow: hidden; }
+.scan-bar > span {
+  position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--cta-bg);
+  transition: width .6s cubic-bezier(.2, .8, .2, 1);
+}
+.scan-bar::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: translateX(-100%); animation: scan-sheen 1.4s linear infinite;
+}
+@keyframes scan-sheen { to { transform: translateX(100%); } }
+.scan-count { font: 500 14px/18px var(--font-title); color: #fff; }
+.scan-note { margin: 0; font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .5); }
+
+.scan-list { display: flex; flex-direction: column; gap: 8px; }
+.scan-event {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 8px 10px 8px 8px; border-radius: 18px; text-align: left;
+  background: var(--tt-glass-light-8); border: 1px solid var(--tt-border-glass-soft);
+  transition: opacity .2s;
+}
+.scan-event:active { background: rgba(255, 255, 255, .12); }
+.scan-event.is-new { animation: scan-in .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes scan-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.scan-cover { position: relative; width: 60px; height: 60px; flex-shrink: 0; }
+.scan-cover img { position: absolute; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.scan-cover img:first-child { right: 0; top: 0; opacity: .7; transform: rotate(6deg); }
+.scan-cover img:last-child { left: 0; bottom: 0; }
+.scan-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.scan-title { font: 600 16px/20px var(--font-title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan-meta { font: 400 13px/18px var(--font-body); color: var(--tt-text-secondary); }
+.scan-chevron { opacity: .5; flex-shrink: 0; }
+.scan-event.is-dropped .scan-cover, .scan-event.is-dropped .scan-title { opacity: .4; }
+.scan-event.is-dropped .scan-title { text-decoration: line-through; }
+.scan-left-out { padding: 6px 2px; text-align: left; font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .5); }
+.scan-left-out span { color: var(--accent); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+  .scan-event.is-new { animation: none; }
+  .scan-bar::after { animation: none; }
+}
+
+/* ---------- One event's sheet ---------- */
+.event-sheet { gap: 10px; padding-left: 16px; padding-right: 16px; touch-action: auto; }
+.event-caption { min-height: 64px; resize: none; font: 400 16px/22px var(--font-body); }
+.event-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.event-grid .pick-tile { border-radius: 10px; }
+.event-more {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px;
+  background: var(--tt-glass-light-8); font: 600 15px/20px var(--font-title); color: var(--tt-text-secondary);
+}
+.event-sheet .btn-tertiary.is-danger { color: #ff453a; }
+
+/* ---------- Left out: generic tiles (the real ones stay on the phone) ---------- */
+.left-out-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 2px; }
+.left-out-tile {
+  display: flex; align-items: flex-end; aspect-ratio: 1; padding: 8px; border-radius: 10px;
+  font: 500 11px/14px var(--font-title); color: rgba(255, 255, 255, .55);
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .07) 0 6px, transparent 6px 14px), var(--tt-glass-light-8);
+}
+.left-out-tile.is-receipt { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .12) 0 3px, transparent 3px 9px), rgba(255, 255, 255, .05); }
+.left-out-tile.is-doc { background: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)) 8px 10px / 60% 6px no-repeat, repeating-linear-gradient(180deg, rgba(255, 255, 255, .06) 0 4px, transparent 4px 10px), var(--tt-glass-light-8); }
+
+/* ---------- Who's in your photos? ---------- */
+.people-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.person-row { display: flex; align-items: center; gap: 14px; }
+.person-face { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; padding: 2px; background: var(--cta-bg); }
+.person-face > span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.person-face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); }
+.person-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.person-seen { font: 400 13px/18px var(--font-body); color: var(--tt-text-secondary); }
+
+/* ---------- Home: the quiet card ---------- */
+.ai-card {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "pic text close" ". cta cta";
+  align-items: center; column-gap: 12px; row-gap: 10px; padding: 12px 10px 12px 14px;
+}
+/* Stops short of the Memories rings column, so the rings stay where they are. */
+.home .ai-card { right: 88px; }
+.ai-card .ai-faces, .ai-card .ai-thumbs { grid-area: pic; }
+.ai-card .nudge-text { grid-area: text; }
+.ai-card .nudge-btn { grid-area: cta; justify-self: start; }
+.ai-card .ai-card-close { grid-area: close; align-self: start; }
+.ai-faces, .ai-thumbs { display: flex; flex-shrink: 0; }
+.ai-faces img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #1a1226; }
+.ai-faces img + img { margin-left: -12px; }
+.ai-thumbs img { width: 36px; height: 44px; border-radius: 8px; object-fit: cover; border: 2px solid #1a1226; }
+.ai-thumbs img + img { margin-left: -16px; transform: rotate(6deg); }
+.ai-card .nudge-title { font-size: 16px; line-height: 20px; }
+.ai-card .nudge-sub { font-size: 13px; line-height: 18px; }
+.ai-card-close {
+  width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: rgba(255, 255, 255, .1);
+  -webkit-mask: none; position: relative;
+}
+.ai-card-close::before {
+  content: ""; position: absolute; inset: 0; background: #fff;
+  -webkit-mask: url("assets/icon-close.svg") center / 14px no-repeat; mask: url("assets/icon-close.svg") center / 14px no-repeat;
+}
+.home.is-community .ai-card { display: none; }

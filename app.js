@@ -59,7 +59,7 @@ const photoPrompt = () => (loadSession().path === "b" ? "b-a2" : "a2");
 function startNewAccount() {
   saveSession({ families: [], familyId: null, uploads: 0, subscribed: false, events: [], push: null, uploading: null, joinPending: false,
     pendingMoment: null, inviteNudge: false, inviteDismissed: false, connectSeen: false, community: null, resident: null,
-    homeFeed: null, paywallFrom: null, lastShared: null, picked: [], caption: "" });
+    homeFeed: null, paywallFrom: null, lastShared: null, picked: [], caption: "", scan: null, people: null, suggest: null });
 }
 const afterSignIn = () => (loadSession().joinVia === "tvqr" ? "f1" : "e1");
 
@@ -90,8 +90,8 @@ function setupText({ who, tv }) {
     waiting: `Waiting for ${name ? name + "’s" : "their"} TV`,
     connectedLabel: `${name ? name + "’s" : "Their"} TV on`,
     push: name === "Mum"
-      ? "Mum’s TV is connected. Her 27 moments are playing."
-      : `${name ? name + "’s" : "Their"} TV is connected. 27 moments are playing.`,
+      ? "Mum’s TV is connected. Your photos are playing on it."
+      : `${name ? name + "’s" : "Their"} TV is connected. Your photos are playing on it.`,
   };
 }
 
@@ -607,14 +607,14 @@ function initStoryPlayer() {
   tap.addEventListener("pointercancel", () => { clearTimeout(holdTimer); if (held) storyPause(false); });
   tap.addEventListener("contextmenu", (e) => e.preventDefault()); // long-press is pause, not a menu
   document.addEventListener("keydown", (e) => {
-    if (!/^#g[2-4]$/.test(location.hash)) return;
+    if (!/^#g[2-5]$/.test(location.hash)) return;
     if (e.key === "ArrowRight") storyGoTo(story.i + 1);
     else if (e.key === "ArrowLeft") storyGoTo(story.i - 1);
     else if (e.key === " ") { e.preventDefault(); storyPause(!story.paused); }
   });
   // Switching away from the app pauses the story; coming back carries on.
   document.addEventListener("visibilitychange", () => {
-    if (/^#g[2-4]$/.test(location.hash)) storyPause(document.hidden);
+    if (/^#g[2-5]$/.test(location.hash)) storyPause(document.hidden);
   });
 }
 
@@ -1058,7 +1058,7 @@ document.addEventListener("keydown", (e) => {
   const menu = device.querySelector("[data-group-menu]:not([hidden]), [data-tv-menu]:not([hidden])");
   if (menu) { menu.hidden = true; device.querySelector("[data-tv-chip]")?.setAttribute("aria-expanded", "false"); return; }
   if (/^#(home-connect|home-sent|home-approve|families-add)$/.test(location.hash)) go(SECTION_OF[location.hash.slice(1)], { replace: true });
-  if (/^#g[2-4]$/.test(location.hash)) closeStory();
+  if (/^#g[2-5]$/.test(location.hash)) closeStory();
 });
 
 buildGrids();

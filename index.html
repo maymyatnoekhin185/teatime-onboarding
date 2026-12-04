@@ -11,10 +11,12 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="season.css">
   <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="ai-upload.css">
   <script src="home.js" defer></script>
   <script src="app.js" defer></script>
   <script src="season.js" defer></script>
   <script src="live.js" defer></script>
+  <script src="ai-upload.js" defer></script>
 </head>
 <body data-route="tv">
 
@@ -46,6 +48,13 @@
     <a href="#xmas-shared">Shared, with the star burst</a>
     <a href="#g4">Christmas 2026 Memory</a>
     <a href="#app-icon">App icon and theme</a>
+    <p class="flow-nav-group">AI bulk upload (#3156)</p>
+    <a href="#p-scan">Scan, from the start</a>
+    <a href="#p-scan-done">Scan finished</a>
+    <a href="#p-scan-offline">No connection: grouped by date and place</a>
+    <a href="#p-scan-empty">Nothing found</a>
+    <a href="#p-ai-people">Upload done: who’s in your photos?</a>
+    <a href="#p-ai-suggest">Names given: suggestion for upload 2</a>
     <p class="flow-nav-group">Live (after the 14 Dec launch)</p>
     <a href="#p-live">Lisa starts watching (notification)</a>
     <a href="#p-live-chat">Live screen, mid-chat</a>
@@ -588,9 +597,9 @@
           <button class="top-bar-action" type="button" data-skip-photos>Skip</button>
         </div>
         <div class="body">
-          <h1 id="a3-title" class="display" tabindex="-1">128 photos<br>from your year</h1>
-          <p class="body-small">Grouped into 27 moments by date. Watch them arrive on this TV.</p>
-          <div class="moments-grid" data-grid></div>
+          <h1 id="a3-title" class="display" tabindex="-1" data-scan-title>128 photos<br>from your year</h1>
+          <p class="body-small" data-scan-sub>Grouped into 27 moments by date. Watch them arrive on this TV.</p>
+          <div class="scan" data-scan></div>
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" data-send-all>Send now</button>
@@ -609,9 +618,9 @@
           <button class="top-bar-action" type="button" data-skip-photos>Skip</button>
         </div>
         <div class="body">
-          <h1 id="b2-title" class="display" tabindex="-1">128 photos<br>from your year</h1>
-          <p class="body-small">Grouped into 27 moments by date. Saved until a TV is connected.</p>
-          <div class="moments-grid" data-grid></div>
+          <h1 id="b2-title" class="display" tabindex="-1" data-scan-title>128 photos<br>from your year</h1>
+          <p class="body-small" data-scan-sub>Grouped into 27 moments by date. Saved until a TV is connected.</p>
+          <div class="scan" data-scan></div>
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" data-keep-all>Keep these</button>
@@ -891,6 +900,7 @@
         <span class="nudge-text"><span class="nudge-title">Invite your family</span><span class="nudge-sub">They can send photos too.</span></span>
         <button class="nudge-btn" type="button" data-invite>Invite</button>
       </div>
+      <div class="nudge ai-card" data-ai-card hidden></div>
       <nav class="nav-pill" aria-label="Main">
         <button class="nav-item" type="button" aria-label="Home" data-nav="home"><span class="nav-icon nav-icon-home-tab" aria-hidden="true"></span></button>
         <button class="nav-item" type="button" aria-label="Families" data-nav="families"><span class="nav-icon nav-icon-users" aria-hidden="true"></span></button>
@@ -977,6 +987,32 @@
         <button class="btn btn-primary" type="submit" disabled>Save</button>
         <button class="btn btn-tertiary" type="button" data-overlay-close>Cancel</button>
       </form>
+    </div>
+    <div class="sheet-overlay" data-overlay="event" hidden>
+      <div class="connect-dim" data-overlay-close></div>
+      <form class="option-sheet event-sheet" id="event-form" role="dialog" aria-modal="true" aria-labelledby="event-title" novalidate>
+        <span class="connect-grabber" aria-hidden="true"></span>
+        <div class="save-head"><h2 id="event-title" data-event-title></h2><p data-event-sub></p></div>
+        <label class="field"><span class="field-label">Caption</span><textarea class="field-box is-glass event-caption" name="caption" rows="2" maxlength="250" placeholder="Add a caption"></textarea></label>
+        <p class="hint" data-event-hint></p>
+        <div class="event-grid" data-event-grid></div>
+        <button class="btn btn-primary" type="submit">Done</button>
+        <button class="btn btn-tertiary" type="button" data-event-drop></button>
+      </form>
+    </div>
+    <div class="sheet-overlay" data-overlay="left-out" hidden>
+      <div class="connect-dim" data-overlay-close></div>
+      <div class="option-sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="left-out-title">
+        <span class="connect-grabber" aria-hidden="true"></span>
+        <h2 id="left-out-title" class="confirm-title">Left out</h2>
+        <p class="body-small">214 screenshots, receipts and documents. TeaTime never sends these: they stay on your phone.</p>
+        <div class="left-out-grid" aria-hidden="true">
+          <span class="left-out-tile is-shot">Screenshot</span><span class="left-out-tile is-receipt">Receipt</span><span class="left-out-tile is-doc">Document</span>
+          <span class="left-out-tile is-shot">Screenshot</span><span class="left-out-tile is-doc">Document</span><span class="left-out-tile is-receipt">Receipt</span>
+        </div>
+        <p class="hint">Want one on the TV? Share it yourself with Choose my own, or the + on Home.</p>
+        <button class="btn btn-primary" type="button" data-overlay-close>OK</button>
+      </div>
     </div>
     <div class="sheet-overlay" data-overlay="confirm" hidden>
       <div class="connect-dim" data-overlay-close></div>
@@ -1218,6 +1254,26 @@
         <div class="system-alert-text"><h2 id="icon-alert-title" class="icon-alert-title">You have changed the icon for “TeaTime”.</h2></div>
         <button type="button" class="strong" data-icon-alert-ok>OK</button>
       </div>
+    </section>
+
+    <!-- Who's in your photos? Name the people TeaTime sees most (ai-upload.js) -->
+    <section class="screen people" data-screen="people" hidden aria-labelledby="people-title">
+      <div class="glow top"><img src="assets/glow-top.svg" alt=""></div>
+      <div class="glow bottom"><img src="assets/glow-bottom.svg" alt=""></div>
+      <form class="content" id="people-form" novalidate>
+        <div class="top-bar">
+          <span class="top-bar-spacer"></span>
+          <button class="top-bar-action" type="button" data-people-later>Not now</button>
+        </div>
+        <div class="body">
+          <h1 id="people-title" class="title1" tabindex="-1">Who’s in your photos?</h1>
+          <p class="body-small">Name the people TeaTime sees most. It finds more photos of them for your next uploads and makes Memories of them. Leave anyone you’d rather not name.</p>
+          <div class="people-list" data-people-list></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" disabled>Save</button>
+        </div>
+      </form>
     </section>
 
     <!-- Live (after the 14 Dec launch): what's on Lisa's TV right now, and the family chat beside it (live.js) -->
