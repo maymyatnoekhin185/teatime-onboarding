@@ -349,7 +349,8 @@
       hideCard(device.querySelector('[data-screen="home"]'));
     } else if (el.hasAttribute("data-ai-suggest")) {
       const sg = suggestion();
-      saveSession({ picked: sg.photos.slice(0, PICK_LIMIT), caption: sg.caption(sg.who), pickerFrom: "home", suggest: { ...loadSession().suggest, active: sg.index } });
+      const caption = sg.caption(sg.who);
+      saveSession({ picked: sg.photos.slice(0, PICK_LIMIT), caption, aiCaption: caption, pickerFrom: "home", suggest: { ...loadSession().suggest, active: sg.index } });
       go("moment");
     }
   }, true);

@@ -411,29 +411,64 @@ select.field-box {
 .btn-primary.picker-next:disabled { opacity: 1; background: #2f2a37; color: rgba(255, 255, 255, .45); }
 
 /* ---------- 2 · New moment ---------- */
-.moment-main { gap: 20px; }
-.moment-preview { position: relative; height: 300px; flex-shrink: 0; border-radius: 20px; overflow: hidden; background: var(--tt-glass-light-8); }
-.moment-preview img { width: 100%; height: 100%; object-fit: cover; }
+.moment-main { gap: 12px; }
+.moment-preview { position: relative; height: 288px; flex-shrink: 0; border-radius: 20px; overflow: hidden; background: var(--tt-glass-light-8); }
+/* Every picked photo, swipe across; the counter and the thumbnails follow. */
+.moment-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.moment-track::-webkit-scrollbar { display: none; }
+.moment-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
+.moment-thumbs { display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; padding: 2px; margin: 0 -2px; scrollbar-width: none; }
+.moment-thumbs::-webkit-scrollbar { display: none; }
+.moment-thumb { position: relative; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; overflow: hidden; opacity: .55; transition: opacity .15s; }
+.moment-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.moment-thumb[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--accent); }
+.moment-thumb-add { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, .3); background: var(--tt-glass-light-8); }
+.moment-thumb-add img { width: 20px; height: 20px; opacity: .8; }
+
+/* Caption and Sharing to: glass cards, as on the family and profile screens. */
+.caption-card, .share-card {
+  display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  padding: 14px 16px; border-radius: 20px;
+  background: var(--tt-glass-light-8); border: 1px solid var(--tt-border-glass-soft);
+  transition: border-color .15s;
+}
+.caption-card:focus-within { border-color: var(--accent); }
+.caption-card-head, .caption-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.caption-card-head { font: 500 13px/18px var(--font-title); color: var(--tt-text-secondary); }
+.caption-optional { font-weight: 400; color: rgba(255, 255, 255, .4); }
+.caption-card-foot { font: 400 12px/16px var(--font-body); color: rgba(255, 255, 255, .4); }
+.caption-card-foot [data-caption-count].is-near { color: var(--accent); }
+.ai-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 10px;
+  background: rgba(236, 72, 153, .16); color: #f9a8d4; font: 500 11px/16px var(--font-title);
+}
+.ai-chip::before { content: "✦"; font-size: 10px; }
+.share-card { gap: 0; padding: 4px 16px; }
+.share-card .share-to { padding: 10px 0; }
+.share-card-tv {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 0 10px 2px;
+  border-top: 1px solid var(--tt-border-glass-soft);
+  font: 400 13px/18px var(--font-body); color: var(--tt-text-secondary);
+}
+.share-card-tv img { opacity: .7; }
+.share-card-tv.is-locked { color: #f9a8d4; }
 .page-counter {
   position: absolute; top: 12px; right: 12px;
   padding: 5px 10px; border: 1px solid var(--tt-border-default); border-radius: 12px;
   background: rgba(0, 0, 0, .4);
   font: 600 13px/18px var(--font-body);
 }
-.caption-field textarea {
-  display: block; width: 100%;
-  padding: 0 0 12px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .12);
-  background: none; color: var(--tt-text-primary);
-  font: 400 16px/21px var(--font-body);
-  resize: none; field-sizing: content; min-height: 34px;
+.caption-card textarea {
+  display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--tt-text-primary);
+  font: 400 16px/22px var(--font-body); resize: none; field-sizing: content; min-height: 44px; max-height: 132px;
 }
-.caption-field textarea::placeholder { color: #8e8e93; }
-.caption-field textarea:focus { outline: none; border-bottom-color: var(--accent); }
+.caption-card textarea::placeholder { color: rgba(255, 255, 255, .35); }
+.caption-card textarea:focus { outline: none; }
 .share-to { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
 .share-to-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 18px; background: var(--brand-grad); }
 .share-to-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; white-space: nowrap; }
 .share-to-text span { font: 600 15px/20px var(--font-title); }
-.share-to-text small { font: 400 11px/13px var(--font-body); color: #8e8e93; }
+.share-to-text small { font: 400 12px/16px var(--font-body); color: var(--tt-text-secondary); }
 .btn-glass-edge { border: 1px solid var(--tt-border-glass-soft); }
 
 /* ---------- D · Nothing shared yet ---------- */

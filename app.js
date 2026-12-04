@@ -304,9 +304,43 @@ function openPicker() {
   go("picker");
 }
 
+// New moment: every picked photo in a swipeable preview, thumbnails under it (tap to jump, + to add more).
+function paintMomentPhotos(screen, picked) {
+  const track = screen.querySelector("[data-moment-track]");
+  const counter = screen.querySelector("[data-moment-counter]");
+  const thumbs = screen.querySelector("[data-moment-thumbs]");
+  track.innerHTML = picked.map((p, i) => `<img src="assets/photo-${p}.png" alt="Photo ${i + 1} of ${picked.length}" decoding="async">`).join("");
+  track.scrollLeft = 0;
+  thumbs.innerHTML = (picked.length > 1 ? picked.map((p, i) => `
+    <button class="moment-thumb" type="button" data-moment-thumb="${i}" aria-label="Show photo ${i + 1}" aria-current="${i === 0}"><img src="assets/photo-${p}.png" alt=""></button>`).join("") : "")
+    + (picked.length < PICK_LIMIT ? `<button class="moment-thumb-add" type="button" data-go="picker" aria-label="Add more photos"><img src="assets/icon-plus.svg" alt=""></button>` : "");
+  const paint = () => {
+    const k = Math.min(picked.length - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+    counter.textContent = `${k + 1}/${picked.length}`;
+    thumbs.querySelectorAll("[data-moment-thumb]").forEach((t) => t.setAttribute("aria-current", String(Number(t.dataset.momentThumb) === k)));
+  };
+  counter.hidden = picked.length < 2;
+  paint();
+  track.onscroll = paint;
+  thumbs.onclick = (e) => {
+    const t = e.target.closest("[data-moment-thumb]");
+    if (t) track.scrollTo({ left: Number(t.dataset.momentThumb) * track.clientWidth, behavior: "smooth" });
+  };
+}
+
+// The caption card: characters left, and "Written by TeaTime" while the caption is still the one TeaTime suggested.
+function paintCaptionCard(form) {
+  const value = form.caption.value;
+  const count = form.querySelector("[data-caption-count]");
+  count.textContent = `${value.length} / 250`;
+  count.classList.toggle("is-near", value.length >= 230);
+  const ai = loadSession().aiCaption;
+  form.querySelector("[data-ai-chip]").hidden = !ai || value.trim() !== ai;
+}
+
 function initMomentForm() {
   const form = document.getElementById("moment-form");
-  form.caption.addEventListener("input", () => saveSession({ caption: form.caption.value }));
+  form.caption.addEventListener("input", () => { saveSession({ caption: form.caption.value }); paintCaptionCard(form); });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const { picked = [], caption = "" } = loadSession();
@@ -901,11 +935,9 @@ const ENTER = {
   moment(_, screen) {
     const { picked = [], caption = "" } = loadSession();
     if (!picked.length) return go("picker", { replace: true });
-    screen.querySelector("[data-moment-preview]").src = `assets/photo-${picked[0]}.png`;
-    const counter = screen.querySelector("[data-moment-counter]");
-    counter.textContent = `1/${picked.length}`;
-    counter.hidden = picked.length < 2;
+    paintMomentPhotos(screen, picked);
     screen.querySelector("textarea").value = caption;
+    paintCaptionCard(screen.querySelector("form"));
     // "Sharing to" shows the family named at sign-in (or the one picked on Home), and how many free uploads are left.
     const fam = currentFamily();
     const s = loadSession();
@@ -914,8 +946,20 @@ const ENTER = {
     initial.textContent = fam ? (fam.name.replace(/^The /, "")[0] || "?").toUpperCase() : "";
     const left = freeUploadsLeft();
     screen.querySelector("[data-share-sub]").textContent = !noLimit()
-      ? (left ? `${plural(left, "free upload")} left` : "Free uploads used — this one arrives locked")
+      ? (left ? `${plural(left, "free upload")} left` : "Free uploads used")
       : fam && fam.members.length > 1 ? `${fam.members.length} members` : "Just you for now";
+    // Where it will play: the family's TVs, or what happens when there isn't one yet.
+    const tvLine = screen.querySelector("[data-share-tv]");
+    const on = tvOnList(fam);
+    const waiting = tvWaiting(fam);
+    const locked = needsPaywall();
+    tvLine.classList.toggle("is-locked", locked);
+    tvLine.querySelector("span").textContent = locked ? "Arrives locked: subscribe to play it on the TV"
+      : on.length > 1 ? `Plays on ${on.length} TVs`
+      : on.length ? `Plays on ${unnamedTv(on[0]) ? "your TV" : on[0].name}`
+      : waiting ? `Plays on ${waiting.name} once it’s connected`
+      : fam?.tvs.length ? `Plays on ${fam.tvs[0].name} when it’s on`
+      : "No TV yet: it plays once you connect one";
     resetMomentUpload();
   },
   b3(_, screen) {
