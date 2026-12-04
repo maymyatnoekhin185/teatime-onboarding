@@ -67,6 +67,35 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Keyboard / screen reader | Each screen moves focus to its heading, forms to their first field. Sheets close with Esc. Visible focus ring. |
 | Reduced motion | Sheets, notification and press feedback don't animate. |
 
+## AI bulk upload (4 Dec, OpenProject #3156)
+From Peter's discussions on 16 and 25 Nov. Two layers of AI: the **first upload** picks the family's best photos and groups them into captioned events. **Later uploads** suggest new photos of the people the family has named. Photo access is still asked at the upload step (A2), not when the app first opens. Everything the AI finds can be changed or left out before it goes anywhere.
+
+### What the AI keeps
+Photos with people that look like events, sharp, from the last 12 months (6 or 12 months to confirm). Screenshots, receipts and document photos are always left out; a line under the list says how many, with a way to see them. They stay on the phone. In the demo: 128 photos in 8 events (to confirm against Peter's "best 100").
+
+### Pathways
+| Moment | What they see |
+|---|---|
+| Allow (A2) → A3 / B2 | **Scanning.** "Finding your best moments", a thin progress bar and "Found 64 photos in 4 events". Events appear one at a time as they're found, newest first: a cover photo, a caption written by TeaTime ("A weekend in Daylesford") and "16 – 17 August · 14 photos". "You can leave this screen. TeaTime keeps looking." The main button waits ("Finding moments…"). Choose my own and Skip work at any time. |
+| Scan finished | "128 photos from your year" · "8 events, each with a caption. Tap one to change it." · "Left out 214 screenshots, receipts and documents. See them". Button: **Send now** (path A) / **Keep these** (path B), or "Send 104 photos" once something is left out. |
+| Tap an event | A sheet: the caption (editable, up to 250 characters, "Written by TeaTime. Change it if you like."), its photos (tap to leave one out), **Done**, and **Leave out this event**. A left-out event stays in the list, dimmed, with "Left out · Put back". |
+| Left the screen mid-scan (another app, the phone locks, Back) | Coming back shows every event found so far straight away; the scan carries on from there. Nothing is sent until they choose. |
+| Slow scan | The count keeps rising; nothing blocks them from leaving, picking their own or skipping. |
+| No connection or no AI | Events are grouped by date and place from the photo data, titled plainly ("Daylesford, VIC · August"), no captions. "No connection, so no captions yet. They’re added when you’re back online." Review link `#p-scan-offline`. |
+| Nothing found | "No family photos yet": TeaTime looks for photos with people and found none. **Choose my own** or Skip. Review link `#p-scan-empty`. |
+| Limited access / Don't Allow | As before (`#photos-off`). |
+| Sent / kept | Still **one** bulk moment (upload 1), as the shared contract says. Its Memories rings on Home are the Timeline plus the first two events (three rings at most, as before); each plays as a Memory with its caption. |
+| Upload finished on Home | Quietly, a card where the invite nudge sits: "Who’s in your photos? · Name them so TeaTime can find more." **Name them** or ✕. ✕ keeps it in Notifications ("Who’s in your photos? Name them"). Never a pop-up. |
+| `#people` Who's this? | The four faces seen most, each "In 41 photos" with a name field. Leave a field empty to skip that person. **Save** (once one name is typed) · **Not now**. Named people get Person Memories (quietly, a notification row). |
+| Back on Home after naming | A suggestion card: "8 new photos of Lily and Noah · From the last 2 weeks · 2 free uploads left". **See them** opens New moment with those photos and a caption written by TeaTime, ready to share or change. ✕ hides it. Nobody named → "8 new family photos". |
+| Upload 2 shared | The next suggestion arrives on a later visit to Home (upload 3). From the 4th upload the card still shows; sharing arrives locked, as today. |
+
+### Review links
+`#a3` (scan from the start) · `#p-scan-done` (finished, nothing changed) · `#p-scan-offline` · `#p-scan-empty` · `#p-ai-people` (upload done, card asking who's who) · `#people` · `#p-ai-suggest` (names given, suggestion for upload 2).
+
+### Open with Peter
+6 or 12 months · "best 100" vs everything good · free uploads after the bulk (contract: 3 in all) · how the TV timeline shows the events (TV repo) · whether the scan sends captions to a server or runs on the phone (privacy line on A2).
+
 ## Demo person (3 Dec)
 The person using the phone is **May Johnson** (the Apple and Google sheets, Home, notifications, "from May’s upload"), so the journey follows May from sign-up to her own TV ("May’s TV"). Sarah Johnson stays in The Johnsons as another family member: the admin a joiner asks (F2, F3), her moments in the feed. Whoever scans the TV’s small QR is Tom Nguyen.
 
@@ -148,7 +177,7 @@ To go back to the four-option review build, check out the commit before "Colour:
 - "her" / "him" only appears where the design's own sample uses it (Margaret, Tom). Names typed by the family get "their" / "them".
 - E7's button says "Go to Home" but the flowchart sends both E6 and E7 to photo access first; the build follows the flowchart. One of the two should change.
 - F2 → approval runs on a 5 s timer (stand-in for the admin tapping Approve). Whoever scans the small QR signs in as "Tom Nguyen" so the F3 sheet matches.
-- Uploads 2 and 3 from the daily photo scan aren't designed yet; in this build every "+" share counts as an upload.
+- Uploads 2 and 3: suggested from the people the family named (see AI bulk upload). Every "+" share still counts as an upload.
 - Subscribe on F4 takes no payment; price and plan name are "to confirm" in Figma.
 - G1's dashed "AI groups coming later" circle (in the note, not in the frame) isn't drawn.
 
