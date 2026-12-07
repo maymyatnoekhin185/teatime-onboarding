@@ -20,7 +20,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 |---|---|---|
 | `#tv` | TV · Scan to send photos | QR → A1. "Start from an ad instead" → B1 (via `#ad`, which resets the journey) |
 | `#ad` / `#tvqr` | Entry links, not screens | Set where the journey started, then open B1. `#tvqr` = scanned the small QR on the TV's Home, so sign-in continues to F1 |
-| `#opening` | Review link, not a screen | Plays the opening (see Opening) onto Home, or onto sign in when there is no family yet |
+| `#opening` (and the bare link) | The app opens | Plays the opening (see Opening), then A1 sign in. A fresh start, never onto Home (7 Dec, May) |
 | `#a1` / `#b1` | Sign in (A1 / B1 copy) | Apple → Apple sheet · Google → Google sheet · Phone number → C1 · Use email instead → toast "Not in this build yet" (no email screens designed yet) |
 | sheet | Apple system sheet | Share / Hide My Email · Continue with Face ID → "Signing in with Apple…" → E1 (F1 after the small QR). Swipe down, tap outside or Esc → back with nothing shown |
 | sheet | Google account sheet | Any account → "Signing in with Google…" → E1 (F1 after the small QR). Same close rules |
@@ -52,7 +52,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Scenario | Behaviour |
 |---|---|
 | Phone | Screens fill the phone. Status bar and home indicator are the OS's; content respects safe-area insets. |
-| Desktop / review | Phone shown as a 375×812 device. On wide screens a side list jumps to any screen, grouped by row. |
+| Desktop / review | Phone shown as a 375×812 device. On wide screens a side list jumps to any screen, in the order the journey goes (7 Dec): 1 The app opens · 2 Sign in · 3 Your family · 4 Or a care community · 5 Your photos · 6 Connect the TV · 7 Home · 8 After onboarding, then the "Start as…" scenarios, AI bulk upload, Live and Christmas. |
 | Refresh / switch away and back | Each screen has its own URL; path, phone number, name, picked photos, caption and B5 details are kept for the session, so a refresh lands in the same place with nothing lost. |
 | Shared screens | The app remembers the journey (A, B, D, the small QR), so sign-in, the photo prompt, Which TV and the set-up message each continue the right way. |
 | Family name | Whatever is chosen on E1 (or the joined / care family) shows as "Sharing to" on New moment, in the invite text and in the timeline story's title. |
@@ -68,24 +68,24 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Keyboard / screen reader | Each screen moves focus to its heading, forms to their first field. Sheets close with Esc. Visible focus ring. |
 | Reduced motion | Sheets, notification and press feedback don't animate. |
 
-## Opening (7 Dec, from the real app)
-Every time the app opens, the real phone app plays a short logo animation. The prototype now plays the same one, copied frame by frame from a screen recording of the real app. The TV plays the same file (`opening.js` + `opening.css`, kept identical in both repos), 3.3× larger.
+## Opening (7 Dec, from the real app, matched frame by frame to the 60 fps recording)
+Every time the app opens, the real phone app plays a short logo animation. The prototype plays the same one, matched frame by frame against the original screen recording (60 fps): timings, sizes, positions and colours were measured from it, and checked side by side at the same moments. The TV plays the same file (`opening.js` + `opening.css`, kept identical in both repos), 3.3× larger.
 
 | Time | What happens |
 |---|---|
-| 0.1 s | One petal fades in, soft at first, on a near-black screen |
-| 0.5 s | It fans out clockwise into a flower of 8 petals that keeps turning |
-| 1.35 s | The flower folds into the TeaTime logo; the dot pops in, then the orange petal settles |
-| 2.3 s | The logo slides left as "TeaTime" draws in beside it, letter by letter (upright strokes first, then the cross strokes) |
-| 3.1 s | "Your family is waiting" fades in under it, word by word |
-| 3.7–5 s | Holds, then fades (0.45 s) onto the screen underneath, already in place |
+| 0 s | One petal glows in, dim and soft, leaning left, and straightens up |
+| 0.35 s | It fans out clockwise from its base into a flower of 8 petals, which keeps turning slowly |
+| 1.2 s | The flower shrinks and folds into the TeaTime logo: the petals on the right close onto the top-right one, then the lower-left ones swing up. (The flower is the logo's own three petals plus five more.) The heart lands a little bigger and settles |
+| 1.7 s | The dot grows in; the flower becomes the logo (1.8 s); the orange petal swings out from behind (1.85 s), with two faint copies ahead of it |
+| 2.4 s | "TeaTime" draws itself in stroke by stroke (e.g. the "e" is a "c" until its bar arrives), as the logo and the name slide left together. In the middle the logo is 7% bigger than its final size; it shrinks to it on the way |
+| 3.2 s | "Your family is waiting" fades up under it, word by word |
+| 3.95–5.3 s | Holds, then fades (0.45 s) onto the screen underneath, already in place |
 
-- **When it plays:** when the app opens: scanning the TV's code (TV → sign in), an ad or the TV's small QR (`#ad`, `#tvqr`), and a fresh load straight onto Home. Not on the "Start as…" presets or other review links, so reviewers land straight on what they asked for. `#opening` plays it on purpose.
+- **When it plays:** when the app opens, always onto sign in: the bare link and `#opening` (→ A1), scanning the TV's code (TV → A1), an ad or the TV's small QR (`#ad`, `#tvqr` → B1). Never onto Home: reloading Home doesn't play it (7 Dec, May). Not on the "Start as…" presets or other review links, so reviewers land straight on what they asked for.
 - **Skip:** a tap anywhere. Going to another screen (review links) stops it.
 - **Reduced motion:** the finished logo and name for 1.6 s, then a quick fade.
-- **Type:** Poppins (the app's own), only here: 33 px name, 14 px line. Logo 96 px, as in the app.
+- **Type:** Poppins (the app's own), only here: 34 px name, 14 px line. Logo 96 px, as in the app. The logo's pink is solid here, as in the app (the logo file's is 60% see-through, which looks darker on black).
 - **TV only:** after the hold, the logo bursts into small TeaTime logos that fly out like butterflies (Ed, 2 Dec). The phone has no butterflies. Open: keep them on the TV, or end it with the same fade?
-
 
 ## Language
 All wording uses **Australian English**: -ise spellings and colour/favourite, Mum and Nan, mobile number, suburb and postcode, lounge room, footy, afternoon tea; dates as 25 December 2026; times as 6:40 pm; single quotation marks (‘You’re in’). Demo people and places are Australian (Victorian suburbs, +61 numbers, Daylesford). Apple and Google system sheets keep their own wording.
