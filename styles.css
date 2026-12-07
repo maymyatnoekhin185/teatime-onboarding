@@ -68,6 +68,12 @@ h1:focus { outline: none; }
 }
 
 body[data-route="tv"] .device { display: none; }
+
+/* Opening (opening.js): over everything in the phone, near black like the real app; fades onto the screen under it. */
+.opening { position: absolute; inset: 0; z-index: 90; overflow: hidden; background: #050208; transition: opacity .45s ease; cursor: pointer; }
+.opening .glow { opacity: .45; }
+.opening.is-leaving { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .opening { transition-duration: .2s; } }
 body:not([data-route="tv"]) .tv-stage { display: none; }
 
 @media (min-width: 600px) {

@@ -20,6 +20,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 |---|---|---|
 | `#tv` | TV · Scan to send photos | QR → A1. "Start from an ad instead" → B1 (via `#ad`, which resets the journey) |
 | `#ad` / `#tvqr` | Entry links, not screens | Set where the journey started, then open B1. `#tvqr` = scanned the small QR on the TV's Home, so sign-in continues to F1 |
+| `#opening` | Review link, not a screen | Plays the opening (see Opening) onto Home, or onto sign in when there is no family yet |
 | `#a1` / `#b1` | Sign in (A1 / B1 copy) | Apple → Apple sheet · Google → Google sheet · Phone number → C1 · Use email instead → toast "Not in this build yet" (no email screens designed yet) |
 | sheet | Apple system sheet | Share / Hide My Email · Continue with Face ID → "Signing in with Apple…" → E1 (F1 after the small QR). Swipe down, tap outside or Esc → back with nothing shown |
 | sheet | Google account sheet | Any account → "Signing in with Google…" → E1 (F1 after the small QR). Same close rules |
@@ -66,6 +67,24 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Slow network | Dark background from first paint. Photos load only when their screen opens; tiles keep their size. |
 | Keyboard / screen reader | Each screen moves focus to its heading, forms to their first field. Sheets close with Esc. Visible focus ring. |
 | Reduced motion | Sheets, notification and press feedback don't animate. |
+
+## Opening (7 Dec, from the real app)
+Every time the app opens, the real phone app plays a short logo animation. The prototype now plays the same one, copied frame by frame from a screen recording of the real app. The TV plays the same file (`opening.js` + `opening.css`, kept identical in both repos), 3.3× larger.
+
+| Time | What happens |
+|---|---|
+| 0.1 s | One petal fades in, soft at first, on a near-black screen |
+| 0.5 s | It fans out clockwise into a flower of 8 petals that keeps turning |
+| 1.35 s | The flower folds into the TeaTime logo; the dot pops in, then the orange petal settles |
+| 2.3 s | The logo slides left as "TeaTime" draws in beside it, letter by letter (upright strokes first, then the cross strokes) |
+| 3.1 s | "Your family is waiting" fades in under it, word by word |
+| 3.7–5 s | Holds, then fades (0.45 s) onto the screen underneath, already in place |
+
+- **When it plays:** when the app opens: scanning the TV's code (TV → sign in), an ad or the TV's small QR (`#ad`, `#tvqr`), and a fresh load straight onto Home. Not on the "Start as…" presets or other review links, so reviewers land straight on what they asked for. `#opening` plays it on purpose.
+- **Skip:** a tap anywhere. Going to another screen (review links) stops it.
+- **Reduced motion:** the finished logo and name for 1.6 s, then a quick fade.
+- **Type:** Poppins (the app's own), only here: 33 px name, 14 px line. Logo 96 px, as in the app.
+- **TV only:** after the hold, the logo bursts into small TeaTime logos that fly out like butterflies (Ed, 2 Dec). The phone has no butterflies. Open: keep them on the TV, or end it with the same fade?
 
 ## AI bulk upload (4 Dec, OpenProject #3156)
 From Peter's discussions on 16 and 25 Nov. Two layers of AI: the **first upload** picks the family's best photos and groups them into captioned events. **Later uploads** suggest new photos of the people the family has named. Photo access is still asked at the upload step (A2), not when the app first opens. Everything the AI finds can be changed or left out before it goes anywhere.
