@@ -1,13 +1,16 @@
 /* TeaTime — the opening (opening.js). The same file in both repos: keep TeaTime (May)/opening.css and TeaTime-TV/opening.css identical.
-   Sizes are the phone's (logo 96 px, name 33 px); --s scales the whole lockup (the TV uses 3.3). Font: Poppins, as in the real app. */
-
-.op-brand { --s: 1; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-.op-move { display: flex; align-items: center; column-gap: calc(10px * var(--s)); will-change: transform; }
+   Sizes are the phone's (logo 96 px, name 34 px), measured from the real app; --s scales the whole lockup (the TV uses 3.3).
+   Font: Poppins, as in the real app. */
+.op-brand { --s: 1; position: absolute; left: 50%; top: 50%; transform: translate(calc(-50% - 4px * var(--s)), -50%); pointer-events: none; }
+.op-move { display: flex; align-items: center; column-gap: calc(7px * var(--s)); will-change: transform; }
 .op-logo { position: relative; width: calc(96px * var(--s)); height: calc(96px * var(--s)); flex-shrink: 0; }
 .op-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.op-flower { transform-origin: 48.15% 50%; }
+.op-flower { transform-origin: 51.11% 25.74%; } /* the first petal's middle: it straightens up round there */
+.op-emblem { transform-origin: 50% 55.56%; } /* Q in opening.js: the logo shrinks to its size round there */
 .op-words { display: flex; flex-direction: column; margin-top: calc(20px * var(--s)); color: #fff; white-space: nowrap; }
-.op-name { font: 600 calc(33px * var(--s)) / 1.15 Poppins, Outfit, sans-serif; letter-spacing: -.005em; }
+.op-name { font-size: calc(34px * var(--s)); line-height: 1.15; }
+.op-name-svg { display: block; width: 4.392em; height: 1.15em; overflow: visible; }
+.op-name-text { font: 600 100px Poppins, Outfit, sans-serif; fill: #fff; }
+.op-name-full { opacity: 0; }
 .op-line { font: 400 calc(14px * var(--s)) / 1.35 Poppins, Rubik, sans-serif; color: rgba(255, 255, 255, .92); }
-.op-name span, .op-line span { display: inline-block; opacity: 0; }
-/* Each letter flickers in as broken pieces (clip-path steps set in opening.js), as in the app. */
+.op-line span { display: inline-block; opacity: 0; }

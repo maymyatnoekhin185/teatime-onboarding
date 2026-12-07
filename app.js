@@ -16,8 +16,8 @@ const SECTION_OF = { "b-a2": "a2", "home-connect": "home", "home-sent": "home", 
 const ENTRY = {
   ad: () => { saveSession({ path: "b", joinVia: null }); openingNext = true; return "b1"; },      // ad, poster or app store
   tvqr: () => { saveSession({ path: "b", joinVia: "tvqr" }); openingNext = true; return "b1"; },  // the small QR on the TV's Home
-  // Review link: the app opening, onto Home when there's a family, otherwise onto sign in.
-  opening: () => { openingNext = true; return loadSession().families?.length ? "home" : signInScreen(); },
+  // The app opens (also the bare link): the opening, then sign in. A fresh start, as after scanning the TV.
+  opening: () => { saveSession({ path: "a", joinVia: null }); openingNext = true; return "a1"; },
 };
 const STORE_KEY = "teatime.setup";
 const SESSION_KEY = "teatime.session";
@@ -987,13 +987,15 @@ const ENTER = {
 };
 
 function render() {
-  const entry = ENTRY[location.hash.slice(1)] || PRESETS[location.hash.slice(1)];
-  if (entry) { booting = false; return go(entry(), { replace: true }); }
+  const key = location.hash.slice(1);
+  const entry = ENTRY[key || "opening"] || PRESETS[key];
+  if (entry) return go(entry(), { replace: true });
   const route = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "tv";
   const sectionId = SECTION_OF[route] || route;
-  // The app opens: scanning the TV's code (TV → sign in), an ad or the TV's small QR, or a fresh load straight onto Home.
-  const opens = openingNext || (booting && route === "home") || (lastRoute === "tv" && route !== "tv");
-  openingNext = false; booting = false; lastRoute = route;
+  // The app opens: the bare link or #opening, scanning the TV's code (TV → sign in), an ad or the TV's small QR.
+  // Always onto sign in, never onto Home (7 Dec, May).
+  const opens = openingNext || (lastRoute === "tv" && route !== "tv");
+  openingNext = false; lastRoute = route;
   if (!opens) stopOpening();
 
   timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
@@ -1029,8 +1031,8 @@ function render() {
 
 /* ---------- Opening (7 Dec): the spinning logo from the real app, over the first screen; a tap skips it ---------- */
 
-let openingNext = false, booting = true, lastRoute = null, opening = null;
-const OPENING_HOLD = 5.05; // seconds: the lockup is done at 3.7 s and holds, as in the app, then fades onto the screen under it
+let openingNext = false, lastRoute = null, opening = null;
+const OPENING_HOLD = 5.3; // seconds: the lockup is done at 3.95 s and holds, as in the app, then fades onto the screen under it
 
 function playOpening() {
   const host = device.querySelector("[data-opening]");
