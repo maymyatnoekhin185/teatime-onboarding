@@ -36,7 +36,7 @@
 
   const grad = (id, [x1, y1, x2, y2, stops]) =>
     `<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" gradientUnits="userSpaceOnUse">` +
-    stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a ? ` stop-opacity="${a}"` : ""}/>`).join("") + "</linearGradient>";
+    stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("") + "</linearGradient>"; // solid, as the app draws it (the file's 60 % stops looked see-through on the dark screen)
 
   function markup(u) {
     const petals = Array.from({ length: 8 }, () =>
@@ -44,7 +44,7 @@
     return `<div class="op-brand"><div class="op-move">
       <div class="op-logo">
         <svg class="op-flower" viewBox="0 0 108 108" aria-hidden="true"><defs>
-          <linearGradient id="op${u}p" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F8B13E"/><stop offset=".35" stop-color="#F2673F"/><stop offset=".72" stop-color="#E2236C"/><stop offset="1" stop-color="#C5147A"/></linearGradient>
+          <linearGradient id="op${u}p" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F7A93D"/><stop offset=".2" stop-color="#F06A42"/><stop offset=".46" stop-color="#E2305A"/><stop offset=".78" stop-color="#D4166A"/><stop offset="1" stop-color="#B80E72"/></linearGradient>
         </defs>${petals}</svg>
         <svg class="op-emblem" viewBox="0 0 108 108" aria-hidden="true"><defs>${GRADS.map((g, i) => grad(`op${u}g${i}`, g)).join("")}</defs>
           <path class="op-low" d="${P_LOW}" fill="url(#op${u}g0)" style="transform-origin:40px 72px"/>
@@ -92,8 +92,8 @@
       track(p, i === 0
         ? [[0, { ...rot(BASE), opacity: 0 }], [0.08, { ...rot(BASE), opacity: 0 }, "ease-out"], [0.5, { ...rot(BASE), opacity: 1 }],
           [1.35, { ...rot(BASE), opacity: 1 }, IN_OUT], [1.5, { opacity: 1 }], [1.72, { ...rot(fold), opacity: 0 }]]
-        : [[0.52, { ...rot(BASE), opacity: 0 }, OUT], [0.6 + i * 0.02, { opacity: 0.9 }], [0.9, { ...rot(open), opacity: 0.9 }],
-          [1.35, { ...rot(open), opacity: 0.9 }, IN_OUT], [1.5, { opacity: 0.9 }], [1.72, { ...rot(fold), opacity: 0 }]]);
+        : [[0.52, { ...rot(BASE), opacity: 0 }, OUT], [0.6 + i * 0.02, { opacity: 0.93 }], [0.9, { ...rot(open), opacity: 0.93 }],
+          [1.35, { ...rot(open), opacity: 0.93 }, IN_OUT], [1.5, { opacity: 0.93 }], [1.72, { ...rot(fold), opacity: 0 }]]);
     });
 
     // 2. The logo forms where the flower folded: three petals, the dot pops, then the orange petal settles.
@@ -121,10 +121,19 @@
       const kf = frames.map(([t, props, easing]) => ({ ...props, offset: t / END, ...(easing ? { easing } : {}) }));
       return [{ ...frames[0][1], offset: 0 }, ...kf, { ...frames[frames.length - 1][1], offset: 1 }];
     };
-    const blinds = (3 * scale).toFixed(2) + "px"; // each letter shows through fine horizontal blinds that widen until solid
+    // Each letter flickers in as broken pieces (a sliver, then two bands, then all but its middle, then whole), a little out
+    // of order, so the word assembles left to right in about half a second, as in the app (an "e" shows as a "c" for a moment).
+    const rnd = (j, k) => { const x = Math.sin(j * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    const bands = (l, r1, a, b, r2, c, d) => `polygon(${l}% ${a}%, ${r1}% ${a}%, ${r1}% ${b}%, ${l}% ${b}%, ${l}% ${c}%, ${r2}% ${c}%, ${r2}% ${d}%, ${l}% ${d}%)`;
+    const STEP = "steps(1, end)", JIT = [0, .05, .01, .06, .02, .04, 0];
     host.querySelectorAll(".op-name span").forEach((s, j) => {
-      const t = 2.42 + j * 0.07;
-      track(s, [[t, { opacity: 0, "--op-blind": "0px" }], [t + 0.03, { opacity: 1 }, "ease-in"], [t + 0.45, { opacity: 1, "--op-blind": blinds }]]);
+      const t = 2.4 + j * 0.06 + JIT[j % JIT.length], r = (k) => rnd(j, k);
+      const a1 = 8 + r(1) * 40, l1 = 10 + r(2) * 30, b2 = 14 + r(3) * 14, c2 = 48 + r(4) * 22;
+      track(s, [[t, { opacity: 0, clipPath: bands(0, 0, 0, 0, 0, 0, 0) }, STEP],
+        [t + 0.015, { opacity: 1, clipPath: bands(l1, l1 + 30 + r(5) * 35, a1, a1 + 9, l1, a1 + 9, a1 + 9) }, STEP],
+        [t + 0.06, { opacity: 1, clipPath: bands(0, 55 + r(6) * 45, 0, b2, 100, c2, c2 + 12 + r(7) * 14) }, STEP],
+        [t + 0.11, { opacity: 1, clipPath: bands(0, 100, 0, 36 + r(8) * 8, 100, 56 + r(9) * 8, 100) }, STEP],
+        [t + 0.17, { opacity: 1, clipPath: bands(0, 100, 0, 100, 100, 100, 100) }]]);
     });
     host.querySelectorAll(".op-line span").forEach((s, k) => {
       const t = 3.12 + k * 0.08;

@@ -1,6 +1,5 @@
 /* TeaTime — the opening (opening.js). The same file in both repos: keep TeaTime (May)/opening.css and TeaTime-TV/opening.css identical.
    Sizes are the phone's (logo 96 px, name 33 px); --s scales the whole lockup (the TV uses 3.3). Font: Poppins, as in the real app. */
-@property --op-blind { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .op-brand { --s: 1; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .op-move { display: flex; align-items: center; column-gap: calc(10px * var(--s)); will-change: transform; }
@@ -11,8 +10,4 @@
 .op-name { font: 600 calc(33px * var(--s)) / 1.15 Poppins, Outfit, sans-serif; letter-spacing: -.005em; }
 .op-line { font: 400 calc(14px * var(--s)) / 1.35 Poppins, Rubik, sans-serif; color: rgba(255, 255, 255, .92); }
 .op-name span, .op-line span { display: inline-block; opacity: 0; }
-/* Each letter draws in through fine horizontal blinds: the upright strokes show first, the cross strokes last. */
-.op-name span {
-  -webkit-mask: repeating-linear-gradient(180deg, #000 0 var(--op-blind), transparent var(--op-blind) calc(3px * var(--s)));
-  mask: repeating-linear-gradient(180deg, #000 0 var(--op-blind), transparent var(--op-blind) calc(3px * var(--s)));
-}
+/* Each letter flickers in as broken pieces (clip-path steps set in opening.js), as in the app. */
