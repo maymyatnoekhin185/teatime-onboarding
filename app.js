@@ -14,8 +14,10 @@ const ROUTES = [
 const SECTION_OF = { "b-a2": "a2", "home-connect": "home", "home-sent": "home", "home-approve": "home", "families-add": "families", declined: "e1", g2: "story", g3: "story" };
 // Routes that only set where the journey started, then show its first screen.
 const ENTRY = {
-  ad: () => { saveSession({ path: "b", joinVia: null }); return "b1"; },      // ad, poster or app store
-  tvqr: () => { saveSession({ path: "b", joinVia: "tvqr" }); return "b1"; },  // the small QR on the TV's Home
+  ad: () => { saveSession({ path: "b", joinVia: null }); openingNext = true; return "b1"; },      // ad, poster or app store
+  tvqr: () => { saveSession({ path: "b", joinVia: "tvqr" }); openingNext = true; return "b1"; },  // the small QR on the TV's Home
+  // Review link: the app opening, onto Home when there's a family, otherwise onto sign in.
+  opening: () => { openingNext = true; return loadSession().families?.length ? "home" : signInScreen(); },
 };
 const STORE_KEY = "teatime.setup";
 const SESSION_KEY = "teatime.session";
@@ -942,9 +944,13 @@ const ENTER = {
 
 function render() {
   const entry = ENTRY[location.hash.slice(1)] || PRESETS[location.hash.slice(1)];
-  if (entry) return go(entry(), { replace: true });
+  if (entry) { booting = false; return go(entry(), { replace: true }); }
   const route = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "tv";
   const sectionId = SECTION_OF[route] || route;
+  // The app opens: scanning the TV's code (TV → sign in), an ad or the TV's small QR, or a fresh load straight onto Home.
+  const opens = openingNext || (booting && route === "home") || (lastRoute === "tv" && route !== "tv");
+  openingNext = false; booting = false; lastRoute = route;
+  if (!opens) stopOpening();
 
   timers.forEach((t) => { clearTimeout(t); clearInterval(t); });
   timers = [];
@@ -974,7 +980,35 @@ function render() {
 
   // Forms put the cursor in their first field; other screens move focus to the heading.
   (current.querySelector("[data-autofocus]") || current.querySelector("h1"))?.focus({ preventScroll: true });
+  if (opens) playOpening();
 }
+
+/* ---------- Opening (7 Dec): the spinning logo from the real app, over the first screen; a tap skips it ---------- */
+
+let openingNext = false, booting = true, lastRoute = null, opening = null;
+const OPENING_HOLD = 5.05; // seconds: the lockup is done at 3.7 s and holds, as in the app, then fades onto the screen under it
+
+function playOpening() {
+  const host = device.querySelector("[data-opening]");
+  if (!host || !window.TeaTimeOpening) return;
+  stopOpening();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  host.classList.remove("is-leaving");
+  host.hidden = false;
+  const run = TeaTimeOpening.mount(host.querySelector("[data-opening-stage]"));
+  if (reduce) run.seek(TeaTimeOpening.END); // no motion: the finished logo and name, briefly
+  let t2;
+  const leave = () => {
+    clearTimeout(t);
+    host.classList.add("is-leaving");
+    t2 = setTimeout(() => { host.hidden = true; run.cancel(); opening = null; }, 450);
+  };
+  const t = setTimeout(leave, (reduce ? 1.6 : OPENING_HOLD) * 1000);
+  host.onclick = leave;
+  opening = { stop() { clearTimeout(t); clearTimeout(t2); host.hidden = true; run.cancel(); } };
+}
+
+function stopOpening() { opening?.stop(); opening = null; }
 
 /* ---------- Clicks ---------- */
 

@@ -7,10 +7,12 @@
   <title>TeaTime</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;600&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="season.css">
   <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="opening.css">
+  <script src="opening.js" defer></script>
   <script src="home.js" defer></script>
   <script src="app.js" defer></script>
   <script src="season.js" defer></script>
@@ -21,6 +23,8 @@
   <!-- Review aid: jump to any screen (wide screens only) -->
   <nav class="flow-nav" aria-label="Screens and scenarios">
     <p class="flow-nav-title">TeaTime v2.1</p>
+    <p class="flow-nav-group">Opening (7 Dec, from the real app)</p>
+    <a href="#opening">App opens: the spinning logo</a>
     <p class="flow-nav-group">Start as… (fills in the choices)</p>
     <a href="#p-bulk">Uploaded everything, TV on</a>
     <a href="#p-arriving">Uploading, moments arriving</a>
@@ -1254,6 +1258,13 @@
     </section>
 
     <div class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Opening: every time the app opens (opening.js, the same as the TV). Tap to skip. -->
+    <div class="opening" data-opening hidden>
+      <div class="glow top"><img src="assets/glow-top.svg" alt=""></div>
+      <div class="glow bottom"><img src="assets/glow-bottom.svg" alt=""></div>
+      <div data-opening-stage></div>
+    </div>
   </main>
 </body>
 </html>
