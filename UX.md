@@ -209,6 +209,8 @@ The eight photos are the original Figma exports (~2 MB each, ~16 MB total). Fine
 
 ## Christmas season (proposal, 30 Nov — for the client to review)
 
+**Hidden for now (7 Dec, May).** Nothing below shows: no lights or sparkles, no star burst, no Christmas Memory, no Christmas app icons or theme, and no Christmas links in the menu, even for someone who picked a look or an icon before. Old Christmas links land on Home. All of it is kept: `CHRISTMAS_HIDDEN = false` in `season.js` brings it back as it was.
+
 A light seasonal layer, like Google's: the app looks the same, with one festive touch that's easy to ignore. Nothing here changes a flow.
 
 ### Who gets what

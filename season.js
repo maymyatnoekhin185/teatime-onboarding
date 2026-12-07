@@ -2,10 +2,15 @@
 // a star burst on Shared, a Christmas Memory, and (for subscribers) Christmas app icons and a theme.
 // The real app turns it on 1 Dec – 6 Jan. This build keeps it off until a reviewer picks a look (see UX.md).
 
+// Hidden for now (7 Dec, May): no lights, sparkles, star burst, Christmas Memory, Christmas icons or theme,
+// and no Christmas links in the menu, whatever was picked before. Set to false to bring it all back as it was.
+const CHRISTMAS_HIDDEN = true;
+
 const SEASON_KEY = "teatime.season"; // "summer" | "snow" | "" — kept apart from the session so presets don't reset it
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function seasonLook() {
+  if (CHRISTMAS_HIDDEN) return "";
   try { return localStorage.getItem(SEASON_KEY) || ""; } catch { return ""; }
 }
 function setSeasonLook(look) {
@@ -461,7 +466,7 @@ function paintSharedBurst(screen) {
 /* ---------- Profile, the icon picker and the theme ---------- */
 
 const hasPlan = () => !!loadSession().subscribed;
-const chosenIcon = () => loadSession().appIcon || "classic";
+const chosenIcon = () => (CHRISTMAS_HIDDEN ? "classic" : loadSession().appIcon || "classic");
 const themeOn = () => seasonOn() && loadSession().xmasTheme === true;
 
 function syncBody() {
@@ -469,6 +474,7 @@ function syncBody() {
   if (look) document.body.dataset.season = look; else delete document.body.dataset.season;
   if (themeOn()) document.body.dataset.theme = "xmas"; else delete document.body.dataset.theme;
   document.querySelectorAll("[data-season-only]").forEach((el) => { el.hidden = !look; });
+  document.querySelectorAll("[data-christmas]").forEach((el) => { el.hidden = CHRISTMAS_HIDDEN; });
   // Notifications carry the app icon the person chose.
   const push = document.querySelector(".push-icon");
   if (push) {
@@ -574,6 +580,8 @@ ENTRY["xmas-shared"] = () => {
   saveSession({ lastShared: { photos: ["birthday", "beach"], caption: "" } });
   return "shared";
 };
+// While hidden, every Christmas link (and an old bookmark to one) lands on Home with nothing Christmas on it.
+if (CHRISTMAS_HIDDEN) ["xmas-summer", "xmas-snow", "xmas-off", "xmas-shared", "g4", "app-icon"].forEach((k) => { ENTRY[k] = () => { withFamily(); return "home"; }; });
 
 // Decorate the screen render() just drew.
 const wrapEnter = (id, after) => {
