@@ -852,7 +852,7 @@ const NEW_ENTER = {
     screen.querySelector("[data-e6-room]").textContent = r.room || "";
     screen.querySelector("[data-e6-hint]").textContent = `Joining adds you to ${possessive(r.first)} family. What you share plays on ${p.pos} TV.`;
     screen.querySelector("[data-resident-join]").textContent = `Yes, Join ${possessive(r.first)} Family`;
-    screen.querySelector("[data-e6-not]").textContent = `Not ${p.obj} — tell the community`;
+    screen.querySelector("[data-e6-not]").textContent = `Not ${p.obj[0].toUpperCase() + p.obj.slice(1)} — Tell the Community`;
   },
   e7(_, screen) {
     const r = careResident();
