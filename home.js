@@ -148,6 +148,8 @@ function tvSetupSent() {
 /* ---------- Home ---------- */
 
 let homeTrackObserver = null;
+const RINGS_AFTER_MS = 3000; // upload finished → the first Memories ring
+const RING_STAGGER_MS = 450; // then one more every 0.45 s (matches .story-btn delays in styles.css)
 
 function homeStatus(f) {
   const s = loadSession();
@@ -184,8 +186,8 @@ function tvMenuMarkup(f) {
   }).join("");
   return `${rows || `<p class="tv-menu-empty">No TV yet. Add one so moments play on the big screen.</p>`}
     <div class="tv-menu-actions">
-      <button class="btn btn-primary" type="button" data-picker>Send a moment now</button>
-      <button class="btn btn-accent-outline" type="button" data-tv-add><span class="plus-mask" aria-hidden="true"></span>Add new TV</button>
+      <button class="btn btn-primary" type="button" data-picker>Send a Moment Now</button>
+      <button class="btn btn-accent-outline" type="button" data-tv-add><span class="plus-mask" aria-hidden="true"></span>Add New TV</button>
     </div>`;
 }
 
@@ -219,7 +221,7 @@ function slideMarkup(m, i, f) {
   const mine = isMineMoment(m);
   const caption = m.caption
     ? `<p class="caption">${escapeHtml(m.caption)}</p>`
-    : mine ? `<button class="caption" type="button" data-todo="Adding a caption">${m.kind === "bulk" ? "Six months in one go — add a caption" : "Add a caption"}</button>` : "";
+    : mine ? `<button class="caption" type="button" data-todo="Adding a caption">${m.kind === "bulk" ? "Three months in one go — add a caption" : "Add a caption"}</button>` : "";
   const shown = Math.min(photos.length, 12);
   return `
     <article class="moment-slide" data-moment="${m.id}" aria-label="${escapeHtml(m.author)}, ${n} photos" aria-roledescription="moment">
@@ -229,7 +231,7 @@ function slideMarkup(m, i, f) {
       <div class="feed-shade"></div>
       <p class="glass-pill right" data-count>1 / ${n}</p>
       ${m.kind === "bulk" ? `
-      <div class="stories" aria-label="Memories made from this moment">
+      <div class="stories${loadSession().ringsIntro ? " is-waiting" : ""}" aria-label="Memories made from this moment">
         ${typeof seasonOn === "function" && seasonOn() ? `<button class="story-btn" type="button" data-story="g4"><span class="story-ring story-ring-xmas"><img src="assets/photo-dinner.png" alt=""></span><span class="story-label">Christmas</span></button>` : ""}
         <button class="story-btn" type="button" data-story="g2"><span class="story-ring"><img src="assets/story-cover-timeline.png" alt=""></span><span class="story-label">Timeline</span></button>
         ${m.events && typeof aiEventRings === "function" ? aiEventRings(m) : `<button class="story-btn" type="button" data-story="g3"><span class="story-ring"><img src="assets/story-cover-place.png" alt=""></span><span class="story-label">Daylesford</span></button>`}
@@ -319,7 +321,7 @@ function renderHome(route, screen) {
   // Group menu
   screen.querySelector("[data-group-menu]").innerHTML = `
     ${list.map((fam) => `<button type="button" role="menuitemradio" aria-checked="${fam.id === f?.id}" data-switch-family="${fam.id}">${escapeHtml(fam.name)}${fam.id === f?.id ? `<img src="assets/icon-check.svg" alt="" width="16" height="16">` : ""}</button>`).join("")}
-    <button type="button" role="menuitem" class="group-create" data-go="family-new">+  Create a family group</button>`;
+    <button type="button" role="menuitem" class="group-create" data-go="family-new">+  Create a Family Group</button>`;
   screen.querySelector("[data-group-menu]").hidden = true;
   screen.querySelector("[data-group-toggle]").setAttribute("aria-expanded", "false");
   screen.querySelector("[data-tv-menu]").hidden = true;
@@ -378,6 +380,14 @@ function runHomeTimers(route, screen) {
       }
     }, 110);
     timers.push(tick);
+  }
+  // A new bulk moment's Memories rings: hidden while its photos go in, then 3 s after the last one they arrive one by one.
+  // Leaving Home before then keeps them waiting for the next visit.
+  if (s.ringsIntro && !s.uploading && route === "home") {
+    later(() => {
+      saveSession({ ringsIntro: false });
+      screen.querySelectorAll(".stories.is-waiting").forEach((el) => el.classList.remove("is-waiting"));
+    }, RINGS_AFTER_MS);
   }
   const waiting = tvWaiting(currentFamily());
   if (waiting && route === "home") {
@@ -514,7 +524,7 @@ function paintSaveSheet(layer, total) {
   const n = saveDraft.size;
   layer.querySelector("[data-save-sub]").textContent = `Choose what to keep · ${n} of ${total} selected`;
   const btn = layer.querySelector("[data-save-confirm]");
-  btn.textContent = n ? `Save ${plural(n, "item")}` : "Choose what to save";
+  btn.textContent = n ? `Save ${n} ${n === 1 ? "Item" : "Items"}` : "Choose What to Save";
   btn.disabled = !n;
 }
 
@@ -702,7 +712,7 @@ const TAB_ENTER = {
       ? photos.slice(0, 9).map(({ p, locked }) => locked
         ? `<button class="grid-locked" type="button" data-unlock aria-label="Locked photo. Unlock"><img src="${photoSrc(p)}" alt="" loading="lazy" decoding="async"><span class="lock-icon is-small" aria-hidden="true"></span></button>`
         : `<img src="${photoSrc(p)}" alt="" loading="lazy" decoding="async">`).join("")
-      : `<div class="moments-empty"><p>Moments you share show here.</p><button class="btn btn-white" type="button" data-picker>Share a moment</button></div>`;
+      : `<div class="moments-empty"><p>Moments you share show here.</p><button class="btn btn-white" type="button" data-picker>Share a Moment</button></div>`;
     paintNav(screen, "profile");
   },
 };
@@ -902,7 +912,7 @@ function freshState(extra = {}) {
   saveSession({ path: "a", first: "May", last: "Johnson", provider: "google", uploads: 0, events: [], families: [], ...extra });
 }
 function bulkMoment() {
-  return { kind: "bulk", photos: cycle(PHOTO_SET, 8), count: TOTAL_FOUND, meta: `${TOTAL_FOUND} photos · May – Oct 2026`, caption: "" };
+  return { kind: "bulk", photos: cycle(PHOTO_SET, 8), count: TOTAL_FOUND, meta: `${TOTAL_FOUND} photos · Aug – Oct 2026`, caption: "" };
 }
 const PRESETS = {
   "p-bulk": () => { freshState(); ensureOwnFamily("The Johnsons", { tvs: [{ name: "Lisa’s TV", place: "Lounge room", state: "on" }] }); addMyMoment(bulkMoment()); saveSession({ uploads: 1 }); return "home"; },

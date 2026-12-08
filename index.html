@@ -22,89 +22,130 @@
 </head>
 <body data-route="tv">
 
-  <!-- Review aid: jump to any screen (wide screens only) -->
+  <!-- Review aid: jump to any screen (wide screens only). Sections in journey order; each stage's
+       "Start as" links jump in with that stage's choices already made. -->
   <nav class="flow-nav" aria-label="Screens and scenarios">
-    <p class="flow-nav-title">TeaTime v2.1</p>
-    <p class="flow-nav-group">1 · The app opens</p>
-    <a href="#opening">Opening: the logo, then sign in</a>
-    <a href="#tv">Or start at the TV: scan its code</a>
-    <p class="flow-nav-group">2 · Sign in</p>
-    <a href="#a1">A1 · Sign in (scanned the TV)</a>
-    <a href="#ad">B1 · Sign in (from an ad)</a>
-    <a href="#c1">C1 · Phone number</a>
-    <a href="#c2">C2 · Enter the code</a>
-    <a href="#c3">C3 · Your name</a>
-    <p class="flow-nav-group">3 · Your family</p>
-    <a href="#e1">E1 · Name your family</a>
-    <a href="#e2">E2 · Join with the family PIN</a>
-    <a href="#tvqr">Scanned the TV’s small QR</a>
-    <a href="#f1">F1 · Join The Johnsons?</a>
-    <a href="#declined">Declined · back to E1</a>
-    <p class="flow-nav-group">4 · Or a care community</p>
-    <a href="#e4">E4 · Find their community</a>
-    <a href="#e5">E5 · Who lives there</a>
-    <a href="#e6">E6 · Is this them?</a>
-    <a href="#e7">E7 · No match, not blocked</a>
-    <p class="flow-nav-group">5 · Your photos</p>
-    <a href="#a2">A2 · Photo access</a>
-    <a href="#photos-off">Photo access limited or off</a>
-    <a href="#a3">A3 · Moments found, send now</a>
-    <a href="#b2">B2 · Keep these (from an ad)</a>
-    <a href="#all-photos">All 128 photos</a>
-    <a href="#picker">Choose my own · picker</a>
-    <a href="#moment">New moment · caption</a>
-    <a href="#shared">Shared</a>
-    <p class="flow-nav-group">6 · Connect the TV</p>
-    <a href="#b3">B3 · Which TV</a>
-    <a href="#b4">B4 · TV in front of me</a>
-    <a href="#b5">B5 · Add another TV</a>
-    <a href="#b6">B6 · Set-up message</a>
-    <p class="flow-nav-group">7 · Home</p>
-    <a href="#home">Home</a>
-    <a href="#families">Families</a>
-    <a href="#notifications">Notifications</a>
-    <a href="#profile">Profile</a>
-    <a href="#family-new">Create a new family</a>
-    <p class="flow-nav-group">8 · After onboarding</p>
-    <a href="#g2">G2 · Memory, timeline</a>
-    <a href="#g3">G3 · Memory, a place</a>
-    <a href="#f4">F4 · Paywall, upload 4</a>
-    <p class="flow-nav-group">Start as… (jumps in, choices filled in)</p>
-    <a href="#p-bulk">Uploaded everything, TV on</a>
-    <a href="#p-arriving">Uploading, moments arriving</a>
-    <a href="#p-own">Chose 6 photos, TV on</a>
-    <a href="#p-waiting-mum">Kept photos, waiting for Mum’s TV</a>
-    <a href="#p-skipped">Skipped everything</a>
-    <a href="#p-no-tv">Shared, no TV yet</a>
-    <a href="#p-invite">TV on, invite your family</a>
-    <a href="#p-joined">Joined The Johnsons by PIN</a>
-    <a href="#p-asked">Asked to join, waiting for Sarah</a>
-    <a href="#p-admin">Admin: Tom wants to join</a>
-    <a href="#p-two">Two families, two TVs</a>
-    <a href="#p-care">Care community, linked</a>
-    <a href="#p-care-pending">Care community, waiting to confirm</a>
-    <a href="#p-paywall">3 free uploads used</a>
-    <a href="#p-locked">4th upload, locked moment</a>
-    <a href="#p-tv-naming">TV connected, naming itself</a>
-    <a href="#p-tv-unnamed">TV skipped its name: name it here</a>
-    <p class="flow-nav-group">AI bulk upload (#3156)</p>
-    <a href="#p-scan">Scan, from the start</a>
-    <a href="#p-scan-done">Scan finished</a>
-    <a href="#p-scan-offline">No connection: grouped by date and place</a>
-    <a href="#p-scan-empty">Nothing found</a>
-    <a href="#p-ai-people">Upload done: who’s in your photos?</a>
-    <a href="#p-ai-suggest">Names given: suggestion for upload 2</a>
-    <p class="flow-nav-group">Live (after the 14 Dec launch)</p>
-    <a href="#p-live">Lisa starts watching (notification)</a>
-    <a href="#p-live-chat">Live screen, mid-chat</a>
-    <a href="#live-end">Lisa stopped watching</a>
-    <p data-christmas hidden class="flow-nav-group">Christmas (proposal)</p>
-    <a data-christmas hidden href="#xmas-summer">Warm Australian look</a>
-    <a data-christmas hidden href="#xmas-snow">Snow look</a>
-    <a data-christmas hidden href="#xmas-off">Christmas off</a>
-    <a data-christmas hidden href="#xmas-shared">Shared, with the star burst</a>
-    <a data-christmas hidden href="#g4">Christmas 2026 Memory</a>
-    <a data-christmas hidden href="#app-icon">App icon and theme</a>
+    <div class="flow-nav-head">
+      <p class="flow-nav-title">TeaTime v2.1</p>
+      <button class="flow-nav-all" type="button" data-nav-all>Open All</button>
+    </div>
+    <input class="flow-nav-search" type="search" placeholder="Find a screen" aria-label="Find a screen" data-nav-search autocomplete="off" spellcheck="false">
+    <p class="flow-nav-none" data-nav-none hidden>No screen matches.</p>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">1</span>The app opens</summary>
+      <a href="#opening">Opening: the logo, then sign in</a>
+      <a href="#tv">Start at the TV: scan its code</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">2</span>Sign in</summary>
+      <a href="#a1"><span class="nav-code">A1</span>Sign in, scanned the TV</a>
+      <a href="#ad"><span class="nav-code">B1</span>Sign in, from an ad</a>
+      <a href="#c1"><span class="nav-code">C1</span>Phone number</a>
+      <a href="#c2"><span class="nav-code">C2</span>Enter the code</a>
+      <a href="#c3"><span class="nav-code">C3</span>Your name</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">3</span>Your family</summary>
+      <a href="#e1"><span class="nav-code">E1</span>Name your family</a>
+      <a href="#e2"><span class="nav-code">E2</span>Join with the family PIN</a>
+      <a href="#tvqr">Scanned the TV’s small QR</a>
+      <a href="#f1"><span class="nav-code">F1</span>Join The Johnsons?</a>
+      <a href="#declined">Declined, back to E1</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-joined">Joined The Johnsons by PIN</a>
+      <a class="is-start" href="#p-asked">Asked to join, waiting for Sarah</a>
+      <a class="is-start" href="#p-admin">Admin: Tom wants to join</a>
+      <a class="is-start" href="#p-two">Two families, two TVs</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">4</span>Or a care community</summary>
+      <a href="#e4"><span class="nav-code">E4</span>Find their community</a>
+      <a href="#e5"><span class="nav-code">E5</span>Who lives there</a>
+      <a href="#e6"><span class="nav-code">E6</span>Is this them?</a>
+      <a href="#e7"><span class="nav-code">E7</span>No match, not blocked</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-care">Care community, linked</a>
+      <a class="is-start" href="#p-care-pending">Care, waiting to confirm</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">5</span>Your photos</summary>
+      <a href="#a2"><span class="nav-code">A2</span>Photo access</a>
+      <a href="#photos-off">Photo access limited or off</a>
+      <a href="#a3"><span class="nav-code">A3</span>Moments found, send now</a>
+      <a href="#b2"><span class="nav-code">B2</span>Keep these, from an ad</a>
+      <a href="#all-photos">All 100 photos</a>
+      <a href="#picker">Choose My Own: the picker</a>
+      <a href="#moment">New moment: caption</a>
+      <a href="#shared">Shared</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-scan">AI scan, from the start<span class="nav-tag">AI</span></a>
+      <a class="is-start" href="#p-scan-done">AI scan finished<span class="nav-tag">AI</span></a>
+      <a class="is-start" href="#p-scan-offline">Offline: by date and place<span class="nav-tag">AI</span></a>
+      <a class="is-start" href="#p-scan-empty">Nothing found<span class="nav-tag">AI</span></a>
+      <a class="is-start" href="#p-own">Chose 6 photos, TV on</a>
+      <a class="is-start" href="#p-skipped">Added no photos</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">6</span>Connect the TV</summary>
+      <a href="#b3"><span class="nav-code">B3</span>Which TV</a>
+      <a href="#b4"><span class="nav-code">B4</span>TV in front of me</a>
+      <a href="#b5"><span class="nav-code">B5</span>Add another TV</a>
+      <a href="#b6"><span class="nav-code">B6</span>Set-up message</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-waiting-mum">Kept photos, Mum’s TV next</a>
+      <a class="is-start" href="#p-no-tv">Shared, no TV yet</a>
+      <a class="is-start" href="#p-tv-naming">TV connected, naming itself</a>
+      <a class="is-start" href="#p-tv-unnamed">TV skipped its name</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">7</span>Home</summary>
+      <a href="#home">Home</a>
+      <a href="#people">Who’s this? Naming<span class="nav-tag">AI</span></a>
+      <a href="#families">Families</a>
+      <a href="#notifications">Notifications</a>
+      <a href="#profile">Profile</a>
+      <a href="#family-new">Create a new family</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-bulk">Uploaded everything, TV on</a>
+      <a class="is-start" href="#p-arriving">Uploading, moments arriving</a>
+      <a class="is-start" href="#p-invite">TV on, invite your family</a>
+      <a class="is-start" href="#p-ai-people">Upload done: name faces<span class="nav-tag">AI</span></a>
+      <a class="is-start" href="#p-ai-suggest">Names given: suggestion<span class="nav-tag">AI</span></a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">8</span>Memories and paywall</summary>
+      <a href="#g2"><span class="nav-code">G2</span>Memory, timeline</a>
+      <a href="#g3"><span class="nav-code">G3</span>Memory, a place</a>
+      <a href="#f4"><span class="nav-code">F4</span>Paywall, upload 4</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-paywall">3 free uploads used</a>
+      <a class="is-start" href="#p-locked">4th upload, locked moment</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">9</span>Live<span class="flow-sec-note">after 14 Dec</span></summary>
+      <a class="is-start" href="#p-live">Lisa starts watching</a>
+      <a class="is-start" href="#p-live-chat">Live screen, mid-chat</a>
+      <a href="#live-end">Lisa stopped watching</a>
+    </details>
+
+    <details class="flow-sec" data-christmas hidden>
+      <summary><span class="flow-sec-num">✦</span>Christmas<span class="flow-sec-note">proposal</span></summary>
+      <a href="#xmas-summer">Warm Australian look</a>
+      <a href="#xmas-snow">Snow look</a>
+      <a href="#xmas-off">Christmas off</a>
+      <a href="#xmas-shared">Shared, with the star burst</a>
+      <a href="#g4">Christmas 2026 Memory</a>
+      <a href="#app-icon">App icon and theme</a>
+    </details>
   </nav>
 
   <!-- TV: path A starts here -->
@@ -160,8 +201,8 @@
         <div class="actions">
           <button class="btn btn-apple" type="button" data-signin="apple"><span class="mark mark-apple"><img src="assets/brand-apple.svg" alt=""></span><span data-label>Continue with Apple</span></button>
           <button class="btn btn-google" type="button" data-signin="google"><span class="mark mark-google"><img src="assets/brand-google.svg" alt=""></span><span data-label>Continue with Google</span></button>
-          <button class="btn btn-secondary" type="button" data-go="c1">Continue with phone number</button>
-          <button class="btn btn-tertiary btn-email" type="button" data-todo="Email sign-in">Use email instead</button>
+          <button class="btn btn-secondary" type="button" data-go="c1">Continue with Phone Number</button>
+          <button class="btn btn-tertiary btn-email" type="button" data-todo="Email sign-in">Use Email Instead</button>
           <p class="legal legal-after-email">By continuing you agree to the Terms of Use and Privacy Policy.</p>
         </div>
       </div>
@@ -180,8 +221,8 @@
         <div class="actions">
           <button class="btn btn-apple" type="button" data-signin="apple"><span class="mark mark-apple"><img src="assets/brand-apple.svg" alt=""></span><span data-label>Continue with Apple</span></button>
           <button class="btn btn-google" type="button" data-signin="google"><span class="mark mark-google"><img src="assets/brand-google.svg" alt=""></span><span data-label>Continue with Google</span></button>
-          <button class="btn btn-secondary" type="button" data-go="c1">Continue with phone number</button>
-          <button class="btn btn-tertiary btn-email" type="button" data-todo="Email sign-in">Use email instead</button>
+          <button class="btn btn-secondary" type="button" data-go="c1">Continue with Phone Number</button>
+          <button class="btn btn-tertiary btn-email" type="button" data-todo="Email sign-in">Use Email Instead</button>
           <p class="legal legal-after-email">By continuing you agree to the Terms of Use and Privacy Policy.</p>
         </div>
       </div>
@@ -236,7 +277,7 @@
           <span class="sheet-divider"></span>
           <button class="sheet-account" type="button" data-sheet-confirm="google">
             <span class="sheet-avatar add">+</span>
-            <span class="sheet-account-text"><span>Use another account</span></span>
+            <span class="sheet-account-text"><span>Use Another Account</span></span>
           </button>
         </div>
         <p class="sheet-legal">To continue, Google will share your name, email address and profile picture with TeaTime. See TeaTime’s Privacy Policy and Terms of Use.</p>
@@ -262,7 +303,7 @@
           </label>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="submit" disabled>Send code</button>
+          <button class="btn btn-primary" type="submit" disabled>Send Code</button>
         </div>
       </form>
     </section>
@@ -289,7 +330,7 @@
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="submit" disabled>Continue</button>
-          <p class="link-row"><span>Didn’t get a code?</span><button type="button" data-resend>Send again</button></p>
+          <p class="link-row"><span>Didn’t get a code?</span><button type="button" data-resend>Send Again</button></p>
         </div>
       </form>
     </section>
@@ -336,7 +377,7 @@
           <p class="body-small">It shows on the TV and to everyone you invite.</p>
           <label class="field">
             <span class="field-label">Family name</span>
-            <input class="field-box" name="family" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="40">
+            <input class="field-box" name="family" type="text" placeholder="The Johnsons, Team Nan, The Tea Crew…" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="40">
           </label>
           <p class="hint">We started with your surname — change it to anything.</p>
           <button class="btn btn-primary" type="submit">Continue</button>
@@ -344,12 +385,12 @@
           <div class="join-tiles">
             <button class="join-tile" type="button" data-go="e2">
               <span class="join-tile-icon"><img src="assets/icon-join-family.svg" alt="" width="22" height="22"></span>
-              <span class="join-tile-title">Join a family</span>
+              <span class="join-tile-title">Join a Family</span>
               <span class="join-tile-sub">I have a family PIN</span>
             </button>
             <button class="join-tile" type="button" data-go="e4">
               <span class="join-tile-icon"><img src="assets/icon-care-home.svg" alt="" width="22" height="22"></span>
-              <span class="join-tile-title">Care community</span>
+              <span class="join-tile-title">Care Community</span>
               <span class="join-tile-sub">Their care home has it</span>
             </button>
           </div>
@@ -378,8 +419,8 @@
           <p class="field-error" id="pin-error" role="alert" hidden>That PIN doesn’t match a family. Check it with whoever set it up.</p>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="submit" disabled>Join the family</button>
-          <p class="link-row"><span>Got an invite link instead?</span><button type="button" data-todo="Invite links (later release)">Open it</button></p>
+          <button class="btn btn-primary" type="submit" disabled>Join the Family</button>
+          <p class="link-row"><span>Got an invite link instead?</span><button type="button" data-todo="Invite links (later release)">Open It</button></p>
         </div>
       </form>
     </section>
@@ -433,7 +474,7 @@
           <p class="hint">Only the community sees this. We don’t ask how you’re related.</p>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="submit" disabled>Find them</button>
+          <button class="btn btn-primary" type="submit" disabled>Find Them</button>
         </div>
       </form>
     </section>
@@ -474,7 +515,7 @@
           <span class="top-bar-spacer"></span>
         </div>
         <div class="body body-scroll">
-          <h1 id="e7-title" class="title1" tabindex="-1">You’re set up</h1>
+          <h1 id="e7-title" class="title1" tabindex="-1">You’re in. Kettle’s on!</h1>
           <p class="body-small" data-e7-sub></p>
           <div class="hero-disc"><img src="assets/icon-send-dark.svg" alt="" width="40" height="40"></div>
           <div class="info-rows">
@@ -509,8 +550,8 @@
           <p class="hint">Anyone in the room can scan the TV, so a family admin checks it’s really you.</p>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="button" data-ask-join>Ask to join</button>
-          <button class="btn btn-tertiary" type="button" data-not-family>Not this family</button>
+          <button class="btn btn-primary" type="button" data-ask-join>Ask to Join</button>
+          <button class="btn btn-tertiary" type="button" data-not-family>Oops, Wrong Family</button>
         </div>
       </div>
     </section>
@@ -544,7 +585,7 @@
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" data-subscribe>Subscribe</button>
-          <button class="btn btn-tertiary" type="button" data-not-now>Not now</button>
+          <button class="btn btn-tertiary" type="button" data-not-now>Keep It Locked for Now</button>
         </div>
       </div>
     </section>
@@ -574,14 +615,14 @@
       <div class="content">
         <div class="finding">
           <p class="display">Finding your<br>best moments</p>
-          <p class="body-small">From the last 12 months on this phone.</p>
+          <p class="body-small">From the last 3 months on this phone.</p>
         </div>
       </div>
       <div class="scrim"></div>
       <div class="system-alert" role="alertdialog" aria-labelledby="a2-alert-title" aria-describedby="a2-alert-body">
         <div class="system-alert-text">
           <h1 id="a2-alert-title" tabindex="-1">“TeaTime” Would Like to Access Your Photos</h1>
-          <p id="a2-alert-body">TeaTime picks the best moments of your year to play on the TV.</p>
+          <p id="a2-alert-body">TeaTime picks the best moments from the last 3 months to play on the TV.</p>
         </div>
         <button type="button" data-go="photos-off">Limit Access…</button>
         <button type="button" class="strong" data-go="a3" data-allow>Allow Full Access</button>
@@ -596,16 +637,16 @@
       <div class="content">
         <div class="top-bar">
           <span class="top-bar-spacer"></span>
-          <button class="top-bar-action" type="button" data-skip-photos>Skip</button>
+          <button class="top-bar-action" type="button" data-skip-photos>I’ll Bring Photos Later</button>
         </div>
         <div class="body">
-          <h1 id="a3-title" class="display" tabindex="-1" data-scan-title>128 photos<br>from your year</h1>
-          <p class="body-small" data-scan-sub>Grouped into 27 moments by date. Watch them arrive on this TV.</p>
+          <h1 id="a3-title" class="display" tabindex="-1" data-scan-title>Your best<br>moments</h1>
+          <p class="body-small" data-scan-sub>From the last 3 months. Tap one to change it.</p>
           <div class="scan" data-scan></div>
         </div>
-        <div class="actions">
-          <button class="btn btn-primary" type="button" data-send-all>Send now</button>
-          <button class="btn btn-tertiary" type="button" data-picker>Choose my own</button>
+        <div class="actions scan-actions">
+          <button class="btn btn-primary" type="button" data-send-all>Send Now</button>
+          <button class="btn btn-tertiary" type="button" data-picker>Choose My Own</button>
         </div>
       </div>
     </section>
@@ -617,16 +658,16 @@
       <div class="content">
         <div class="top-bar">
           <span class="top-bar-spacer"></span>
-          <button class="top-bar-action" type="button" data-skip-photos>Skip</button>
+          <button class="top-bar-action" type="button" data-skip-photos>I’ll Bring Photos Later</button>
         </div>
         <div class="body">
-          <h1 id="b2-title" class="display" tabindex="-1" data-scan-title>128 photos<br>from your year</h1>
-          <p class="body-small" data-scan-sub>Grouped into 27 moments by date. Saved until a TV is connected.</p>
+          <h1 id="b2-title" class="display" tabindex="-1" data-scan-title>Your best<br>moments</h1>
+          <p class="body-small" data-scan-sub>Saved until a TV is connected.</p>
           <div class="scan" data-scan></div>
         </div>
-        <div class="actions">
-          <button class="btn btn-primary" type="button" data-keep-all>Keep these</button>
-          <button class="btn btn-tertiary" type="button" data-picker>Choose my own</button>
+        <div class="actions scan-actions">
+          <button class="btn btn-primary" type="button" data-keep-all>Keep These</button>
+          <button class="btn btn-tertiary" type="button" data-picker>Choose My Own</button>
         </div>
       </div>
     </section>
@@ -638,7 +679,7 @@
       <div class="content">
         <div class="top-bar">
           <span class="top-bar-spacer"></span>
-          <button class="top-bar-action" type="button" data-tv-later>Later</button>
+          <button class="top-bar-action" type="button" data-tv-later>The TV Can Wait</button>
         </div>
         <div class="body">
           <h1 id="b3-title" class="title1" tabindex="-1">Where should they play?</h1>
@@ -660,7 +701,7 @@
                 </svg></span>
                 <img class="choice-chevron" src="assets/icon-chevron-right.svg" alt="" width="22" height="22">
               </span>
-              <span class="choice-title">A TV in front of me</span>
+              <span class="choice-title">A TV in Front of Me</span>
               <span class="choice-sub">At home, at Mum’s, in her room</span>
               <span class="choice-meta"><span class="mask-icon" style="--icon:url(assets/icon-scan-line.svg)"></span>Scan the code on the TV · about 1 min</span>
             </button>
@@ -673,7 +714,7 @@
                 </svg></span>
                 <img class="choice-chevron" src="assets/icon-chevron-right.svg" alt="" width="22" height="22">
               </span>
-              <span class="choice-title">A TV somewhere else</span>
+              <span class="choice-title">A TV Somewhere Else</span>
               <span class="choice-sub">Send set-up by message</span>
               <span class="choice-meta"><span class="mask-icon" style="--icon:url(assets/icon-message-line.svg)"></span>We write the steps, they follow them</span>
             </button>
@@ -691,7 +732,7 @@
         <div class="top-bar">
           <button class="top-bar-back" type="button" data-go="b3" aria-label="Back"><img src="assets/icon-chevron-left.svg" alt="" width="24" height="24"></button>
           <span class="top-bar-spacer"></span>
-          <button class="top-bar-action" type="button" data-tv-later>Later</button>
+          <button class="top-bar-action" type="button" data-tv-later>The TV Can Wait</button>
         </div>
         <div class="body">
           <h1 id="b4-title" class="title1" tabindex="-1">Open TeaTime<br>on the TV</h1>
@@ -703,7 +744,7 @@
           </ol>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="button" data-tv-scan>Scan the TV’s code</button>
+          <button class="btn btn-primary" type="button" data-tv-scan>Scan the TV’s Code</button>
         </div>
       </div>
     </section>
@@ -736,7 +777,7 @@
           </label>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="submit">Send set-up</button>
+          <button class="btn btn-primary" type="submit">Send Set-Up</button>
           <p class="legal">One subscription, every TV.</p>
         </div>
       </form>
@@ -758,7 +799,7 @@
           <div class="message-card" data-message></div>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="button" data-share>Share message</button>
+          <button class="btn btn-primary" type="button" data-share>Share Message</button>
         </div>
       </div>
     </section>
@@ -770,20 +811,20 @@
       <div class="content">
         <div class="top-bar">
           <span class="top-bar-spacer"></span>
-          <button class="top-bar-action" type="button" data-skip-photos>Skip</button>
+          <button class="top-bar-action" type="button" data-skip-photos>I’ll Bring Photos Later</button>
         </div>
         <div class="body">
           <h1 id="photos-off-title" class="title1" tabindex="-1">We can’t see<br>your photos yet</h1>
-          <p class="body-small">Allow access and we will find the best of your last six months. Or pick a few yourself.</p>
+          <p class="body-small">Allow access and we will find the best of your last three months. Or pick a few yourself.</p>
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" data-photos-found>Allow photo access</button>
-          <button class="btn btn-tertiary" type="button" data-picker>Pick photos myself</button>
+          <button class="btn btn-tertiary" type="button" data-picker>Pick Photos Myself</button>
         </div>
       </div>
     </section>
 
-    <!-- 2 · All 128 photos (from the “+120” tile) -->
+    <!-- 2 · All 100 photos (from the “+92” tile) -->
     <section class="screen" data-screen="all-photos" hidden aria-labelledby="all-photos-title">
       <div class="glow top"><img src="assets/glow-top.svg" alt=""></div>
       <div class="glow bottom"><img src="assets/glow-bottom.svg" alt=""></div>
@@ -793,13 +834,13 @@
           <span class="top-bar-spacer"></span>
         </div>
         <div class="body body-tight">
-          <h1 id="all-photos-title" class="title1" tabindex="-1">128 photos</h1>
+          <h1 id="all-photos-title" class="title1" tabindex="-1">100 photos</h1>
           <p class="body-small">Tap a photo to leave it out.</p>
           <span class="spacer spacer-8"></span>
           <div data-all-photos></div>
         </div>
         <div class="actions actions-top">
-          <button class="btn btn-primary" type="button" data-all-confirm>Send 128 photos</button>
+          <button class="btn btn-primary" type="button" data-all-confirm>Send 100 Photos</button>
         </div>
       </div>
     </section>
@@ -877,7 +918,7 @@
         <p class="title1">Share your first moment</p>
         <p class="body-small">What you share plays on the family TV.</p>
         <span class="spacer spacer-16"></span>
-        <button class="btn btn-white" type="button" data-picker>Share a moment</button>
+        <button class="btn btn-white" type="button" data-picker>Share a Moment</button>
       </div>
       <div class="community-locked" data-community-locked hidden>
         <span class="locked-icon"><img src="assets/icon-users-white.svg" alt="" width="28" height="28"></span>
@@ -907,7 +948,7 @@
         <span class="nudge-text"><span class="nudge-title">Invite your family</span><span class="nudge-sub">They can send photos too.</span></span>
         <button class="nudge-btn" type="button" data-invite>Invite</button>
       </div>
-      <div class="nudge ai-card" data-ai-card hidden></div>
+      <div class="ai-nudge" data-ai-card hidden></div>
       <nav class="nav-pill" aria-label="Main">
         <button class="nav-item" type="button" aria-label="Home" data-nav="home"><span class="nav-icon nav-icon-home-tab" aria-hidden="true"></span></button>
         <button class="nav-item" type="button" aria-label="Families" data-nav="families"><span class="nav-icon nav-icon-users" aria-hidden="true"></span></button>
@@ -944,7 +985,7 @@
           <h2 id="sent-title" class="title1">Sent to Sarah</h2>
           <p class="body-small">We’ll tell you the moment she says yes. Until then you can look around and get your photos ready.</p>
           <span class="spacer-12"></span>
-          <button class="btn btn-primary btn-glass-edge" type="button" data-connect-close>Got it</button>
+          <button class="btn btn-primary btn-glass-edge" type="button" data-connect-close>Got It</button>
         </div>
       </div>
       <!-- F3 · The admin’s phone: someone wants to join -->
@@ -967,11 +1008,11 @@
       <div class="connect-dim" data-overlay-close></div>
       <div class="option-sheet" role="dialog" aria-modal="true" aria-label="Moment options">
         <span class="connect-grabber" aria-hidden="true"></span>
-        <button class="option-row" type="button" data-more-action="save"><img src="assets/sheet-save.svg" alt="" width="22" height="22">Save to phone</button>
-        <button class="option-row" type="button" data-mine-only data-todo="Editing a moment"><img src="assets/sheet-edit.svg" alt="" width="22" height="22">Edit moment</button>
-        <button class="option-row" type="button" data-share-other data-more-action="share-other"><img src="assets/sheet-share.svg" alt="" width="22" height="22">Share to another family</button>
-        <button class="option-row" type="button" data-more-action="copy"><img src="assets/sheet-link.svg" alt="" width="22" height="22">Copy link</button>
-        <button class="option-row is-danger" type="button" data-mine-only data-more-action="delete"><img src="assets/sheet-delete.svg" alt="" width="22" height="22">Delete moment</button>
+        <button class="option-row" type="button" data-more-action="save"><img src="assets/sheet-save.svg" alt="" width="22" height="22">Save to Phone</button>
+        <button class="option-row" type="button" data-mine-only data-todo="Editing a moment"><img src="assets/sheet-edit.svg" alt="" width="22" height="22">Edit Moment</button>
+        <button class="option-row" type="button" data-share-other data-more-action="share-other"><img src="assets/sheet-share.svg" alt="" width="22" height="22">Share to Another Family</button>
+        <button class="option-row" type="button" data-more-action="copy"><img src="assets/sheet-link.svg" alt="" width="22" height="22">Copy Link</button>
+        <button class="option-row is-danger" type="button" data-mine-only data-more-action="delete"><img src="assets/sheet-delete.svg" alt="" width="22" height="22">Delete Moment</button>
       </div>
     </div>
     <div class="sheet-overlay" data-overlay="save" hidden>
@@ -999,26 +1040,37 @@
       <div class="connect-dim" data-overlay-close></div>
       <form class="option-sheet event-sheet" id="event-form" role="dialog" aria-modal="true" aria-labelledby="event-title" novalidate>
         <span class="connect-grabber" aria-hidden="true"></span>
-        <div class="save-head"><h2 id="event-title" data-event-title></h2><p data-event-sub></p></div>
-        <label class="field"><span class="field-label">Caption</span><textarea class="field-box is-glass event-caption" name="caption" rows="2" maxlength="250" placeholder="Add a caption"></textarea></label>
-        <p class="hint" data-event-hint></p>
-        <div class="event-grid" data-event-grid></div>
+        <div class="event-scroll">
+          <h2 id="event-title" class="event-meta" data-event-sub></h2>
+          <label class="event-caption-wrap">
+            <span class="sr-only">Caption</span>
+            <textarea class="event-caption" name="caption" rows="1" maxlength="250" placeholder="Add a caption"></textarea>
+            <span class="event-pencil" aria-hidden="true"></span>
+          </label>
+          <div class="event-caption-foot">
+            <span class="event-ai" data-event-ai><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z"/></svg>Written by TeaTime</span>
+            <span class="event-count" data-event-count></span>
+          </div>
+          <div class="event-grid-head"><span>Tap a photo to keep it on your phone</span><button type="button" data-event-all></button></div>
+          <div class="event-grid" data-event-grid></div>
+        </div>
         <button class="btn btn-primary" type="submit">Done</button>
-        <button class="btn btn-tertiary" type="button" data-event-drop></button>
       </form>
     </div>
     <div class="sheet-overlay" data-overlay="left-out" hidden>
       <div class="connect-dim" data-overlay-close></div>
-      <div class="option-sheet confirm-sheet" role="dialog" aria-modal="true" aria-labelledby="left-out-title">
+      <div class="option-sheet confirm-sheet private-sheet" role="dialog" aria-modal="true" aria-labelledby="left-out-title">
         <span class="connect-grabber" aria-hidden="true"></span>
-        <h2 id="left-out-title" class="confirm-title">Left out</h2>
-        <p class="body-small">214 screenshots, receipts and documents. TeaTime never sends these: they stay on your phone.</p>
-        <div class="left-out-grid" aria-hidden="true">
-          <span class="left-out-tile is-shot">Screenshot</span><span class="left-out-tile is-receipt">Receipt</span><span class="left-out-tile is-doc">Document</span>
-          <span class="left-out-tile is-shot">Screenshot</span><span class="left-out-tile is-doc">Document</span><span class="left-out-tile is-receipt">Receipt</span>
-        </div>
-        <p class="hint">Want one on the TV? Share it yourself with Choose my own, or the + on Home.</p>
-        <button class="btn btn-primary" type="button" data-overlay-close>OK</button>
+        <span class="private-badge" aria-hidden="true"></span>
+        <h2 id="left-out-title" class="confirm-title">Kept on your phone</h2>
+        <p class="body-small">TeaTime only sends your family moments.</p>
+        <ul class="private-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Screenshots</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h12v18.4l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Receipts</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.8H7.3c-.9 0-1.6.7-1.6 1.6v15.2c0 .9.7 1.6 1.6 1.6h9.4c.9 0 1.6-.7 1.6-1.6V7.1z"/><path d="M14 2.8v4.3h4.3M9 13h6M9 17h6"/></svg><span>Documents</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="7.5" width="13" height="13" rx="2.5"/><path d="M16.5 4.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h.5"/></svg><span>Blurry photos and copies</span></li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-overlay-close>Got It</button>
       </div>
     </div>
     <div class="sheet-overlay" data-overlay="confirm" hidden>
@@ -1037,7 +1089,7 @@
       <div class="glow top"><img src="assets/glow-top.svg" alt=""></div>
       <div class="glow bottom"><img src="assets/glow-bottom.svg" alt=""></div>
       <div class="content">
-        <div class="tab-bar"><h1 id="families-title" class="tab-title" tabindex="-1">Families</h1><span class="top-bar-spacer"></span><button class="top-bar-action" type="button" data-go="families-add">Add family</button></div>
+        <div class="tab-bar"><h1 id="families-title" class="tab-title" tabindex="-1">Families</h1><span class="top-bar-spacer"></span><button class="top-bar-action" type="button" data-go="families-add">Add Family</button></div>
         <div class="tab-body"><div class="row-list" data-families-list></div></div>
       </div>
       <nav class="nav-pill" aria-label="Main">
@@ -1053,8 +1105,8 @@
           <span class="connect-grabber" aria-hidden="true"></span>
           <h2 id="add-title" class="add-title">Add a family</h2>
           <p class="add-sub">Join with the PIN a relative gave you, or start a new family for someone.</p>
-          <button class="btn btn-primary" type="button" data-go="e2">Join with a family PIN</button>
-          <button class="btn btn-tertiary" type="button" data-go="family-new">Create a new family</button>
+          <button class="btn btn-primary" type="button" data-go="e2">Join with a Family PIN</button>
+          <button class="btn btn-tertiary" type="button" data-go="family-new">Create a New Family</button>
         </div>
       </div>
     </section>
@@ -1101,7 +1153,7 @@
         <div class="tab-body">
           <div class="family-hero">
             <span class="avatar-disc avatar-disc-96" data-edit-initial>J</span>
-            <button class="link-btn" type="button" data-todo="Changing the family photo">Change photo</button>
+            <button class="link-btn" type="button" data-todo="Changing the family photo">Change Photo</button>
           </div>
           <label class="field"><span class="field-label">Family name</span><input class="field-box is-glass" name="name" type="text" maxlength="40" autocapitalize="words" data-autofocus></label>
           <label class="field"><span class="field-label">Who is it for</span><input class="field-box is-glass" name="forWhom" type="text" maxlength="30" autocapitalize="words"></label>
@@ -1109,11 +1161,11 @@
           <div class="group-card action-card">
             <button class="action-row" type="button" data-leave-family>
               <span class="action-icon"><img src="assets/icon-users-white.svg" alt="" width="20" height="20"></span>
-              <span class="action-label">Leave this family</span>
+              <span class="action-label">Leave This Family</span>
             </button>
             <button class="action-row is-danger" type="button" data-delete-family data-delete-block>
               <span class="action-icon"><img src="assets/icon-trash.svg" alt="" width="20" height="20"></span>
-              <span class="action-label">Delete this family</span>
+              <span class="action-label">Delete This Family</span>
             </button>
           </div>
           <p class="form-hint">Both ask before anything changes.</p>
@@ -1134,12 +1186,12 @@
         <div class="tab-body">
           <div class="family-hero">
             <span class="avatar-wrap"><span class="avatar-disc avatar-disc-96" data-new-initial>?</span><span class="camera-badge"><img src="assets/icon-camera.svg" alt="" width="16" height="16"></span></span>
-            <button class="link-btn" type="button" data-todo="Adding a family photo">Add a photo (optional)</button>
+            <button class="link-btn" type="button" data-todo="Adding a family photo">Add a Photo (Optional)</button>
           </div>
           <label class="field"><span class="field-label">Family name</span><input class="field-box is-glass" name="name" type="text" maxlength="40" autocapitalize="words" placeholder="e.g. Nan’s place" data-autofocus></label>
           <p class="body-small small">Your family sees this name on the TV.</p>
         </div>
-        <div class="actions"><button class="btn btn-primary" type="submit" disabled>Create family</button></div>
+        <div class="actions"><button class="btn btn-primary" type="submit" disabled>Create Family</button></div>
       </form>
     </section>
 
@@ -1189,7 +1241,7 @@
           </div>
           <button class="season-card" type="button" data-go="app-icon" data-season-only hidden>
             <span class="season-card-icon" data-season-card-icon aria-hidden="true"></span>
-            <span class="season-card-text"><span class="season-card-title">Christmas app icon and theme</span><span class="row-sub" data-season-card-sub>Included with TeaTime Family</span></span>
+            <span class="season-card-text"><span class="season-card-title">Christmas App Icon and Theme</span><span class="row-sub" data-season-card-sub>Included with TeaTime Family</span></span>
             <img src="assets/icon-chevron-right.svg" alt="" width="20" height="20">
           </button>
           <div class="profile-section">
@@ -1230,7 +1282,7 @@
           <p class="body-small center" data-shared-sub></p>
         </div>
         <div class="actions">
-          <p class="link-row" data-last-free hidden><span>That was your last free upload. New ones arrive locked.</span><button type="button" data-go="f4">See plans</button></p>
+          <p class="link-row" data-last-free hidden><span>That was your last free upload. New ones arrive locked.</span><button type="button" data-go="f4">See Plans</button></p>
           <button class="btn btn-primary" type="button" data-shared-done>Done</button>
         </div>
       </div>
@@ -1267,18 +1319,22 @@
     <section class="screen people" data-screen="people" hidden aria-labelledby="people-title">
       <div class="glow top"><img src="assets/glow-top.svg" alt=""></div>
       <div class="glow bottom"><img src="assets/glow-bottom.svg" alt=""></div>
-      <form class="content" id="people-form" novalidate>
+      <!-- 8 Dec (May chose B): one face at a time, with quick names to tap -->
+      <form class="content" id="people-form" novalidate autocomplete="off">
         <div class="top-bar">
-          <span class="top-bar-spacer"></span>
-          <button class="top-bar-action" type="button" data-people-later>Not now</button>
+          <button class="top-bar-back" type="button" data-people-back aria-label="Previous face"><img src="assets/icon-chevron-left.svg" alt="" width="24" height="24"></button>
+          <button class="top-bar-action" type="button" data-people-later>Keep Them a Mystery</button>
         </div>
-        <div class="body">
-          <h1 id="people-title" class="title1" tabindex="-1">Who’s in your photos?</h1>
-          <p class="body-small">Name the people TeaTime sees most. It finds more photos of them for your next uploads and makes Memories of them. Leave anyone you’d rather not name.</p>
-          <div class="people-list" data-people-list></div>
+        <div class="people-progress" data-people-progress role="progressbar" aria-valuemin="1"></div>
+        <div class="body people-body">
+          <span class="people-face" data-people-face></span>
+          <h1 id="people-title" class="title1" tabindex="-1">Who’s this?</h1>
+          <p class="body-small" data-people-seen></p>
+          <label class="people-field"><span class="sr-only">Name</span><input class="field-box is-glass" name="name" type="text" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Type a name"></label>
+          <div class="people-chips" data-people-chips aria-label="Quick names"></div>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" type="submit" disabled>Save</button>
+          <button class="btn btn-primary" type="submit" data-people-next>Next</button>
         </div>
       </form>
     </section>
@@ -1310,7 +1366,7 @@
           <p class="live-warn" data-live-warn hidden></p>
           <div class="live-over" data-live-over hidden>
             <p>She can’t see new messages now. Your chat stays here.</p>
-            <button class="btn btn-primary" type="button" data-picker>Share a moment</button>
+            <button class="btn btn-primary" type="button" data-picker>Share a Moment</button>
           </div>
         </div>
       </div>

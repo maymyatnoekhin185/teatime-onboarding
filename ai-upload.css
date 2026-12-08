@@ -1,8 +1,8 @@
-/* TeaTime — AI bulk upload (#3156): the scan on A3 / B2, one event's sheet, Who's in your photos?, the Home card. */
+/* TeaTime — AI bulk upload (#3156): the scan on A3 / B2, one event's sheet, what stays on the phone, Who's in your photos?, the Home card. */
 
-/* ---------- A3 / B2: scanning, then the events ---------- */
-.scan { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
-.scan-progress { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 2px; }
+/* ---------- A3 / B2: scanning, then the events (8 Dec: a grid of photo tiles) ---------- */
+.scan { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+.scan-progress { display: flex; flex-direction: column; gap: 8px; padding: 2px 0; }
 .scan-bar { position: relative; height: 4px; border-radius: 2px; background: var(--tt-glass-light-8); overflow: hidden; }
 .scan-bar > span {
   position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--cta-bg);
@@ -14,90 +14,169 @@
   transform: translateX(-100%); animation: scan-sheen 1.4s linear infinite;
 }
 @keyframes scan-sheen { to { transform: translateX(100%); } }
-.scan-count { font: 500 14px/18px var(--font-title); color: #fff; }
-.scan-note { margin: 0; font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .5); }
+.scan-count { display: flex; justify-content: space-between; gap: 8px; font: 500 14px/18px var(--font-title); color: #fff; }
+.scan-count span { font: 400 12px/18px var(--font-body); color: rgba(255, 255, 255, .5); }
 
-.scan-list { display: flex; flex-direction: column; gap: 8px; }
-.scan-event {
-  display: flex; align-items: center; gap: 12px; width: 100%;
-  padding: 8px 10px 8px 8px; border-radius: 18px; text-align: left;
-  background: var(--tt-glass-light-8); border: 1px solid var(--tt-border-glass-soft);
-  transition: opacity .2s;
+.scan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; padding-top: 4px; }
+.scan-tile { position: relative; }
+.scan-open { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; text-align: center; }
+/* Three prints: the cover on top, two more fanned behind it. */
+.scan-stack { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; transition: filter .25s, opacity .25s; }
+.scan-print {
+  position: absolute; inset: 7% 15%; overflow: hidden; border: 3px solid #fff; border-radius: 12px; background: #2a1f36;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transition: transform .4s cubic-bezier(.2, .8, .2, 1);
 }
-.scan-event:active { background: rgba(255, 255, 255, .12); }
-.scan-event.is-new { animation: scan-in .45s cubic-bezier(.2, .8, .2, 1); }
-@keyframes scan-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-.scan-cover { position: relative; width: 60px; height: 60px; flex-shrink: 0; }
-.scan-cover img { position: absolute; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
-.scan-cover img:first-child { right: 0; top: 0; opacity: .7; transform: rotate(6deg); }
-.scan-cover img:last-child { left: 0; bottom: 0; }
-.scan-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.scan-title { font: 600 16px/20px var(--font-title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.scan-meta { font: 400 13px/18px var(--font-body); color: var(--tt-text-secondary); }
-.scan-chevron { opacity: .5; flex-shrink: 0; }
-.scan-event.is-dropped .scan-cover, .scan-event.is-dropped .scan-title { opacity: .4; }
-.scan-event.is-dropped .scan-title { text-decoration: line-through; }
-.scan-left-out { padding: 6px 2px; text-align: left; font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .5); }
-.scan-left-out span { color: var(--accent); font-weight: 500; }
+.scan-print img { width: 100%; height: 100%; object-fit: cover; }
+.scan-print img.is-turn1 { transform: scaleX(-1); }
+.scan-print img.is-turn2 { transform: scale(1.45); transform-origin: 30% 35%; }
+.scan-print.is-2 { transform: rotate(-11deg) translate(-12%, 3%); }
+.scan-print.is-1 { transform: rotate(9deg) translate(12%, 2%); }
+.scan-print.is-2 img, .scan-print.is-1 img { filter: brightness(.82); }
+.scan-open:active .scan-print.is-0 { transform: scale(.97); }
+.scan-tile-text { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.scan-tile-title {
+  font: 600 15px/19px var(--font-title); color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.scan-tile-meta { font: 400 12px/16px var(--font-body); color: rgba(255, 255, 255, .6); }
+/* Arriving: the prints land on the pile, then fan out. */
+.scan-tile.is-new .scan-stack { animation: scan-in .45s cubic-bezier(.2, .8, .2, 1); }
+.scan-tile.is-new .scan-print.is-2 { animation: scan-fan-2 .7s cubic-bezier(.2, .8, .2, 1); }
+.scan-tile.is-new .scan-print.is-1 { animation: scan-fan-1 .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes scan-in { from { opacity: 0; transform: translateY(8px) scale(.92); } }
+@keyframes scan-fan-2 { from { transform: none; } }
+@keyframes scan-fan-1 { from { transform: none; } }
+/* The tick: a 44 px target round the 24 px circle, on the top print's corner. */
+.scan-keep { position: absolute; top: 0; right: 6%; z-index: 2; width: 44px; height: 44px; }
+.scan-keep .pick-tick { top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+.scan-keep[aria-checked="false"] .pick-tick { background: rgba(0, 0, 0, .35); border: 1.5px solid #fff; }
+.scan-keep[aria-checked="false"] .pick-tick::before { content: none; }
+/* Left out: the pile closes and goes grey; the tick empties. Tick it again to fan it back out. */
+.scan-tile.is-out .scan-stack { filter: grayscale(1); opacity: .4; }
+.scan-tile.is-out .scan-print.is-2, .scan-tile.is-out .scan-print.is-1 { transform: rotate(-2deg); }
+.scan-tile.is-out .scan-tile-title { color: rgba(255, 255, 255, .5); }
+/* Still looking: an empty pile, shimmering. */
+.scan-tile.is-finding { display: block; }
+.scan-tile.is-finding .scan-print {
+  border-color: rgba(255, 255, 255, .12); box-shadow: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, .05) 30%, rgba(255, 255, 255, .12) 50%, rgba(255, 255, 255, .05) 70%) 0 0 / 300% 100%;
+  animation: scan-skeleton 1.4s linear infinite;
+}
+@keyframes scan-skeleton { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+/* What the scan never sends: one quiet row under the grid. */
+.scan-private {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 12px 12px 14px; border-radius: 14px; text-align: left;
+  background: var(--tt-glass-light-8); font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .7);
+}
+.scan-private > span:nth-child(2) { flex: 1; min-width: 0; }
+.scan-private > img { opacity: .5; flex-shrink: 0; }
+.scan-private-icon { width: 18px; height: 18px; flex-shrink: 0; background: #fff; opacity: .7; -webkit-mask: url("assets/icon-lock.svg") center / contain no-repeat; mask: url("assets/icon-lock.svg") center / contain no-repeat; }
+.scan-private:active { background: rgba(255, 255, 255, .12); }
 @media (prefers-reduced-motion: reduce) {
-  .scan-event.is-new { animation: none; }
-  .scan-bar::after { animation: none; }
+  .scan-tile.is-new .scan-stack, .scan-tile.is-new .scan-print, .scan-bar::after, .scan-tile.is-finding .scan-print { animation: none; }
+  .scan-print { transition: none; }
 }
 
-/* ---------- One event's sheet ---------- */
-.event-sheet { gap: 10px; padding-left: 16px; padding-right: 16px; touch-action: auto; }
-.event-caption { min-height: 64px; resize: none; font: 400 16px/22px var(--font-body); }
-.event-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.event-grid .pick-tile { border-radius: 10px; }
-.event-more {
-  display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px;
-  background: var(--tt-glass-light-8); font: 600 15px/20px var(--font-title); color: var(--tt-text-secondary);
+/* ---------- One event's sheet: the caption is the title, then every photo ---------- */
+.event-sheet { gap: 0; max-height: calc(100% - 56px); padding: 10px 0 max(28px, calc(var(--bottom) + 10px)); touch-action: auto; }
+.event-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 16px 12px; overscroll-behavior: contain; }
+.event-meta { margin: 0 0 4px; font: 400 13px/18px var(--font-body); color: var(--tt-text-secondary); }
+.event-caption-wrap { position: relative; display: block; margin: 0 -8px; }
+.event-caption {
+  display: block; width: 100%; min-height: 36px; padding: 6px 36px 6px 8px; border: 0; border-radius: 12px; resize: none; overflow: hidden;
+  background: transparent; color: #fff; font: 600 18px/24px var(--font-title); transition: background .15s;
 }
-.event-sheet .btn-tertiary.is-danger { color: #ff453a; }
-
-/* ---------- Left out: generic tiles (the real ones stay on the phone) ---------- */
-.left-out-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 2px; }
-.left-out-tile {
-  display: flex; align-items: flex-end; aspect-ratio: 1; padding: 8px; border-radius: 10px;
-  font: 500 11px/14px var(--font-title); color: rgba(255, 255, 255, .55);
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .07) 0 6px, transparent 6px 14px), var(--tt-glass-light-8);
+.event-caption::placeholder { color: rgba(255, 255, 255, .35); }
+.event-caption:focus { outline: none; background: rgba(255, 255, 255, .08); }
+.event-pencil {
+  position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; background: #fff; opacity: .5; pointer-events: none;
+  -webkit-mask: url("assets/icon-pencil-dark.svg") center / 18px no-repeat; mask: url("assets/icon-pencil-dark.svg") center / 18px no-repeat;
 }
-.left-out-tile.is-receipt { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .12) 0 3px, transparent 3px 9px), rgba(255, 255, 255, .05); }
-.left-out-tile.is-doc { background: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12)) 8px 10px / 60% 6px no-repeat, repeating-linear-gradient(180deg, rgba(255, 255, 255, .06) 0 4px, transparent 4px 10px), var(--tt-glass-light-8); }
-
-/* ---------- Who's in your photos? ---------- */
-.people-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-.person-row { display: flex; align-items: center; gap: 14px; }
-.person-face { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; padding: 2px; background: var(--cta-bg); }
-.person-face > span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
-.person-face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); }
-.person-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.person-seen { font: 400 13px/18px var(--font-body); color: var(--tt-text-secondary); }
-
-/* ---------- Home: the quiet card ---------- */
-.ai-card {
-  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "pic text close" ". cta cta";
-  align-items: center; column-gap: 12px; row-gap: 10px; padding: 12px 10px 12px 14px;
+.event-caption-wrap:focus-within .event-pencil { opacity: 0; }
+.event-caption-foot { display: flex; align-items: center; gap: 8px; margin: 4px 0 16px; }
+.event-ai {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 11px;
+  background: rgba(236, 72, 153, .14); font: 500 12px/18px var(--font-body); color: #f9a8d4;
 }
-/* Stops short of the Memories rings column, so the rings stay where they are. */
-.home .ai-card { right: 88px; }
-.ai-card .ai-faces, .ai-card .ai-thumbs { grid-area: pic; }
-.ai-card .nudge-text { grid-area: text; }
-.ai-card .nudge-btn { grid-area: cta; justify-self: start; }
-.ai-card .ai-card-close { grid-area: close; align-self: start; }
+.event-ai svg { width: 12px; height: 12px; fill: currentColor; }
+.event-ai[hidden] { display: none; }
+.event-count { margin-left: auto; font: 400 12px/18px var(--font-body); color: rgba(255, 255, 255, .45); opacity: 0; transition: opacity .15s; }
+.event-caption-wrap:focus-within + .event-caption-foot .event-count { opacity: 1; }
+.event-grid-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font: 400 13px/18px var(--font-body); color: rgba(255, 255, 255, .5); }
+.event-grid-head button { padding: 6px 0 6px 12px; font: 600 14px/18px var(--font-title); color: var(--accent); }
+.event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.event-grid .pick-tile { border-radius: 8px; }
+.event-grid img.is-turn1 { transform: scaleX(-1); }
+.event-grid img.is-turn2 { transform: scale(1.45); transform-origin: 30% 35%; }
+.event-sheet > .btn { flex-shrink: 0; width: auto; margin: 12px 16px 0; }
+
+/* ---------- What stays on the phone ---------- */
+.private-sheet { align-items: center; text-align: center; }
+.private-badge { display: grid; place-items: center; width: 56px; height: 56px; margin: 8px 0 14px; border-radius: 50%; background: var(--cta-bg); }
+.private-badge::before { content: ""; width: 26px; height: 26px; background: #fff; -webkit-mask: url("assets/icon-lock.svg") center / contain no-repeat; mask: url("assets/icon-lock.svg") center / contain no-repeat; }
+.private-sheet .body-small { margin: 6px 0 20px; }
+.private-list { align-self: stretch; margin: 0 0 24px; padding: 4px 0; list-style: none; border-radius: 16px; background: var(--tt-glass-light-8); }
+.private-list li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font: 500 16px/20px var(--font-title); text-align: left; }
+.private-list li + li { border-top: 1px solid rgba(255, 255, 255, .06); }
+.private-list svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.private-list span { flex: 1; }
+.private-list b { font: 500 15px/20px var(--font-body); color: var(--tt-text-secondary); }
+.private-sheet .btn { align-self: stretch; }
+
+/* ---------- Who's in your photos? (8 Dec: one face at a time) ---------- */
+.people-progress { display: flex; gap: 6px; padding: 0 16px; margin-top: 12px; flex-shrink: 0; /* air under "Keep Them a Mystery" */ }
+.people-progress span { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); transition: background .3s; }
+.people-progress span.is-done, .people-progress span.is-now { background: var(--cta-bg); }
+.people-body { align-items: center; text-align: center; padding-top: 28px; }
+.people-face { display: block; width: 148px; height: 148px; flex-shrink: 0; margin-bottom: 8px; border-radius: 50%; padding: 4px; background: var(--cta-bg); }
+.people-face > span { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid #1a1226; animation: people-in .35s cubic-bezier(.2, .8, .2, 1); }
+.people-face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); }
+@keyframes people-in { from { opacity: 0; transform: scale(.92); } }
+.people-body .body-small { margin-top: -6px; color: var(--tt-text-secondary); }
+.people-field { align-self: stretch; margin-top: 12px; }
+.people-field .field-box { width: 100%; text-align: center; font-size: 18px; }
+.people-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.people-chip {
+  min-height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .22);
+  color: #fff; font: 500 14px/18px var(--font-title); transition: background .15s, border-color .15s;
+}
+.people-chip:active { background: rgba(255, 255, 255, .1); }
+.people-chip[aria-pressed="true"] { border-color: transparent; background: var(--cta-bg); }
+@media (prefers-reduced-motion: reduce) { .people-face > span { animation: none; } }
+
+/* ---------- Home: one slim chip on the counter's row (8 Dec: was a big card over the photo) ---------- */
+.ai-nudge {
+  position: absolute; left: 16px; top: calc(var(--top) + 108px); z-index: 3; max-width: calc(100% - 106px);
+  display: flex; align-items: center; height: 40px; padding: 0 4px 0 0;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 100px;
+  background: rgba(26, 18, 38, .62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  animation: ai-nudge-in .5s cubic-bezier(.2, .8, .2, 1);
+}
+.ai-nudge[hidden] { display: none; }
+@keyframes ai-nudge-in { from { opacity: 0; transform: translateY(-6px); } }
+.ai-chip-main { display: flex; align-items: center; gap: 6px; min-width: 0; height: 100%; padding: 0 4px 0 5px; color: #fff; }
+.ai-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13px/16px var(--font-title); }
+.ai-chip-main:active { opacity: .7; }
 .ai-faces, .ai-thumbs { display: flex; flex-shrink: 0; }
-.ai-faces img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #1a1226; }
+.ai-faces img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid #2a1f36; }
 .ai-faces img + img { margin-left: -12px; }
-.ai-thumbs img { width: 36px; height: 44px; border-radius: 8px; object-fit: cover; border: 2px solid #1a1226; }
-.ai-thumbs img + img { margin-left: -16px; transform: rotate(6deg); }
-.ai-card .nudge-title { font-size: 16px; line-height: 20px; }
-.ai-card .nudge-sub { font-size: 13px; line-height: 18px; }
-.ai-card-close {
-  width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: rgba(255, 255, 255, .1);
-  -webkit-mask: none; position: relative;
+.ai-thumbs img { width: 26px; height: 26px; border-radius: 8px; object-fit: cover; border: 2px solid #2a1f36; }
+.ai-thumbs img + img { margin-left: -13px; transform: rotate(6deg); }
+/* The close: a 30 px target. */
+.ai-chip-close { position: relative; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; }
+.ai-chip-close::before {
+  content: ""; position: absolute; inset: 0; background: #fff; opacity: .7;
+  -webkit-mask: url("assets/icon-close.svg") center / 12px no-repeat; mask: url("assets/icon-close.svg") center / 12px no-repeat;
 }
-.ai-card-close::before {
-  content: ""; position: absolute; inset: 0; background: #fff;
-  -webkit-mask: url("assets/icon-close.svg") center / 14px no-repeat; mask: url("assets/icon-close.svg") center / 14px no-repeat;
+.ai-chip-close:active { background: rgba(255, 255, 255, .1); }
+.home.is-community .ai-nudge { display: none; }
+@media (prefers-reduced-motion: reduce) { .ai-nudge { animation: none; } }
+
+/* A3 / B2 (8 Dec): the grid fades out before the buttons, with room between them. */
+.screen:has(.scan-actions) .body {
+  padding-bottom: 28px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
 }
-.home.is-community .ai-card { display: none; }
+.scan-actions { padding-top: 12px; }
+.people .top-bar-action { margin-left: auto; }

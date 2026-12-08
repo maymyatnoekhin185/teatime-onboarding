@@ -6,18 +6,17 @@
 // The scan, the captions and the suggestions are simulated; see UX.md "AI bulk upload".
 (() => {
   const STEP_MS = 850; // one event found every ~second
-  const LEFT_OUT = 214; // screenshots, receipts and documents the scan skipped
 
-  // Newest first, as the scan finds them. 128 photos in all (the demo's number; Peter's "best 100" to confirm).
+  // Newest first, as the scan finds them. The best 100 photos from the last 3 months (August – October in the demo; 8 Dec: 3 months, Peter).
   const EVENTS = [
-    { id: "torquay", ai: "First swim of the season", plain: "Torquay, VIC · October", when: "18 October", short: "Torquay", n: 18, photos: ["beach", "dog", "trophy", "birthday", "dinner", "drawing"] },
-    { id: "footy", ai: "Grand final day 🏉", plain: "27 September 2026", when: "27 September", short: "Footy", n: 12, photos: ["trophy", "dinner", "beach", "dog", "roses", "birthday"] },
-    { id: "daylesford", ai: "A weekend in Daylesford", plain: "Daylesford, VIC · August", when: "16 – 17 August", short: "Daylesford", n: 14, photos: ["hero", "roses", "dog", "dinner", "beach", "trophy"] },
-    { id: "biscuit", ai: "Walks with Biscuit", plain: "Brighton, VIC · July – October", when: "July – October", short: "Biscuit", n: 11, photos: ["dog", "beach", "hero", "roses", "trophy", "drawing"] },
-    { id: "noah", ai: "Welcome home, Noah", plain: "June 2026", when: "2 – 9 June", short: "Noah", n: 26, photos: ["newborn", "roses", "birthday", "dinner", "drawing", "dog"] },
-    { id: "lily", ai: "Lily turns 7 🎂", plain: "Brighton, VIC · 14 May", when: "14 May", short: "Lily’s 7th", n: 22, photos: ["birthday", "dinner", "drawing", "roses", "trophy", "newborn"] },
-    { id: "dinners", ai: "Sunday dinners at Mum’s", plain: "Hampton, VIC · May – October", when: "May – October", short: "Dinners", n: 16, photos: ["dinner", "roses", "birthday", "newborn", "dog", "drawing"] },
-    { id: "art", ai: "Lily’s fridge gallery", plain: "May – October 2026", when: "May – October", short: "Fridge art", n: 9, photos: ["drawing", "birthday", "trophy", "newborn", "dinner", "roses"] },
+    { id: "torquay", ai: "First swim of the season", plain: "Torquay, VIC · October", when: "18 October", short: "Torquay", n: 14, photos: ["beach", "dog", "trophy", "birthday", "dinner", "drawing"] },
+    { id: "footy", ai: "Grand final day 🏉", plain: "27 September 2026", when: "27 September", short: "Footy", n: 10, photos: ["trophy", "dinner", "beach", "dog", "roses", "birthday"] },
+    { id: "daylesford", ai: "A weekend in Daylesford", plain: "Daylesford, VIC · September", when: "13 – 14 September", short: "Daylesford", n: 14, photos: ["hero", "roses", "dog", "dinner", "beach", "trophy"] },
+    { id: "biscuit", ai: "Walks with Biscuit", plain: "Brighton, VIC · August – October", when: "August – October", short: "Biscuit", n: 10, photos: ["dog", "beach", "hero", "roses", "trophy", "drawing"] },
+    { id: "noah", ai: "Welcome home, Noah", plain: "August 2026", when: "23 – 30 August", short: "Noah", n: 18, photos: ["newborn", "roses", "birthday", "dinner", "drawing", "dog"] },
+    { id: "lily", ai: "Lily turns 7 🎂", plain: "Brighton, VIC · 14 August", when: "14 August", short: "Lily’s 7th", n: 14, photos: ["birthday", "dinner", "drawing", "roses", "trophy", "newborn"] },
+    { id: "dinners", ai: "Sunday dinners at Mum’s", plain: "Hampton, VIC · August – October", when: "August – October", short: "Dinners", n: 12, photos: ["dinner", "roses", "birthday", "newborn", "dog", "drawing"] },
+    { id: "art", ai: "Lily’s fridge gallery", plain: "August – October 2026", when: "August – October", short: "Fridge art", n: 8, photos: ["drawing", "birthday", "trophy", "newborn", "dinner", "roses"] },
   ];
   const byId = (id) => EVENTS.find((e) => e.id === id);
 
@@ -48,21 +47,29 @@
   const captionOf = (e) => { const c = editOf(e.id).caption; return c != null ? c : scanState()?.mode === "plain" ? "" : e.ai; };
   const ownPhotoSrc = (p) => (p === "hero" ? "assets/hero-photo.png" : `assets/photo-${p}.png`);
 
-  /* ---------- A3 / B2: the scan, then the events it found ---------- */
+  // Every photo in an event (the demo has 9 pictures: repeats are mirrored or cropped so the grid doesn't look copied).
+  const ALL_PHOTOS = ["hero", "beach", "birthday", "dinner", "dog", "drawing", "newborn", "roses", "trophy"];
+  const photoAt = (e, i) => { const own = [...e.photos, ...ALL_PHOTOS.filter((p) => !e.photos.includes(p))]; return { p: own[i % own.length], turn: Math.floor(i / own.length) % 3 }; };
+  const photoImg = (e, i) => { const { p, turn } = photoAt(e, i); return `<img src="${ownPhotoSrc(p)}" alt="" decoding="async"${turn ? ` class="is-turn${turn}"` : ""}>`; };
 
-  function eventCard(e, isNew) {
-    const ed = editOf(e.id);
-    const cap = captionOf(e);
+  /* ---------- A3 / B2: the scan, then the events it found (8 Dec: each event is a little stack of prints) ---------- */
+
+  // One event: a stack of three of its photos (the cover on top), its caption under it, and a tick
+  // (keep it or leave it out, like picking photos). Leaving it out closes the stack and greys it.
+  function eventTile(e, isNew) {
     const kept = keptOf(e);
+    const cap = captionOf(e) || e.plain;
     return `
-      <button class="scan-event${ed.dropped ? " is-dropped" : ""}${isNew ? " is-new" : ""}" type="button" data-scan-event="${e.id}">
-        <span class="scan-cover"><img src="${ownPhotoSrc(e.photos[1])}" alt="" decoding="async"><img src="${ownPhotoSrc(e.photos[0])}" alt="" decoding="async"></span>
-        <span class="scan-text">
-          <span class="scan-title">${escapeHtml(cap || e.plain)}</span>
-          <span class="scan-meta">${ed.dropped ? "Left out · tap to put back" : `${cap ? `${e.when} · ` : ""}${plural(kept, "photo")}${kept < e.n ? ` of ${e.n}` : ""}`}</span>
-        </span>
-        <img class="scan-chevron" src="assets/icon-chevron-right.svg" alt="" width="20" height="20">
-      </button>`;
+      <div class="scan-tile${kept ? "" : " is-out"}${isNew ? " is-new" : ""}">
+        <button class="scan-open" type="button" data-scan-event="${e.id}" aria-label="${escapeHtml(cap)}, ${kept ? plural(kept, "photo") : "stays on your phone"}. Change it">
+          <span class="scan-stack" aria-hidden="true">${[2, 1, 0].map((i) => `<span class="scan-print is-${i}">${photoImg(e, i)}</span>`).join("")}</span>
+          <span class="scan-tile-text">
+            <span class="scan-tile-title">${escapeHtml(cap)}</span>
+            <span class="scan-tile-meta">${kept ? plural(kept, "photo") : "Stays on your phone"}</span>
+          </span>
+        </button>
+        <button class="scan-keep" type="button" role="checkbox" aria-checked="${!!kept}" aria-label="Send ${escapeHtml(cap)}" data-scan-keep="${e.id}"><span class="pick-tick"></span></button>
+      </div>`;
   }
 
   function paintScan(screen, newest) {
@@ -79,37 +86,32 @@
 
     if (s.mode === "empty") {
       title.innerHTML = "No family<br>photos yet";
-      sub.textContent = "TeaTime looks for photos with people from the last 12 months, and didn’t find any. Pick some yourself, or skip for now.";
+      sub.textContent = "A quiet few months! Pick some yourself, or add them later.";
       list.innerHTML = "";
       return;
     }
     const found = foundEvents();
     const done = scanDone();
     const count = found.reduce((n, e) => n + e.n, 0);
-    if (!done) {
-      title.innerHTML = "Finding your<br>best moments";
-      sub.textContent = "Photos with people, from the last 12 months. Screenshots and documents are left out.";
-    } else {
-      title.innerHTML = `${keptTotal()} photos<br>from your year`;
-      sub.textContent = s.mode === "plain"
-        ? `${plural(found.length, "event")}, grouped by date and place. Tap one to add a caption or leave photos out.`
-        : `${plural(found.length, "event")}, each with a caption. Tap one to change it.${b ? " Saved until a TV is connected." : ""}`;
-    }
+    title.innerHTML = done ? "Your best<br>moments" : "Finding your<br>best moments";
+    sub.textContent = !done ? "Photos with people, from the last 3 months."
+      : s.mode === "plain" ? "No connection, so no captions yet."
+      : b ? "Saved until a TV is connected." : "From the last 3 months. Tap one to change it.";
     list.innerHTML = `
       ${!done ? `
         <div class="scan-progress" role="status">
           <span class="scan-bar"><span style="width:${Math.max(6, (found.length / EVENTS.length) * 100)}%"></span></span>
-          <span class="scan-count">${found.length ? `Found ${count} photos in ${plural(found.length, "event")}` : "Looking through your photos…"}</span>
+          <span class="scan-count">${found.length ? `Found ${count} photos` : "Looking through your photos…"}<span>You can leave. TeaTime keeps looking.</span></span>
         </div>` : ""}
-      ${s.mode === "plain" ? `<p class="scan-note">No connection, so no captions yet. They’re added when you’re back online.</p>` : ""}
-      <div class="scan-list">${found.map((e) => eventCard(e, e.id === newest)).join("")}</div>
-      ${!done ? `<p class="scan-note">You can leave this screen. TeaTime keeps looking.</p>`
-        : `<button class="scan-left-out" type="button" data-left-out>Left out ${LEFT_OUT} screenshots, receipts and documents. <span>See them</span></button>`}`;
+      <div class="scan-grid">${found.map((e) => eventTile(e, e.id === newest)).join("")}${!done ? `<span class="scan-tile is-finding" aria-hidden="true"><span class="scan-stack"><span class="scan-print is-1"></span><span class="scan-print is-0"></span></span></span>` : ""}</div>
+      ${done ? `<button class="scan-private" type="button" data-left-out>
+        <span class="scan-private-icon" aria-hidden="true"></span><span>We skipped screenshots and documents</span>
+        <img src="assets/icon-chevron-right.svg" alt="" width="16" height="16"></button>` : ""}`;
 
     const verb = b ? "Keep" : "Send";
     const kept = keptTotal();
     primary.disabled = !done || !kept;
-    primary.textContent = !done ? "Finding moments…" : !kept ? "Nothing to send" : changed() ? `${verb} ${kept} photos` : b ? "Keep these" : "Send now";
+    primary.textContent = !done ? "Finding Moments…" : !kept ? "Tick a Moment to Send" : `${verb} ${kept} Photos`;
   }
 
   function runScan(screen) {
@@ -133,44 +135,75 @@
   }
   ENTER.a3 = enterScan;
   ENTER.b2 = enterScan;
+  const scanScreen = () => device.querySelector(`[data-screen="${photosFound()}"]`);
 
-  /* ---------- One event: caption, photos, leave it out ---------- */
+  // The tick on a tile: leave the whole event out, or put it back as it was.
+  function toggleEvent(id) {
+    const e = byId(id);
+    const ed = editOf(id);
+    if (keptOf(e)) saveEdit(id, { dropped: true });
+    else saveEdit(id, { dropped: false, out: (ed.out || []).length >= e.n ? [] : ed.out || [] });
+    paintScan(scanScreen(), null);
+    scanScreen().querySelector(`[data-scan-keep="${id}"]`)?.focus();
+  }
 
-  let draft = null; // { id, out: Set }
-  function paintEventSheet(layer) {
+  /* ---------- One event: its caption, and every photo in it ---------- */
+
+  let draft = null; // { id, out: Set, dropped }
+  const draftKept = () => (draft.dropped ? 0 : byId(draft.id).n - draft.out.size);
+
+  function paintEventPhotos(layer) {
     const e = byId(draft.id);
+    const kept = draftKept();
+    layer.querySelector("[data-event-sub]").textContent = `${scanState().mode === "plain" ? e.plain : e.when} · ${kept === e.n ? plural(e.n, "photo") : kept ? `${kept} of ${e.n} photos` : "stays on your phone"}`;
+    layer.querySelectorAll("[data-event-photo]").forEach((t) => t.setAttribute("aria-pressed", String(!draft.dropped && !draft.out.has(Number(t.dataset.eventPhoto)))));
+    layer.querySelector("[data-event-all]").textContent = kept ? "Untick All" : "Tick All";
+  }
+
+  function paintCaption(layer) {
+    if (!draft) return; // closed before the next frame
+    const box = layer.querySelector(".event-caption");
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight}px`;
     const s = scanState();
-    const dropped = !!editOf(e.id).dropped;
-    const kept = e.n - draft.out.size;
-    layer.querySelector("[data-event-title]").textContent = s.mode === "plain" ? e.plain : e.when;
-    layer.querySelector("[data-event-sub]").textContent = dropped ? "Left out. Nothing from this event is sent." : `${kept} of ${plural(e.n, "photo")} · tap a photo to leave it out`;
-    layer.querySelector("[data-event-grid]").innerHTML = e.photos.map((p, i) => `
-      <button class="pick-tile" type="button" aria-pressed="${!draft.out.has(i)}" aria-label="Photo ${i + 1}" data-event-photo="${i}">
-        <img src="${ownPhotoSrc(p)}" alt="" decoding="async"><span class="pick-tick"></span>
-      </button>`).join("") + (e.n > e.photos.length ? `<span class="event-more">+${e.n - e.photos.length}</span>` : "");
-    layer.querySelector("[data-event-drop]").textContent = dropped ? "Put this event back" : "Leave out this event";
-    layer.querySelector("[data-event-drop]").classList.toggle("is-danger", !dropped);
+    const e = byId(draft.id);
+    layer.querySelector("[data-event-ai]").hidden = s.mode === "plain" || box.value.trim() !== e.ai;
+    layer.querySelector("[data-event-count]").textContent = `${box.value.length}/250`;
   }
 
   function openEvent(id) {
-    draft = { id, out: new Set(editOf(id).out || []) };
+    const ed = editOf(id);
+    draft = { id, out: new Set(ed.out || []), dropped: !!ed.dropped };
     const e = byId(id);
     openOverlay("event", (layer) => {
-      const form = layer.querySelector("form");
-      form.caption.value = captionOf(e);
-      layer.querySelector("[data-event-hint]").textContent = scanState().mode === "plain"
-        ? "No connection, so TeaTime hasn’t written one yet. Add your own if you like."
-        : "Written by TeaTime. Change it if you like. It shows on the TV with the photos.";
-      paintEventSheet(layer);
+      layer.querySelector("form").caption.value = captionOf(e);
+      layer.querySelector("[data-event-grid]").innerHTML = Array.from({ length: e.n }, (_, i) => `
+        <button class="pick-tile" type="button" aria-label="Photo ${i + 1} of ${e.n}" data-event-photo="${i}">${photoImg(e, i)}<span class="pick-tick"></span></button>`).join("");
+      layer.querySelector(".event-scroll").scrollTop = 0;
+      paintEventPhotos(layer);
+      paintCaption(layer);
+      requestAnimationFrame(() => paintCaption(layer)); // the height, once the sheet is showing
     });
   }
 
+  // Done, a tap on the dim, Escape: whatever they changed is kept (nothing typed is ever lost).
   function saveEventSheet() {
+    if (!draft) return;
     const layer = device.querySelector('[data-overlay="event"]');
     const caption = layer.querySelector("form").caption.value.trim();
-    saveEdit(draft.id, { caption, out: [...draft.out] });
+    saveEdit(draft.id, { caption, out: [...draft.out], dropped: draft.dropped });
+    const id = draft.id;
+    draft = null;
     closeOverlays();
-    paintScan(device.querySelector(`[data-screen="${photosFound()}"]`), null);
+    paintScan(scanScreen(), null);
+    scanScreen().querySelector(`[data-scan-event="${id}"]`)?.focus();
+  }
+
+  function toggleEventPhoto(i) {
+    const e = byId(draft.id);
+    if (draft.dropped) { draft.dropped = false; draft.out = new Set(Array.from({ length: e.n }, (_, k) => k).filter((k) => k !== i)); }
+    else if (draft.out.has(i)) draft.out.delete(i);
+    else { draft.out.add(i); if (draft.out.size >= e.n) { draft.dropped = true; draft.out = new Set(); } }
   }
 
   /* ---------- Sending: still one bulk moment, now with its events as Memories ---------- */
@@ -179,8 +212,9 @@
     const s = scanState();
     const events = s && s.mode !== "empty" ? foundEvents().filter((e) => keptOf(e)).map((e) => ({ id: e.id, caption: captionOf(e) })) : null;
     const count = events ? keptTotal() : photoCount();
-    addMyMoment({ kind: "bulk", photos: GRID_PHOTOS, count, meta: `${count} photos · May – Oct 2026`, caption: "", ...(events ? { events } : {}) });
+    addMyMoment({ kind: "bulk", photos: GRID_PHOTOS, count, meta: `${count} photos · Aug – Oct 2026`, caption: "", ...(events ? { events } : {}) });
     countUpload();
+    saveSession({ ringsIntro: true }); // its Memories rings arrive once the photos are in (home.js)
   };
 
   // The bulk moment's Memories rings on Home: the Timeline (already there) plus its first two events (three rings at most, as before).
@@ -211,23 +245,62 @@
   const people = () => loadSession().people || {};
   const named = (ids) => ids.map((id) => (people().names || {})[id]).filter(Boolean);
 
+  // 8 Dec (May chose B): one face at a time. A big face, "Who's this?", quick names to tap, then Next.
+  // The button says Skip until a name is typed. Names so far are kept in the session (step and names),
+  // so leaving mid-way and coming back carries on where they were.
+  const QUICK_NAMES = ["Mum", "Dad", "Nan", "Pop", "Me"];
+  const peopleForm = () => document.getElementById("people-form");
+  const peopleScreen = () => device.querySelector('[data-screen="people"]');
+  const tidyName = (v) => v.trim().replace(/^./, (c) => c.toUpperCase());
+  const peopleDraft = () => loadSession().peopleDraft || { step: 0, names: { ...(people().names || {}) } };
+  const saveDraft = (d) => saveSession({ peopleDraft: d });
+
+  function paintPeople(screen, focus) {
+    const d = peopleDraft();
+    const f = FACES[d.step];
+    const last = d.step === FACES.length - 1;
+    screen.querySelector("[data-people-back]").style.visibility = d.step ? "visible" : "hidden";
+    const bar = screen.querySelector("[data-people-progress]");
+    bar.innerHTML = FACES.map((x, i) => `<span class="${i < d.step ? "is-done" : i === d.step ? "is-now" : ""}"></span>`).join("");
+    bar.setAttribute("aria-valuemax", FACES.length);
+    bar.setAttribute("aria-valuenow", d.step + 1);
+    bar.setAttribute("aria-label", `Face ${d.step + 1} of ${FACES.length}`);
+    screen.querySelector("[data-people-face]").innerHTML = `<span><img src="${ownPhotoSrc(f.photo)}" alt="" style="object-position:${f.pos};transform-origin:${f.pos}"></span>`;
+    screen.querySelector("[data-people-seen]").textContent = `In ${f.n} of your photos · ${d.step + 1} of ${FACES.length}`;
+    const input = peopleForm().elements.name;
+    input.value = d.names[f.id] || "";
+    input.enterKeyHint = last ? "done" : "next";
+    paintPeopleChips(screen);
+    if (focus) screen.querySelector("#people-title").focus();
+  }
+
+  // Quick names: one tap fills the field. A name already given to another face isn't offered again.
+  function paintPeopleChips(screen) {
+    const d = peopleDraft();
+    const f = FACES[d.step];
+    const typed = peopleForm().elements.name.value.trim();
+    const used = Object.entries(d.names).filter(([id]) => id !== f.id).map(([, n]) => n);
+    screen.querySelector("[data-people-chips]").innerHTML = QUICK_NAMES.filter((n) => !used.includes(n))
+      .map((n) => `<button class="people-chip" type="button" aria-pressed="${typed === n}" data-people-chip="${n}">${n}</button>`).join("");
+    const last = d.step === FACES.length - 1;
+    screen.querySelector("[data-people-next]").textContent = last ? "Done" : "Next"; // 8 Dec: no Skip (Bac: positive words)
+  }
+
+  // Keep what's in the field for this face, then move to another one.
+  function peopleStep(by) {
+    const d = peopleDraft();
+    const f = FACES[d.step];
+    const v = tidyName(peopleForm().elements.name.value);
+    const names = { ...d.names };
+    if (v) names[f.id] = v; else delete names[f.id];
+    saveDraft({ step: Math.max(0, Math.min(FACES.length - 1, d.step + by)), names });
+    return names;
+  }
+
   ENTER.people = (_, screen) => {
     closeOverlays();
-    const names = people().names || {};
-    screen.querySelector("[data-people-list]").innerHTML = FACES.map((f) => `
-      <label class="person-row">
-        <span class="person-face"><span><img src="${ownPhotoSrc(f.photo)}" alt="" style="object-position:${f.pos};transform-origin:${f.pos}"></span></span>
-        <span class="person-text">
-          <span class="person-seen">In ${f.n} photos</span>
-          <input class="field-box is-glass" name="${f.id}" type="text" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Who’s this?" value="${escapeHtml(names[f.id] || "")}">
-        </span>
-      </label>`).join("");
-    paintPeopleSave(screen);
+    paintPeople(screen);
   };
-  const peopleForm = () => document.getElementById("people-form");
-  function paintPeopleSave(screen) {
-    screen.querySelector("[type=submit]").disabled = ![...peopleForm().querySelectorAll("input")].some((i) => i.value.trim());
-  }
 
   function askLater() {
     if (!people().asked && !(loadSession().events || []).some((e) => e.go === "people")) {
@@ -236,12 +309,26 @@
     saveSession({ people: { ...people(), asked: true } });
   }
 
-  peopleForm().addEventListener("input", () => paintPeopleSave(device.querySelector('[data-screen="people"]')));
+  peopleForm().addEventListener("input", () => paintPeopleChips(peopleScreen()));
+  peopleForm().addEventListener("click", (ev) => {
+    const chip = ev.target.closest("[data-people-chip]");
+    if (chip) {
+      peopleForm().elements.name.value = chip.dataset.peopleChip;
+      paintPeopleChips(peopleScreen());
+      peopleScreen().querySelector("[data-people-next]").focus();
+    } else if (ev.target.closest("[data-people-back]")) {
+      peopleStep(-1);
+      paintPeople(peopleScreen(), true);
+    }
+  });
   peopleForm().addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const names = {};
-    peopleForm().querySelectorAll("input").forEach((i) => { if (i.value.trim()) names[i.name] = i.value.trim().replace(/^./, (c) => c.toUpperCase()); });
-    if (!Object.keys(names).length) return;
+    const atLast = peopleDraft().step === FACES.length - 1;
+    const names = peopleStep(atLast ? 0 : 1);
+    if (!atLast) { paintPeople(peopleScreen(), true); return; }
+    saveSession({ peopleDraft: null });
+    // Skipped every face: the same as Not now (it waits in Notifications).
+    if (!Object.keys(names).length) { askLater(); go("home"); return; }
     const first = !people().saved;
     saveSession({ people: { asked: true, saved: true, names } });
     // Done from the notification: that row is finished.
@@ -285,27 +372,32 @@
     const f = currentFamily();
     const bulk = f?.moments.find((m) => m.kind === "bulk" && m.events && m.author === meName());
     if (route !== "home" || !bulk || s.uploading || s.joinPending || screen.classList.contains("is-community") || !screen.querySelector("[data-nudge]").hidden) return;
+    // 8 Dec: one slim chip on the counter's row, never over the photo. It waits until the Memories rings
+    // have all arrived, so only one new thing moves at a time.
+    const rings = screen.querySelectorAll(".stories.is-waiting .story-btn").length;
+    const settle = rings ? RINGS_AFTER_MS + rings * RING_STAGGER_MS + 1200 : 1500;
     if (!people().asked) {
       later(() => {
         if (loadSession().uploading) return;
-        showCard(screen, `
-          <span class="ai-faces" aria-hidden="true">${FACES.slice(0, 3).map((x) => `<img src="${ownPhotoSrc(x.photo)}" alt="" style="object-position:${x.pos}">`).join("")}</span>
-          <span class="nudge-text"><span class="nudge-title">Who’s in your photos?</span><span class="nudge-sub">Name them so TeaTime can find more.</span></span>
-          <button class="nudge-btn" type="button" data-go="people">Name them</button>
-          <button class="ai-card-close" type="button" data-ai-dismiss="people" aria-label="Not now"></button>`);
-      }, 2500);
+        showCard(screen, chip({
+          pic: `<span class="ai-faces" aria-hidden="true">${FACES.slice(0, 3).map((x) => `<img src="${ownPhotoSrc(x.photo)}" alt="" style="object-position:${x.pos}">`).join("")}</span>`,
+          text: "Who’s in Your Photos?", label: "Who’s in your photos? Name them", attrs: 'data-go="people"', dismiss: "people",
+        }));
+      }, settle);
       return;
     }
     const sg = suggestion();
     if (!sg) return;
     later(() => {
-      showCard(screen, `
-        <span class="ai-thumbs" aria-hidden="true">${sg.photos.slice(0, 2).map((p) => `<img src="${ownPhotoSrc(p)}" alt="">`).join("")}</span>
-        <span class="nudge-text"><span class="nudge-title">${escapeHtml(sg.title)}</span><span class="nudge-sub">From the last 2 weeks · ${freeLine()}</span></span>
-        <button class="nudge-btn" type="button" data-ai-suggest>See them</button>
-        <button class="ai-card-close" type="button" data-ai-dismiss="suggest" aria-label="Not now"></button>`);
-    }, Math.max(1500, sg.after - Date.now()));
+      showCard(screen, chip({
+        pic: `<span class="ai-thumbs" aria-hidden="true">${sg.photos.slice(0, 2).map((p) => `<img src="${ownPhotoSrc(p)}" alt="">`).join("")}</span>`,
+        text: `Share ${sg.photos.length} New Photos`, label: `${sg.title}. ${freeLine()}. See them`, attrs: "data-ai-suggest", dismiss: "suggest",
+      }));
+    }, Math.max(settle, sg.after - Date.now()));
   }
+  const chip = ({ pic, text, label, attrs, dismiss }) => `
+    <button class="ai-chip-main" type="button" ${attrs} aria-label="${escapeHtml(label)}">${pic}<span class="ai-chip-text">${escapeHtml(text)}</span></button>
+    <button class="ai-chip-close" type="button" data-ai-dismiss="${dismiss}" aria-label="Later"></button>`;
 
   // Every Home paint (opening it, the upload finishing, switching family) decides the card again.
   const baseRenderHome = renderHome;
@@ -322,27 +414,28 @@
   /* ---------- Clicks ---------- */
 
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-scan-event], [data-left-out], [data-event-photo], [data-event-drop], [data-people-later], [data-ai-dismiss], [data-ai-suggest], [data-story-event]");
+    const el = ev.target.closest("[data-scan-event], [data-scan-keep], [data-left-out], [data-event-photo], [data-event-all], [data-people-later], [data-ai-dismiss], [data-ai-suggest], [data-story-event]");
     if (!el) return;
     if (el.dataset.storyEvent) { saveSession({ storyEvent: el.dataset.storyEvent }); return; } // then the usual [data-story] handler plays it
     ev.stopPropagation();
     if (el.dataset.scanEvent) openEvent(el.dataset.scanEvent);
+    else if (el.dataset.scanKeep) toggleEvent(el.dataset.scanKeep);
     else if (el.hasAttribute("data-left-out")) openOverlay("left-out");
     else if (el.dataset.eventPhoto) {
-      const i = Number(el.dataset.eventPhoto);
-      draft.out.has(i) ? draft.out.delete(i) : draft.out.add(i);
-      paintEventSheet(device.querySelector('[data-overlay="event"]'));
-    } else if (el.hasAttribute("data-event-drop")) {
-      saveEdit(draft.id, { dropped: !editOf(draft.id).dropped, caption: device.querySelector("#event-form").caption.value.trim(), out: [...draft.out] });
-      closeOverlays();
-      paintScan(device.querySelector(`[data-screen="${photosFound()}"]`), null);
+      toggleEventPhoto(Number(el.dataset.eventPhoto));
+      paintEventPhotos(device.querySelector('[data-overlay="event"]'));
+    } else if (el.hasAttribute("data-event-all")) {
+      draft.dropped = !!draftKept();
+      draft.out = new Set();
+      paintEventPhotos(device.querySelector('[data-overlay="event"]'));
     } else if (el.hasAttribute("data-people-later")) {
+      peopleStep(0); // what they typed is kept: coming back from Notifications carries on here
       askLater();
       go("home");
     } else if (el.dataset.aiDismiss === "people") {
       askLater();
       hideCard(device.querySelector('[data-screen="home"]'));
-      toast("Name them any time from Notifications");
+      toast("No rush. Name them any time from Notifications.");
     } else if (el.dataset.aiDismiss === "suggest") {
       const sg = loadSession().suggest;
       saveSession({ suggest: { next: sg.next + 1, after: Date.now() + 8000 } });
@@ -356,6 +449,16 @@
   }, true);
 
   document.getElementById("event-form").addEventListener("submit", (ev) => { ev.preventDefault(); saveEventSheet(); });
+  document.getElementById("event-form").caption.addEventListener("input", () => paintCaption(device.querySelector('[data-overlay="event"]')));
+  // Closing the sheet any other way (the dim, Escape) keeps the changes too.
+  document.addEventListener("click", (ev) => {
+    if (draft && ev.target.closest('[data-overlay="event"] [data-overlay-close]')) { ev.stopPropagation(); saveEventSheet(); }
+  }, true);
+  // Leaving the screen with the sheet open (Back, a menu link) keeps them as well.
+  window.addEventListener("hashchange", () => { if (draft) saveEventSheet(); });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && draft && !device.querySelector('[data-overlay="event"]').hidden) { ev.stopPropagation(); saveEventSheet(); }
+  }, true);
 
   /* ---------- Review links ---------- */
 
@@ -372,6 +475,7 @@
   PRESETS["p-ai-people"] = () => {
     atScan({ mode: "ai", found: EVENTS.length, edits: {} });
     bulkFromPhotos();
+    startBulkUpload(); // as after Send: the photos go in, the rings arrive, then the chip
     saveSession({ inOnboarding: false });
     return "home";
   };

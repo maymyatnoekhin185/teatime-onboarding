@@ -10,7 +10,7 @@ Seven journeys (one row each in Figma) plus the detail screens they share:
 3. **Skipped everything.** Sign in → E1 → Skip → empty Home → share with "+" → "Shared. Now connect a TV" → Home, waiting → TV connected, invite your family.
 4. **Second member, family PIN.** Sign in → E1 → Join a family → E2 Enter the PIN → the family's Home. No approval.
 5. **Second member, scanned the TV's small QR.** Sign in → F1 Join The Johnsons? → Ask to join → F2 Sent to Sarah → their own Home, waiting → (admin approves on F3) → the family's Home. Declined → E1 again.
-6. **Care community.** Sign in → E1 → Care community → E4 Find their community → E5 Who lives there → E6 Is this them? (matched) or E7 You're set up (no match, not blocked) → Photo access → Keep these.
+6. **Care community.** Sign in → E1 → Care community → E4 Find their community → E5 Who lives there → E6 Is this them? (matched) or E7 You’re in. Kettle’s on! (no match, not blocked) → Photo access → Keep these.
 7. **After onboarding.** G1 Home with the moment's Memories → G2 / G3 a story playing · Locked moments from the 4th upload → F4 paywall when the lock is tapped.
 
 Every frame in the section is built, except the old TV QR screen (kept in Figma only as "current design" for comparison).
@@ -32,15 +32,15 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | `#e4` | E4 · Find their community | Search focused on arrival; results as you type with the matching part highlighted ("Chelt" also finds Chelsea); count line; clear (×). Tap a result → E5 (no Continue). No results → "No communities match" + "Can't find it?" hint |
 | `#e5` | E5 · Who lives at {community}? | First + last name (both needed) → Find them. Matched (ignoring case) → E6, otherwise → E7 |
 | `#e6` | E6 · Is this {name}? | Resident card (initial, name, room). Yes, join {name}'s family → photo prompt · Not them — tell the community → E7 |
-| `#e7` | E7 · You're set up | Family made, community told, nothing blocked. Go to Home → photo prompt (flowchart: photos as in Flow 2) |
+| `#e7` | E7 · You’re in. Kettle’s on! | Family made, community told, nothing blocked. Go to Home → photo prompt (flowchart: photos as in Flow 2) |
 | `#f1` | F1 · Join The Johnsons? | Ask to join → F2 · Not this family → E1. Back → sign in |
 | `#declined` | E1 after a decline | Toast "The Johnsons declined your request…", then the normal E1 |
 | `#f4` | F4 · Paywall | Opened from a locked moment (its lock or Unlock button, the locked photo on Profile, or the "moment is locked" notification), or "See plans". Shows "N moments are waiting" when any are locked. Subscribe → every locked moment unlocks and plays on the TV (demo toast, no payment), back where they came from · Not now / Back → nothing changes, back where they came from |
 | `#g2` / `#g3` | A story playing | ~3 s per photo, auto-advancing; segmented progress; chip shows the month (timeline) or the place. Tap the right ⅔ → next, left ⅓ → back, hold → pause; ← → keys, Space pauses; X, Esc or the last photo → back to where it opened. Switching away from the app pauses it |
 | `#a2` / `#b-a2` | Photo access (system prompt) | Allow → A3 / B2 · Limit Access or Don't Allow → limited screen |
-| `#photos-off` | We can't see your photos yet | Allow photo access → A3 / B2 · Pick photos myself → picker · Skip → empty Home |
-| `#a3` / `#b2` | 128 photos | Send now → Home with the bulk moment arriving (path A) / Keep these → B3 · "+120" → All 128 · Choose my own → picker · Skip → empty Home |
-| `#all-photos` | All 128 photos | All ticked; tap to leave out; button counts what's left ("Send 127 photos" / "Keep 127 photos") → A4 / B3. Back discards changes |
+| `#photos-off` | We can't see your photos yet | Allow photo access → A3 / B2 · Pick Photos Myself → picker · I’ll Bring Photos Later → empty Home |
+| `#a3` / `#b2` | Your best moments (100 photos) | Send Now → Home with the bulk moment arriving (path A) / Keep These → B3 · "+92" → All 100 · Choose my own → picker · Skip → empty Home |
+| `#all-photos` | All 100 photos | All ticked; tap to leave out; button counts what's left ("Send 99 photos" / "Keep 99 photos") → A4 / B3. Back discards changes |
 | `#picker` | Choose my own · picker | Tap to number photos (max 10, toast past that); preview shows the last tapped; Next · N → New moment. X → where it was opened from |
 | `#moment` | New moment (redesigned 4 Dec) | Swipe through every picked photo; thumbnails under it (tap to jump, + to add more, up to 10). Caption card: optional, up to 250 characters with a counter (the TV shows all of it, 3 Dec contract), "Written by TeaTime" while it is still a suggested caption. Sharing to card: current family + free uploads left, and where it plays ("Plays on May’s TV", "No TV yet…", or "Arrives locked…" from the 4th upload). Share → uploads over the preview → Shared → Home (D3 sheet on the first share with no TV; B3 during path B onboarding) |
 | `#b3` | Where should they play? | Row 1 → B4 · row 2 → B5 · Later → Home (moments waiting for a TV) |
@@ -52,7 +52,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Scenario | Behaviour |
 |---|---|
 | Phone | Screens fill the phone. Status bar and home indicator are the OS's; content respects safe-area insets. |
-| Desktop / review | Phone shown as a 375×812 device. On wide screens a side list jumps to any screen, in the order the journey goes (7 Dec): 1 The app opens · 2 Sign in · 3 Your family · 4 Or a care community · 5 Your photos · 6 Connect the TV · 7 Home · 8 After onboarding, then the "Start as…" scenarios, AI bulk upload, Live and Christmas. |
+| Desktop / review | Phone shown as a 375×812 device. On wide screens a side menu jumps to any screen (8 Dec, rearranged): **9 folding sections in journey order**: 1 The app opens · 2 Sign in · 3 Your family · 4 Or a care community · 5 Your photos · 6 Connect the TV · 7 Home · 8 Memories and paywall · 9 Live (after 14 Dec), plus Christmas while it's on. Each section lists its screens (with the Figma code, A1, C2…, as a small badge), then **Start as**: the scenarios for that stage, which jump in with the choices made (they used to be one long list at the end). AI bulk upload links carry an AI tag. The section you're on opens by itself, its number turns pink and the link is highlighted; a Start as link stays highlighted on the screen it opened. Others stay open or closed as you left them; **Open All / Close All** at the top. **Find a screen** filters by words, code or link (`c2`, `scan`, `p-live`); Enter opens the first match, Esc clears. Each section shows how many links it holds. |
 | Refresh / switch away and back | Each screen has its own URL; path, phone number, name, picked photos, caption and B5 details are kept for the session, so a refresh lands in the same place with nothing lost. |
 | Shared screens | The app remembers the journey (A, B, D, the small QR), so sign-in, the photo prompt, Which TV and the set-up message each continue the right way. |
 | Family name | Whatever is chosen on E1 (or the joined / care family) shows as "Sharing to" on New moment, in the invite text and in the timeline story's title. |
@@ -91,36 +91,60 @@ Every time the app opens, the real phone app plays a short logo animation. The p
 From Peter's discussions on 16 and 25 Nov. Two layers of AI: the **first upload** picks the family's best photos and groups them into captioned events. **Later uploads** suggest new photos of the people the family has named. Photo access is still asked at the upload step (A2), not when the app first opens. Everything the AI finds can be changed or left out before it goes anywhere.
 
 ### What the AI keeps
-Photos with people that look like events, sharp, from the last 12 months (6 or 12 months to confirm). Screenshots, receipts and document photos are always left out; a line under the list says how many, with a way to see them. They stay on the phone. In the demo: 128 photos in 8 events (to confirm against Peter's "best 100").
+**The best 100 photos from the last 3 months** (8 Dec: Peter changed 6 months to 3): photos with people that look like events, sharp. Screenshots, receipts and document photos are always skipped and stay on the phone; one quiet row under the events says how many. In the demo: 100 photos in 8 events, May – October.
 
 ### Pathways
 | Moment | What they see |
 |---|---|
-| Allow (A2) → A3 / B2 | **Scanning.** "Finding your best moments", a thin progress bar and "Found 64 photos in 4 events". Events appear one at a time as they're found, newest first: a cover photo, a caption written by TeaTime ("A weekend in Daylesford") and "16 – 17 August · 14 photos". "You can leave this screen. TeaTime keeps looking." The main button waits ("Finding moments…"). Choose my own and Skip work at any time. |
-| Scan finished | "128 photos from your year" · "8 events, each with a caption. Tap one to change it." · "Left out 214 screenshots, receipts and documents. See them". Button: **Send now** (path A) / **Keep these** (path B), or "Send 104 photos" once something is left out. |
-| Tap an event | A sheet: the caption (editable, up to 250 characters, "Written by TeaTime. Change it if you like."), its photos (tap to leave one out), **Done**, and **Leave out this event**. A left-out event stays in the list, dimmed, with "Left out · Put back". |
+| Allow (A2) → A3 / B2 | **Scanning.** "Finding your best moments", a thin progress bar, "Found 46 photos" and, small, "You can leave. TeaTime keeps looking." Events appear one at a time as they're found, newest first, as **little stacks of prints in a 2-column grid** (8 Dec, May chose B): three of the event’s photos with white borders, the cover on top and two fanned behind it; the caption TeaTime wrote sits under the stack ("A weekend in Daylesford", 2 lines at most) with "14 photos", and a tick on the top print’s corner. A new event lands on the grid and fans out. A shimmering empty pile shows where the next one will land. The main button waits ("Finding moments…"). Choose my own and Skip work at any time. |
+| Scan finished | "Your best moments" · "From the last 3 months. Tap one to change it." (path B: "Saved until a TV is connected.") · the grid · one row: 🔒 "We skipped screenshots and documents ›" (no counts: Peter, 8 Dec, the scan takes time, so the numbers aren’t known up front). Button: **Send 100 photos** (path A) / **Keep 100 photos** (path B); the number follows every change. The grid fades out a little above the buttons, so the photos never butt against them. |
+| Leave an event out | Tap the tick on its stack, like picking photos. The stack closes up and goes grey, its tick empties and "14 photos" becomes "Stays on your phone"; the button count drops. Tap the tick again to put it back exactly as it was. No strike-through, no extra words. |
+| Tap an event | A tall sheet. At the top, small: "16 – 17 August · 14 photos". Then **the caption is the title**: big, editable in place (a pencil shows it can be changed; it highlights while typing, grows with the text, and shows "18/250" while focused). Under it a small ✦ "Written by TeaTime" label, gone once they change the words. Then **every photo in the event** in a 3-column grid, each with a tick ("Tap a photo to keep it on your phone" · **Untick All** / **Tick All**). **Done** stays at the bottom. Unticking every photo leaves the event out; ticking a photo in a left-out event brings it back with just that photo. |
+| Closing the sheet any way | Done, a tap above it, Escape, Back or a menu link: whatever they changed is kept. Nothing typed is lost. |
+| 🔒 row → sheet | "Kept on your phone" · "TeaTime only sends your family moments." and four rows with icons, no numbers: Screenshots · Receipts · Documents · Blurry photos and copies. **Got it**. |
 | Left the screen mid-scan (another app, the phone locks, Back) | Coming back shows every event found so far straight away; the scan carries on from there. Nothing is sent until they choose. |
 | Slow scan | The count keeps rising; nothing blocks them from leaving, picking their own or skipping. |
-| No connection or no AI | Events are grouped by date and place from the photo data, titled plainly ("Daylesford, VIC · August"), no captions. "No connection, so no captions yet. They’re added when you’re back online." Review link `#p-scan-offline`. |
-| Nothing found | "No family photos yet": TeaTime looks for photos with people and found none. **Choose my own** or Skip. Review link `#p-scan-empty`. |
+| No connection or no AI | Events are grouped by date and place from the photo data; the tiles show plain titles ("Daylesford, VIC · August"). "No connection, so no captions yet." In the sheet the title is empty with "Add a caption" and no TeaTime label. Review link `#p-scan-offline`. |
+| Nothing found | "No family photos yet" · "A quiet few months! Pick some yourself, or add them later." **Choose My Own** or **I’ll Bring Photos Later**. Review link `#p-scan-empty`. |
 | Limited access / Don't Allow | As before (`#photos-off`). |
-| Sent / kept | Still **one** bulk moment (upload 1), as the shared contract says. Its Memories rings on Home are the Timeline plus the first two events (three rings at most, as before); each plays as a Memory with its caption. |
-| Upload finished on Home | Quietly, a card where the invite nudge sits: "Who’s in your photos? · Name them so TeaTime can find more." **Name them** or ✕. ✕ keeps it in Notifications ("Who’s in your photos? Name them"). Never a pop-up. |
-| `#people` Who's this? | The four faces seen most, each "In 41 photos" with a name field. Leave a field empty to skip that person. **Save** (once one name is typed) · **Not now**. Named people get Person Memories (quietly, a notification row). |
-| Back on Home after naming | A suggestion card: "8 new photos of Lily and Noah · From the last 2 weeks · 2 free uploads left". **See them** opens New moment with those photos and a caption written by TeaTime, ready to share or change. ✕ hides it. Nobody named → "8 new family photos". |
+| Sent / kept | Still **one** bulk moment (upload 1), as the shared contract says. Its Memories rings on Home are the Timeline plus the first two events (three rings at most, as before); each plays as a Memory with its caption. **The rings arrive** (8 Dec, May): hidden while "Adding 38 of 100 photos" runs; 3 s after the last photo is in, they fade up one after another, 0.45 s apart. Path B (no TV yet): the same 3 s after Home opens. Leaving Home before then: they arrive on the next visit. |
+| Upload finished on Home | **Why we ask:** Peter’s second AI layer (16 and 25 Nov) is that later uploads suggest new photos *of the people the family has named*, and Person Memories are made only for named faces (shared contract). With no names, neither can happen. **8 Dec (May): a slim chip, not a card.** Once the last ring has arrived (about 1 s later, so only one thing moves at a time), one line slides in on the counter’s row, left of "1 / 100": three faces · "Who’s in your photos?" · ✕. It never covers the photo. Tap → Who’s this?. ✕ keeps it in Notifications ("Who’s in your photos? Name them"). Never a pop-up. |
+| `#people` Who’s this? | **One face at a time** (8 Dec, May chose B): a bar of 4 at the top, a big round face, "Who’s this?", "In 41 of your photos · 1 of 4", a name field and quick names to tap (Mum · Dad · Nan · Pop · Me; a name already given to another face isn’t offered again). One button: **Next**, and **Done** on the last face (no Skip: an empty field moves on; Done with nobody named counts as Keep Them a Mystery). ‹ goes back a face with its name kept. **Keep Them a Mystery** keeps the names typed so far: opening it again from Notifications carries on at the same face. Named people get Person Memories (quietly, a notification row). |
+| Back on Home after naming | The same slim chip: two photos · "Share 8 new photos" · ✕ (screen readers hear "8 new photos of Lily and Noah. 2 free uploads left"). Tap opens New moment with those photos and a caption written by TeaTime, ready to share or change. ✕ hides it. |
 | Upload 2 shared | The next suggestion arrives on a later visit to Home (upload 3). From the 4th upload the card still shows; sharing arrives locked, as today. |
 
 ### Review links
-`#a3` (scan from the start) · `#p-scan-done` (finished, nothing changed) · `#p-scan-offline` · `#p-scan-empty` · `#p-ai-people` (upload done, card asking who's who) · `#people` · `#p-ai-suggest` (names given, suggestion for upload 2).
+`#a3` (scan from the start) · `#p-scan-done` (finished, nothing changed) · `#p-scan-offline` · `#p-scan-empty` · `#p-ai-people` (photos going in → rings arrive → the who’s-who chip) · `#people` · `#p-ai-suggest` (names given, suggestion for upload 2).
 
 ### Open with Peter
-6 or 12 months · "best 100" vs everything good · free uploads after the bulk (contract: 3 in all) · how the TV timeline shows the events (TV repo) · whether the scan sends captions to a server or runs on the phone (privacy line on A2).
+Free uploads after the bulk (contract: 3 in all) · how the TV timeline shows the events (TV repo) · whether the scan sends captions to a server or runs on the phone (privacy line on A2).
 
 ## Demo person (3 Dec)
 The person using the phone is **May Johnson** (the Apple and Google sheets, Home, notifications, "from May’s upload"), so the journey follows May from sign-up to her own TV ("May’s TV"). Sarah Johnson stays in The Johnsons as another family member: the admin a joiner asks (F2, F3), her moments in the feed. Whoever scans the TV’s small QR is Tom Nguyen.
 
 ## Language
 All wording uses **Australian English**: -ise spellings and colour/favourite, Mum and Nan, mobile number, suburb and postcode, lounge room, footy, afternoon tea; dates as 25 December 2026; times as 6:40 pm; single quotation marks (‘You’re in’). Demo people and places are Australian (Victorian suburbs, +61 numbers, Daylesford). Apple and Google system sheets keep their own wording.
+
+**Labels (8 Dec, standup):** Title Case on every button, link and chip that does something ("Choose My Own", "Send 100 Photos", "Got It"); small words (a, an, the, and, or, of, to, in, on, at, by, for, with, from) stay lower case unless first or last; TV, PIN, AI and iPhone keep their own capitals. Titles, body text, captions, notifications, toasts and status lines stay in sentence case ("Your best moments", "Who’s this?"). Apple and Google sign-in buttons and the phone’s own sheets keep their wording.
+
+**Positive words (8 Dec, Bac):** no "Skip" or "Not now". Every way out says what happens next, so people expect to come back: Paywall **Keep It Locked for Now** · scan and photo access **I’ll Bring Photos Later** · Which TV / set-up **The TV Can Wait** · Who’s this? **Keep Them a Mystery**, and its button is **Next** / **Done** (no Skip) · a left-out event "Stays on your phone" · nothing ticked **Tick a Moment to Send** · event sheet **Untick All** / **Tick All** and "Tap a photo to keep it on your phone" · nothing found "…or add them later." · the Home chip’s ✕ is read as "Later". "Cancel" on sheets stays (the phone’s convention). When showing Ed, explain why: the words promise a return, which makes people come back.
+
+**A little fun (8 Dec, May).** The ways out and a few happy moments get a warm, playful line, so TeaTime doesn't sound like every other app; a light tea-and-family flavour is ours. Kept small on purpose: too much and it feels like we're joking at people. The top-bar ways out ("I’ll Bring Photos Later", "The TV Can Wait", "Keep Them a Mystery", and "Add Family" on Families) sit on a soft glass pill, so people see they can tap them; plain text up there read like a caption once the words got longer.
+- **Where fun goes:** optional "later" choices, success moments, empty and waiting moments. At most one fun line per screen, and it still says what happens next.
+- **Never fun:** sign in, the family PIN, photo access and privacy, money (the paywall title), errors, approving or declining a person, deleting or leaving, Apple/Google and phone sheets. Cancel, OK, Back and Allow stay plain.
+
+| Where | Was | Now |
+|---|---|---|
+| Your photos (A3, B2, photo access off) | Add Photos Later | **I’ll Bring Photos Later** |
+| Which TV (B3, B4) | Set Up TV Later | **The TV Can Wait** |
+| Who’s this? | Name Them Later | **Keep Them a Mystery** |
+| Home chip ✕ toast | Name them any time from Notifications | No rush. Name them any time from Notifications. |
+| Join The Johnsons? (F1) | Not This Family | **Oops, Wrong Family** |
+| Paywall (F4) | Maybe Later | **Keep It Locked for Now** (says exactly what happens: near money, honest beats cute) |
+| Name your family, field cleared | (blank) | hint "The Johnsons, Team Nan, The Tea Crew…" |
+| E7, care community set up | You’re set up | You’re in. Kettle’s on! |
+| AI scan found nothing | Nothing with people from the last 3 months. | A quiet few months! … |
+| Upload cancelled toast | Not shared | Nothing sent. Your photos stay on your phone. |
 
 ## Home and the tabs (one Home, built from what the person did)
 Figma draws many Home frames (A4, A5, A6, B7, B8, D1, D4, D5, G1, the joined family, two TVs, family dropdown…). They are states of **one** Home (`#home`), worked out in `home.js` from what the person actually did. Sources: onboarding section `13871:2156` and "Other key screens" `13880:4501`.
@@ -133,7 +157,7 @@ Figma draws many Home frames (A4, A5, A6, B7, B8, D1, D4, D5, G1, the joined fam
 | Care community | Once they joined through a care community (E6/E7), Home shows only a **My Families / Community** switch at the top (Figma 14138:6051): no title, TV chip or family name. Their TVs and family are in the Families tab. **My Families** = the normal Home. **Community** = the community's posts (activities, kitchen…) as moments; while the resident isn't confirmed yet (E7) it shows "Waiting for {community}" with a Pending pill instead. The family menu chevron isn't shown in this mode (switch families from the Families tab). |
 | Members | "Just you" or "N members". |
 | Feed | Every moment in the current family, newest first. Swipe up/down between moments, sideways through a moment's photos; "k / N" and the dots follow. Empty → "Share your first moment" (D1). |
-| What you uploaded | **Send now / Keep these** → one bulk moment: "128 photos · May – Oct 2026" (or the count left after unticking), with the Timeline and Daylesford memories on it, caption prompt "Six months in one go — add a caption". **Choose my own** → a moment with exactly the photos picked ("Just now · 3 photos") and the caption typed; no memories. **Skip** → nothing. Later "+" shares stack on top. |
+| What you uploaded | **Send Now / Keep These** → one bulk moment: "100 photos · Aug – Oct 2026" (or the count left after unticking), with the Timeline and Daylesford memories on it, caption prompt "Six months in one go — add a caption". **Choose my own** → a moment with exactly the photos picked ("Just now · 3 photos") and the caption typed; no memories. **Skip** → nothing. Later "+" shares stack on top. |
 | Status pill | "Adding n of N photos" while a bulk upload arrives; "Waiting for Mum's TV" after a set-up message; "Waiting for a TV" when moments exist and there's no TV (opens Which TV); "Waiting for Sarah" while a join request is pending; nothing once it's all playing. |
 | Invite nudge | Only after a TV joins **after** they shared (D5) and it's still just them. Not on the bulk-upload Home. |
 | Sheets over Home | D3 "Shared. Now connect a TV" (first share with no TV, once) · F2 "Sent to Sarah" · F3 "Tom wants to join" (admin). Swipe down, tap outside or Esc closes to Home. |
@@ -144,7 +168,7 @@ Figma draws many Home frames (A4, A5, A6, B7, B8, D1, D4, D5, G1, the joined fam
 | Choice | Effect |
 |---|---|
 | E1 Continue | Makes their family (admin, just them, family PIN). Path A (scanned the TV): that TV is added to the family. |
-| A3 Send now · All 128 "Send N" | Bulk moment = upload 1; with a TV on, photos count in on Home. |
+| A3 Send now · All 100 "Send N" | Bulk moment = upload 1; with a TV on, photos count in on Home. |
 | B2 Keep these | Bulk moment kept for the TV, then Which TV. |
 | B4 Scan the TV's code | TV on; kept photos start arriving. |
 | B5/B6 Share message | That TV waits; 5 s later it's on (push), kept photos arrive. |
@@ -190,7 +214,7 @@ To go back to the four-option review build, check out the commit before "Colour:
 - B4's "Scan the TV's code" skips the camera (A0, not drawn in this section).
 - B7 → B8 and D4 → D5 run on a 5 s timer to show the moment the other TV joins.
 - D2 ("New moment — from +") is the same New moment screen, as the design note says.
-- Path B's All-128 button says "Keep N photos" to match B2's "Keep these"; the design shows "Send".
+- Path B's All-100 button says "Keep N photos" to match B2's "Keep these"; the design shows "Send".
 - B5's "Their TV" options (Google TV, Android TV, Amazon Fire TV, Apple TV) are placeholders.
 - Family PINs are 6 digits, shown as 482 917. `482917` (E2 and the invite) is a placeholder; any other PIN shows the error.
 - Communities and residents are placeholder data: Cheltenham Manor has Margaret Johnson (Room 12 · Lakeside wing), Cheltenham Gardens has Joan Smith. Several residents with the same name (a list with each family's admin) isn't built.
@@ -276,7 +300,7 @@ The contract (both repos' `CLAUDE.md`): right after connecting, either way, the 
 |---|---|
 | Just connected (scanned on B4, or path A at E1) | The TV is a **New TV**. Home chip "TV on". TV list and family screen: "New TV · Asking “Who’s watching?”". Notification row: "Your TV is connected. It’s asking who’s watching." |
 | Connected from a set-up message (B5/B6) | It keeps the name the family gave it ("Mum’s TV") while it asks. |
-| They type their name on the TV | Every phone updates to **"Lisa’s TV"**: the chip ("Lisa’s TV on"), the TV list, the family screen, "Seen on Lisa’s TV". Whoever connected it gets the banner and a row: "**Lisa’s TV is ready.** Your 128 moments are on it." (the same words as the phone the TV draws on "Who's watching?"). The photos counting in on Home carry on underneath. |
+| They type their name on the TV | Every phone updates to **"Lisa’s TV"**: the chip ("Lisa’s TV on"), the TV list, the family screen, "Seen on Lisa’s TV". Whoever connected it gets the banner and a row: "**Lisa’s TV is ready.** Your 100 moments are on it." (the same words as the phone the TV draws on "Who's watching?"). The photos counting in on Home carry on underneath. |
 | They skip it on the TV | With no name from the family, it stays "New TV" and the family screen row reads "Not named yet" with a pink **Name it**. |
 | **Name this TV** (family screen → tap a TV) | A sheet: "Whose TV is it? Their name shows on everyone’s phone, and the TV greets them with it." One field, Their first name, and a live preview, "Shows as Lisa’s TV". Typing "Lisa’s TV" or "Lisa's" still gives "Lisa’s TV". Save stays dimmed until a name is typed. Saving shows the toast "Saved. It’s Lisa’s TV now." Cancel, tap outside or Esc changes nothing. A named TV can be renamed the same way. While the TV is asking right now, the sheet says so ("You can name it here instead"). A TV still waiting for its code can't be named yet. |
 

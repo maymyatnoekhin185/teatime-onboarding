@@ -135,13 +135,34 @@ body:not([data-route="tv"]) .tv-stage { display: none; }
 }
 .top-bar-spacer { flex: 1; }
 .top-bar-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; }
+/* Top-bar choices ("I’ll Bring Photos Later", "Keep Them a Mystery"…) sit on a soft glass pill so they
+   read as something to tap, not a caption (8 Dec, May). The tap area stays 44px high. */
 .top-bar-action {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
-  padding: 0 4px;
-  margin-right: -4px;
-  font: 500 15px/20px var(--font-title);
+  padding: 0 14px;
+  margin-right: 0;
+  font: 500 14px/18px var(--font-title);
   color: var(--text-btn);
+  white-space: nowrap;
 }
+.top-bar-action::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  z-index: -1;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background .12s;
+}
+.top-bar-action:hover::before { background: rgba(255, 255, 255, .14); }
+.top-bar-action:active::before { background: rgba(255, 255, 255, .2); }
 
 .body {
   flex: 1 1 0;
@@ -868,21 +889,77 @@ button.glass-pill { color: #fff; }
 /* ---------- Review nav (wide screens) ---------- */
 .flow-nav { display: none; }
 @media (min-width: 1100px) {
-  body { padding-left: 288px; }
+  body { padding-left: 304px; }
   .flow-nav {
     position: fixed;
     left: 24px; top: 24px; bottom: 24px;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    width: 240px;
+    width: 256px;
     overflow-y: auto;
+    padding-right: 4px;
     font: 400 13px/18px var(--font-body);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .15) transparent;
   }
-  .flow-nav-title { font: 600 15px/20px var(--font-title); margin-bottom: 8px; }
-  .flow-nav-group { margin: 12px 0 4px; font: 600 11px/14px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--tt-text-secondary); }
-  .flow-nav a { padding: 6px 10px; border-radius: 8px; color: rgba(255, 255, 255, .75); text-decoration: none; }
+  .flow-nav-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .flow-nav-title { font: 600 15px/20px var(--font-title); }
+  .flow-nav-all { padding: 4px 8px; border-radius: 6px; font: 500 12px/16px var(--font-body); color: var(--tt-text-secondary); }
+  .flow-nav-all:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+  .flow-nav-search {
+    flex: none; height: 34px; margin-bottom: 6px; padding: 0 10px 0 32px;
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px;
+    background: rgba(255, 255, 255, .06) no-repeat 10px 50% / 14px
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff99' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    color: #fff; font: 400 13px/18px var(--font-body); outline: none;
+  }
+  .flow-nav-search::placeholder { color: rgba(255, 255, 255, .45); }
+  .flow-nav-search:focus { border-color: var(--accent); }
+  .flow-nav-none { padding: 6px 10px; color: var(--tt-text-secondary); }
+  /* One section per stage of the journey; the one you're on opens by itself. */
+  .flow-sec { flex: none; display: flex; flex-direction: column; }
+  .flow-sec[hidden], .flow-sec.is-miss { display: none; }
+  .flow-sec > summary {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 8px; cursor: pointer; list-style: none;
+    font: 600 13px/18px var(--font-title); color: rgba(255, 255, 255, .9);
+  }
+  .flow-sec > summary::-webkit-details-marker { display: none; }
+  .flow-sec > summary::after {
+    content: ""; width: 7px; height: 7px; margin: 0 2px 0 0; flex: none;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg); opacity: .5; transition: transform .15s;
+  }
+  .flow-sec[open] > summary::after { transform: rotate(45deg) translate(-2px, -2px); }
+  .flow-sec > summary:hover { background: rgba(255, 255, 255, .06); }
+  .flow-sec-num {
+    display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 10px;
+    background: rgba(255, 255, 255, .1); font: 600 11px/1 var(--font-body); color: rgba(255, 255, 255, .8);
+  }
+  .flow-sec.has-current .flow-sec-num { background: var(--accent); color: #fff; }
+  .flow-sec-note { font: 400 11px/14px var(--font-body); color: var(--tt-text-secondary); }
+  .flow-sec-count { margin-left: auto; font: 400 12px/16px var(--font-body); color: rgba(255, 255, 255, .4); }
+  .flow-sec[open] { padding-bottom: 8px; }
+  .flow-sub { margin: 8px 0 2px 40px; font: 600 10px/14px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .4); }
+  .flow-nav a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px 6px 40px; border-radius: 8px; color: rgba(255, 255, 255, .75); text-decoration: none;
+  }
   .flow-nav a:hover { background: rgba(255, 255, 255, .06); }
+  .flow-nav a[hidden] { display: none; }
+  .nav-code {
+    flex: none; min-width: 24px; margin-left: -32px; padding: 1px 0; border-radius: 5px; text-align: center;
+    background: rgba(255, 255, 255, .08); font: 600 10px/14px var(--font-body); color: rgba(255, 255, 255, .7);
+  }
+  .flow-nav a.is-start::before {
+    content: ""; flex: none; width: 5px; height: 5px; margin: 0 4px 0 -21px; border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, .35);
+  }
+  .nav-tag {
+    flex: none; margin-left: auto; padding: 0 5px; border-radius: 4px;
+    background: rgba(168, 85, 247, .22); font: 600 9px/14px var(--font-body); letter-spacing: .04em; color: #d8b4fe;
+  }
   .flow-nav a[aria-current="page"] { background: var(--accent-tint); color: #fff; }
 }
 
@@ -1004,6 +1081,13 @@ button.glass-pill { color: #fff; }
 .story-ring { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 26px; background: var(--brand-grad); }
 .story-ring img { width: 46px; height: 46px; border-radius: 23px; }
 .story-label { font: 500 10px/12px var(--font-body); color: rgba(255, 255, 255, .9); text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+/* A new bulk moment's rings (8 Dec): hidden while its photos go in, then they fade up one after another (home.js). */
+.stories .story-btn { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.stories .story-btn:nth-child(2) { transition-delay: .45s; }
+.stories .story-btn:nth-child(3) { transition-delay: .9s; }
+.stories .story-btn:nth-child(4) { transition-delay: 1.35s; }
+.stories.is-waiting .story-btn { opacity: 0; transform: translateY(10px) scale(.85); pointer-events: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .stories .story-btn { transition: opacity .3s ease; transform: none !important; } }
 
 /* ---------- G2 / G3 · Story player ---------- */
 .story { background: #000; }

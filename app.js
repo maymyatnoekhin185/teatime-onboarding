@@ -34,7 +34,7 @@ function buildGrids() {
     (name) => `<div><img src="assets/photo-${name}.png" alt="" loading="lazy" decoding="async"></div>`
   ).join("");
   document.querySelectorAll("[data-grid]").forEach((grid) => {
-    grid.innerHTML = tiles + `<button class="moments-more" type="button" data-go="all-photos">+120</button>`;
+    grid.innerHTML = tiles + `<button class="moments-more" type="button" data-go="all-photos">+${TOTAL_FOUND - 8}</button>`;
   });
 }
 
@@ -61,7 +61,7 @@ const photoPrompt = () => (loadSession().path === "b" ? "b-a2" : "a2");
 function startNewAccount() {
   saveSession({ families: [], familyId: null, uploads: 0, subscribed: false, events: [], push: null, uploading: null, joinPending: false,
     pendingMoment: null, inviteNudge: false, inviteDismissed: false, connectSeen: false, community: null, resident: null,
-    homeFeed: null, paywallFrom: null, lastShared: null, picked: [], caption: "", scan: null, people: null, suggest: null });
+    homeFeed: null, paywallFrom: null, lastShared: null, picked: [], caption: "", scan: null, people: null, suggest: null, ringsIntro: false, peopleDraft: null });
 }
 const afterSignIn = () => (loadSession().joinVia === "tvqr" ? "f1" : "e1");
 
@@ -86,7 +86,7 @@ function setupText({ who, tv }) {
   const store = STORE_NAMES[tv] || "app store";
   return {
     title: name ? `Send this to ${name}` : "Send the set-up",
-    greeting: `${name ? name + ", I" : "I"} have put 128 of our photos on TeaTime for your TV.`,
+    greeting: `${name ? name + ", I" : "I"} have put 100 of our photos on TeaTime for your TV.`,
     steps: [`1. On your TV, open the ${store} and search TeaTime.`, "2. Open it and choose Got a code.", "3. Type 7351"],
     sign: `${loadSession().first || "Me"} x`,
     waiting: `Waiting for ${name ? name + "’s" : "their"} TV`,
@@ -232,9 +232,9 @@ function initPhoneForms() {
   checkName();
 }
 
-/* ---------- Photos: all 128, the picker, and the New moment screen ---------- */
+/* ---------- Photos: all 100, the picker, and the New moment screen ---------- */
 
-const TOTAL_FOUND = 128;
+const TOTAL_FOUND = 100; // the best 100 from the last 3 months (8 Dec: 3 months, Peter)
 const PICK_LIMIT = 10;
 const ALL_PHOTO_MONTHS = [
   { label: "December 2025 · 14 photos", photos: ["dog", "dinner", "trophy", "drawing", "beach", "newborn"] },
@@ -260,7 +260,7 @@ function buildAllPhotos() {
 function paintAllPhotos() {
   device.querySelectorAll("[data-pick-tile]").forEach((t) => t.setAttribute("aria-pressed", String(!excludedDraft.has(t.dataset.pickTile))));
   const verb = loadSession().path === "b" ? "Keep" : "Send";
-  device.querySelector("[data-all-confirm]").textContent = `${verb} ${TOTAL_FOUND - excludedDraft.size} photos`;
+  device.querySelector("[data-all-confirm]").textContent = `${verb} ${TOTAL_FOUND - excludedDraft.size} Photos`;
 }
 
 function buildPicker() {
@@ -550,11 +550,11 @@ const STORY_PHOTOS = ["beach", "birthday", "newborn", "dog", "roses", "dinner", 
 const STORY_CAPTIONS = { beach: "Beach day", birthday: "Lily’s birthday", newborn: "Welcome home", dog: "Walk with Biscuit", roses: "Tree night", dinner: "Sunday dinner", trophy: "Footy final", drawing: "Fridge art", hero: "Park walk" };
 const PLACE_SPOTS = ["Lake Daylesford", "Wombat Hill Botanic Gardens", "Daylesford Sunday Market", "Hepburn Springs", "Jubilee Lake", "The Convent Gallery", "Lavandula Swiss Italian Farm"];
 
-// Timeline = 2–3 photos a month over 6 months; a place = photos taken in the same spot.
+// Timeline = 6–7 photos a month over 3 months; a place = photos taken in the same spot.
 const STORIES = {
   g2: {
-    title: "Six months with the Johnsons", // replaced with the family name when it plays
-    sub: "May – October 2026 · 20 photos",
+    title: "Three months with the Johnsons", // replaced with the family name when it plays
+    sub: "August – October 2026 · 20 photos",
     count: 20,
     photo: (i) => STORY_PHOTOS[i % STORY_PHOTOS.length],
     chip: (i) => `${MONTHS[Math.min(5, Math.floor((i * 6) / 20))]} 2026`,
@@ -580,7 +580,7 @@ function paintStory() {
   const p = s.photo(story.i);
   screen.querySelector("[data-story-photo]").src = storyPhotoSrc(p);
   const family = loadSession().family;
-  screen.querySelector("[data-story-title]").textContent = story.id === "g2" && family ? `Six months with ${family.replace(/^The /, "the ")}` : s.title;
+  screen.querySelector("[data-story-title]").textContent = story.id === "g2" && family ? `Three months with ${family.replace(/^The /, "the ")}` : s.title;
   screen.querySelector("[data-story-sub]").textContent = s.sub;
   screen.querySelector("[data-story-chip]").textContent = s.chip(story.i);
   screen.querySelector("[data-story-caption]").textContent = s.caption(story.i, p);
@@ -659,8 +659,9 @@ function initStoryPlayer() {
 // The family's moments and TV live in home.js; these are the onboarding steps that change them.
 function bulkFromPhotos(keptOnly) {
   const count = photoCount();
-  addMyMoment({ kind: "bulk", photos: GRID_PHOTOS, count, meta: `${count} photos · May – Oct 2026`, caption: "" });
+  addMyMoment({ kind: "bulk", photos: GRID_PHOTOS, count, meta: `${count} photos · Aug – Oct 2026`, caption: "" });
   countUpload();
+  saveSession({ ringsIntro: true }); // its Memories rings arrive once the photos are in (home.js)
 }
 
 // After "Send now" / "Send N photos": path A has the TV in front of them, so they start arriving.
@@ -794,7 +795,7 @@ function handleNewClick(el) {
     go(loadSession().path === "b" && loadSession().inOnboarding && !currentFamily()?.tvs.length ? "b3" : "home");
   } else if (el.hasAttribute("data-upload-cancel")) {
     resetMomentUpload();
-    toast("Not shared");
+    toast("Nothing sent. Your photos stay on your phone.");
   } else if (el.hasAttribute("data-push")) {
     el.classList.remove("is-shown");
     if (el.dataset.pushGo) go(el.dataset.pushGo);
@@ -850,7 +851,7 @@ const NEW_ENTER = {
     screen.querySelector("[data-e6-name]").textContent = `${r.first} ${r.last}`;
     screen.querySelector("[data-e6-room]").textContent = r.room || "";
     screen.querySelector("[data-e6-hint]").textContent = `Joining adds you to ${possessive(r.first)} family. What you share plays on ${p.pos} TV.`;
-    screen.querySelector("[data-resident-join]").textContent = `Yes, join ${possessive(r.first)} family`;
+    screen.querySelector("[data-resident-join]").textContent = `Yes, Join ${possessive(r.first)} Family`;
     screen.querySelector("[data-e6-not]").textContent = `Not ${p.obj} — tell the community`;
   },
   e7(_, screen) {
@@ -989,7 +990,7 @@ const ENTER = {
 function render() {
   const key = location.hash.slice(1);
   const entry = ENTRY[key || "opening"] || PRESETS[key];
-  if (entry) return go(entry(), { replace: true });
+  if (entry) { flowNavFrom = "#" + key; return go(entry(), { replace: true }); }
   const route = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "tv";
   const sectionId = SECTION_OF[route] || route;
   // The app opens: the bare link or #opening, scanning the TV's code (TV → sign in), an ad or the TV's small QR.
@@ -1019,14 +1020,82 @@ function render() {
   current.querySelectorAll("[data-author]").forEach((el) => { el.textContent = fullName(); });
   ENTER[sectionId]?.(route, current);
 
-  document.querySelectorAll(".flow-nav a").forEach((a) => {
-    if (a.getAttribute("href") === "#" + route) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
+  markFlowNav(route);
 
   // Forms put the cursor in their first field; other screens move focus to the heading.
   (current.querySelector("[data-autofocus]") || current.querySelector("h1"))?.focus({ preventScroll: true });
   if (opens) playOpening();
+}
+
+/* ---------- Review menu (wide screens): sections in journey order, search, the current one open ---------- */
+
+const flowNav = document.querySelector(".flow-nav");
+// A "Start as" link (or #ad, #opening…) stays marked on the screen it opened; moving on to a screen
+// with its own link marks that one, and a screen with none keeps the last mark.
+let flowNavFrom = null, flowNavMarked = null;
+
+function markFlowNav(route) {
+  if (!flowNav) return;
+  const links = [...flowNav.querySelectorAll("a")];
+  const find = (href) => links.find((a) => a.getAttribute("href") === href);
+  const current = (flowNavFrom && find(flowNavFrom)) || find("#" + route) || flowNavMarked;
+  flowNavFrom = null;
+  flowNavMarked = current;
+  links.forEach((a) => (a === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  flowNav.querySelectorAll(".flow-sec").forEach((sec) => sec.classList.toggle("has-current", !!current && sec.contains(current)));
+  const sec = current?.closest(".flow-sec");
+  if (!sec || flowNav.querySelector("[data-nav-search]").value) return;
+  sec.open = true; // opens the stage you're on; the others stay as you left them
+  const top = current.offsetTop - flowNav.offsetTop, view = flowNav.scrollTop;
+  if (top < view + 80 || top > view + flowNav.clientHeight - 60) flowNav.scrollTop = top - flowNav.clientHeight / 3;
+}
+
+function initFlowNav() {
+  if (!flowNav) return;
+  const secs = [...flowNav.querySelectorAll(".flow-sec")];
+  const search = flowNav.querySelector("[data-nav-search]");
+  const allBtn = flowNav.querySelector("[data-nav-all]");
+  // Each section shows how many links it holds.
+  secs.forEach((sec) => {
+    sec.querySelector("summary").insertAdjacentHTML("beforeend", `<span class="flow-sec-count">${sec.querySelectorAll("a").length}</span>`);
+  });
+  const syncAll = () => {
+    const shown = secs.filter((s) => !s.hidden);
+    allBtn.textContent = shown.every((s) => s.open) ? "Close All" : "Open All";
+  };
+  allBtn.addEventListener("click", () => {
+    const open = allBtn.textContent === "Open All";
+    secs.forEach((s) => { s.open = open; });
+    syncAll();
+  });
+  secs.forEach((s) => s.addEventListener("toggle", syncAll));
+  // Search: matches the code (A1), the words, or the link (#p-scan); sections with a match open.
+  let before = null;
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    if (q && !before) before = secs.map((s) => s.open);
+    let any = false;
+    secs.forEach((sec, i) => {
+      let hits = 0;
+      sec.querySelectorAll("a").forEach((a) => {
+        const hit = !q || (a.textContent + " " + a.getAttribute("href")).toLowerCase().includes(q);
+        a.hidden = !hit;
+        hits += hit;
+      });
+      sec.querySelectorAll(".flow-sub").forEach((p) => { p.hidden = !!q; });
+      sec.classList.toggle("is-miss", !!q && !hits);
+      if (q) sec.open = hits > 0;
+      else if (before) sec.open = before[i];
+      if (hits && !sec.hidden) any = true;
+    });
+    if (!q) before = null;
+    flowNav.querySelector("[data-nav-none]").hidden = any;
+    syncAll();
+  });
+  search.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && search.value) { search.value = ""; search.dispatchEvent(new Event("input")); }
+    if (e.key === "Enter") flowNav.querySelector(".flow-sec[open]:not([hidden]) a:not([hidden])")?.click();
+  });
 }
 
 /* ---------- Opening (7 Dec): the spinning logo from the real app, over the first screen; a tap skips it ---------- */
@@ -1151,6 +1220,7 @@ initFamilyForms();
 initTabForms();
 initStoryPlayer();
 initSheetSwipe();
+initFlowNav();
 window.addEventListener("hashchange", render);
 // Run once every deferred script (season.js too) has loaded.
 document.addEventListener("DOMContentLoaded", render);
