@@ -1270,6 +1270,8 @@ button.list-row:active { background: rgba(255, 255, 255, .12); }
 .top-bar-title:focus { outline: none; }
 .top-bar-end { min-width: 34px; flex-shrink: 0; text-align: right; }
 .icon-btn { display: grid; place-items: center; height: 44px; }
+.top-bar-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
+.top-bar-icon[hidden] { display: none; }
 .family-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 0 6px; flex-shrink: 0; }
 .link-btn { font: 500 14px/18px var(--font-title); color: var(--accent); padding: 4px; }
 .avatar-wrap { position: relative; }
@@ -1341,11 +1343,11 @@ button.group-row:active { background: rgba(255, 255, 255, .06); }
 .manage-card { border: 1px solid var(--tt-border-glass-soft); border-radius: 16px; background: var(--tt-glass-light-8); overflow: hidden; flex-shrink: 0; }
 .manage-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; text-align: left; }
 .manage-row + .manage-row { border-top: 1px solid var(--tt-border-default); }
-/* Add a family: clear title / body hierarchy, roomier spacing, medium (44px) buttons so they don't shout. */
+/* Add a family: left-aligned like every other pop-up (9 Dec, May); clear title / body hierarchy, medium (44px) buttons so they don't shout. */
 .add-sheet { align-items: stretch; gap: 0; padding: 10px 20px max(32px, calc(var(--bottom) + 12px)); }
 .add-sheet .connect-grabber { align-self: center; margin-bottom: 20px; }
-.add-title { margin: 0; text-align: center; font: 700 22px/28px var(--font-title); color: #fff; }
-.add-sub { margin: 8px 0 0; padding: 0 8px; text-align: center; font: 400 15px/20px var(--font-body); color: var(--tt-text-secondary); }
+.add-title { margin: 0; text-align: left; font: 700 22px/28px var(--font-title); color: #fff; }
+.add-sub { margin: 8px 0 0; text-align: left; font: 400 15px/20px var(--font-body); color: var(--tt-text-secondary); }
 .add-sheet .btn { height: 44px; font-size: 16px; line-height: 20px; }
 .add-sheet .btn + .btn { margin-top: 8px; }
 

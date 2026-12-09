@@ -605,6 +605,8 @@ const TAB_ENTER = {
     saveSession({ familyView: f.id });
     screen.querySelector("[data-family-title]").textContent = f.name;
     screen.querySelector("[data-family-edit]").hidden = f.role !== "admin";
+    // Members leave from the family screen itself: a Leave icon where admins see Edit (9 Dec, May).
+    screen.querySelector("[data-family-leave]").hidden = f.role === "admin";
     screen.querySelector("[data-family-counts]").textContent = [f.forWhom ? `For ${f.forWhom}` : "", plural(f.members.length, "member"), tvCountText(f)].filter(Boolean).join(" · ");
     // Who's in the family at a glance: up to five faces, then "+N".
     const stackMembers = [...f.members].sort((x, y) => (y.admin ? 1 : 0) - (x.admin ? 1 : 0));
@@ -612,12 +614,12 @@ const TAB_ENTER = {
       + (f.members.length > 5 ? `<span class="member-disc is-stack is-more">+${f.members.length - 5}</span>` : "");
     // TVs: one grouped card, a row per TV with its state, and "Add a TV" at the end.
     screen.querySelector("[data-tv-label]").textContent = f.tvs.length > 1 ? `TVs · ${f.tvs.length}` : "TV";
-    // A paired TV can be named (or renamed) here: "Name it" while it has no name yet.
+    // A paired TV can be named (or renamed) here by tapping its row. No "Name it" button (9 Dec, May): "Not named yet" and a chevron say it.
     screen.querySelector("[data-family-tvs]").innerHTML = f.tvs.map((t, i) => {
       const tag = t.state === "waiting" ? "div" : "button";
       const attrs = tag === "button" ? ` type="button" data-name-tv="${i}" aria-label="${escapeHtml(t.name)}. ${unnamedTv(t) ? "Name this TV" : "Rename this TV"}"` : "";
       const end = tag === "button" && unnamedTv(t)
-        ? `<span class="name-tv-link">Name it</span>`
+        ? `<img src="assets/icon-chevron-right.svg" alt="" width="18" height="18">`
         : `<span class="state-pill ${t.state === "on" ? "is-on" : "is-waiting"}">${t.state === "on" ? "On" : t.state === "off" ? "Off" : "Waiting"}</span>`;
       return `
         <${tag} class="group-row"${attrs}>
@@ -832,7 +834,7 @@ function handleHomeClick(el, e) {
       body: del
         ? `It’s removed for all ${plural(f.members.length, "member")}${f.tvs.length ? ` and ${f.tvs.map((t) => t.name).join(" and ")} ${f.tvs.length > 1 ? "are" : "is"} unpaired` : ""}. This can’t be undone.`
         : "You stop seeing its moments and TV. Ask for the PIN to come back.",
-      action: del ? "Delete family" : "Leave family",
+      action: del ? "Delete Family" : "Leave Family",
       danger: true,
       onConfirm: () => {
         const rest = families().filter((x) => x.id !== f.id);
