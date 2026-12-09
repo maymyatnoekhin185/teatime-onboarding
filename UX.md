@@ -18,7 +18,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 ### Screen map
 | Route | Screen | Goes to |
 |---|---|---|
-| `#tv` | TV · Scan to send photos | QR → A1. "Start from an ad instead" → B1 (via `#ad`, which resets the journey) |
+| `#tv` | TV · Put your family on this TV (8 Dec, client’s words) | QR → A1. "Start from an ad instead" → B1 (via `#ad`, which resets the journey) |
 | `#ad` / `#tvqr` | Entry links, not screens | Set where the journey started, then open B1. `#tvqr` = scanned the small QR on the TV's Home, so sign-in continues to F1 |
 | `#opening` (and the bare link) | The app opens | Plays the opening (see Opening), then A1 sign in. A fresh start, never onto Home (7 Dec, May) |
 | `#a1` / `#b1` | Sign in (A1 / B1 copy) | Apple → Apple sheet · Google → Google sheet · Phone number → C1 · Use email instead → toast "Not in this build yet" (no email screens designed yet) |
@@ -63,7 +63,7 @@ Every frame in the section is built, except the old TV QR screen (kept in Figma 
 | Different TV picked (B5) | Step 1 of the message names that TV's store. |
 | Sharing (set-up, invite) | Phone share sheet. Closing it keeps you where you are. Where sharing isn't available the text is copied and a toast says so. |
 | Picker over 10 | Toast "Up to 10 photos or videos per moment" (Figma Toast default). |
-| Outside v2.1 | Feed actions, nav tabs, albums, camera, switching group, "Got a code from family?" → toast "Not in this build yet: …". |
+| Outside v2.1 | Feed actions, nav tabs, albums, camera, switching group, "Enter a Code from Family" on the TV (was "Got a code from family?") → toast "Not in this build yet: …". |
 | Slow network | Dark background from first paint. Photos load only when their screen opens; tiles keep their size. |
 | Keyboard / screen reader | Each screen moves focus to its heading, forms to their first field. Sheets close with Esc. Visible focus ring. |
 | Reduced motion | Sheets, notification and press feedback don't animate. |

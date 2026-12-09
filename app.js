@@ -87,7 +87,7 @@ function setupText({ who, tv }) {
   return {
     title: name ? `Send this to ${name}` : "Send the set-up",
     greeting: `${name ? name + ", I" : "I"} have put 100 of our photos on TeaTime for your TV.`,
-    steps: [`1. On your TV, open the ${store} and search TeaTime.`, "2. Open it and choose Got a code.", "3. Type 7351"],
+    steps: [`1. On your TV, open the ${store} and search TeaTime.`, "2. Open it and choose Enter a Code from Family.", "3. Type 7351"],
     sign: `${loadSession().first || "Me"} x`,
     waiting: `Waiting for ${name ? name + "’s" : "their"} TV`,
     connectedLabel: `${name ? name + "’s" : "Their"} TV on`,
