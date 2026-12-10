@@ -221,7 +221,7 @@ function slideMarkup(m, i, f) {
   const mine = isMineMoment(m);
   const caption = m.caption
     ? `<p class="caption">${escapeHtml(m.caption)}</p>`
-    : mine ? `<button class="caption" type="button" data-todo="Adding a caption">${m.kind === "bulk" ? "Three months in one go — add a caption" : "Add a caption"}</button>` : "";
+    : mine ? `<button class="caption" type="button" data-edit-moment>${m.kind === "bulk" ? "Three months in one go — add a caption" : "Add a caption"}</button>` : "";
   const shown = Math.min(photos.length, 12);
   return `
     <article class="moment-slide" data-moment="${m.id}" aria-label="${escapeHtml(m.author)}, ${n} photos" aria-roledescription="moment">
@@ -239,12 +239,12 @@ function slideMarkup(m, i, f) {
       ${n > 1 ? `<span class="pagination${n <= 3 ? " dots-3" : ""}" data-dots aria-hidden="true"></span>` : ""}
       <div class="action-rail">
         <button type="button" data-like aria-pressed="${!!m.liked}"><span class="rail-heart" aria-hidden="true"></span><span data-like-count>${(m.likes || 0) + (m.liked ? 1 : 0)}</span><span class="sr-only"> likes</span></button>
-        <button type="button" aria-label="Comments" data-todo="Comments"><img src="assets/icon-message-circle.svg" alt=""></button>
+        <button type="button" aria-label="Comments" data-comments><img src="assets/icon-message-circle.svg" alt="">${commentCount(m) ? `<span>${commentCount(m)}</span>` : ""}</button>
         <button type="button" data-save><img src="assets/icon-download.svg" alt="">Save</button>
         <button type="button" aria-label="More" data-more><img src="assets/icon-more-horizontal.svg" alt=""></button>
       </div>
       <div class="caption-panel">
-        <div class="author-row">
+        <div class="author-row"${!mine && m.kind === "family" && f?.members?.some((x) => `${x.first} ${x.last}`.trim() === m.author) ? ` role="button" tabindex="0" data-person="${escapeHtml(m.author)}"` : ""}>
           <span class="avatar-ring">${mine && loadSession().provider ? `<img src="assets/avatar-me.png" alt="">` : `<span class="avatar-initial">${escapeHtml(m.author[0] || "?")}</span>`}</span>
           <span class="author"><span class="author-name">${escapeHtml(m.author)}</span><span class="author-meta">${escapeHtml(m.meta)}</span></span>
         </div>
@@ -290,7 +290,7 @@ function renderHome(route, screen) {
   screen.querySelector("[data-group-toggle]").hidden = false;
 
   // Feed or empty state (Community: the care community's posts, or the locked note while it's pending)
-  const moments = view === "community" ? (care.communityStatus === "linked" ? communityPosts(care) : []) : f?.moments || [];
+  const moments = (view === "community" ? (care.communityStatus === "linked" ? communityPosts(care) : []) : f?.moments || []).filter((m) => !isHiddenMoment(m));
   const feed = screen.querySelector("[data-feed]");
   screen.classList.toggle("is-empty", !moments.length);
   screen.querySelector("[data-home-empty]").hidden = !!moments.length || view === "community";
@@ -489,6 +489,13 @@ function openOverlay(name, fill) {
   layer.querySelector("button")?.focus({ preventScroll: true });
 }
 
+// Hidden on this phone only (Hide, Report): a moment, everything from a person, or from a care community.
+function isHiddenMoment(m) {
+  const h = loadSession().hidden || {};
+  return (h.moments || []).includes(m.id) || (h.people || []).includes(m.author) || (h.communities || []).includes(m.author);
+}
+const commentCount = (m) => (typeof commentsFor === "function" ? commentsFor(m).reduce((n, c) => n + 1 + (c.replies || []).length, 0) : 0);
+
 function momentById(id) {
   return currentFamily()?.moments.find((m) => m.id === id);
 }
@@ -529,11 +536,12 @@ function paintSaveSheet(layer, total) {
 }
 
 let confirmAction = null;
-function confirmSheet({ title, body, action, danger, onConfirm }) {
+function confirmSheet({ title, body, action, danger, cancel = "Cancel", onConfirm }) {
   confirmAction = onConfirm;
   openOverlay("confirm", (layer) => {
     layer.querySelector("[data-confirm-title]").textContent = title;
     layer.querySelector("[data-confirm-body]").textContent = body;
+    layer.querySelector("[data-confirm-no]").textContent = cancel;
     const yes = layer.querySelector("[data-confirm-yes]");
     yes.textContent = action;
     yes.classList.toggle("btn-danger", !!danger);
@@ -639,7 +647,7 @@ const TAB_ENTER = {
     const shown = expanded ? sorted : sorted.slice(0, 4);
     screen.querySelector("[data-members-label]").textContent = `Members · ${f.members.length}`;
     screen.querySelector("[data-family-members]").innerHTML = shown.map((m) => `
-      <button class="group-row" type="button" data-todo="Member details">
+      <button class="group-row" type="button" data-person="${escapeHtml(`${m.first} ${m.last}`.trim())}"${m.isMe ? " data-person-me" : ""}>
         <span class="member-avatar">${memberDisc(m)}${m.admin ? `<span class="admin-badge" title="Admin"><img src="assets/icon-star.svg" alt="" width="10" height="10"></span>` : ""}</span>
         <span class="row-text"><span class="row-title">${escapeHtml(`${m.first} ${m.last}`.trim())}${m.isMe ? ` <span class="you-tag">(You)</span>` : ""}</span>
           <span class="row-sub">${[m.rel, m.admin ? "Admin" : "", (momentsBy(f, m) ? plural(momentsBy(f, m), "moment") : "No moments yet")].filter(Boolean).join(" · ")}</span></span>
@@ -682,7 +690,7 @@ const TAB_ENTER = {
     screen.querySelector("[data-notifications-list]").innerHTML = groups.filter(([, l]) => l.length).map(([label, l]) => `
       <p class="list-label">${label}</p>
       ${l.map((e) => `
-        <div class="note-row${e.unread ? " is-unread" : ""}"${e.go === "f4" ? (lockedCount() ? " data-unlock role=\"button\" tabindex=\"0\"" : "") : e.go ? ` data-go="${e.go}" role="button" tabindex="0"` : ""}>
+        <div class="note-row${e.unread ? " is-unread" : ""}" data-event="${e.id || ""}"${e.go === "f4" ? (lockedCount() ? " data-unlock role=\"button\" tabindex=\"0\"" : "") : e.go ? ` data-go="${e.go}" role="button" tabindex="0"` : ""}>
           ${e.icon ? `<span class="note-icon"><span class="mask-icon" style="--icon:url(assets/icon-${e.icon}.svg)"></span></span>` : `<span class="avatar-disc">${escapeHtml((e.who || "T")[0])}</span>`}
           <span class="note-text">${e.tag ? `<span class="note-tag">${escapeHtml(e.tag)}</span>` : ""}<span class="note-body">${e.text}</span><span class="note-time">${e.ago || timeAgo(e.at)}</span></span>
           ${e.thumb ? `<img class="note-thumb" src="${photoSrc(e.thumb)}" alt="">` : ""}
@@ -794,7 +802,7 @@ function handleHomeClick(el, e) {
       toast(`Shared to ${other.name}`);
     } else if (act === "delete") {
       confirmSheet({
-        title: "Delete this moment?", body: "It comes off the TV and out of everyone’s feed. This can’t be undone.", action: "Delete moment", danger: true,
+        title: "Delete this moment?", body: `It will be removed from the feed and from ${tvOnList(currentFamily())[0]?.name || "the TV"} for everyone in ${currentFamily()?.name || "the family"}.`, action: "Delete", cancel: "Keep It", danger: true,
         onConfirm: () => {
           const f = currentFamily();
           updateFamily(f.id, (fam) => ({ moments: fam.moments.filter((m) => m.id !== id) }));

@@ -19,6 +19,8 @@
   <script src="season.js" defer></script>
   <script src="live.js" defer></script>
   <script src="ai-upload.js" defer></script>
+  <script src="screens-more.js" defer></script>
+  <script src="moments-more.js" defer></script>
 </head>
 <body data-route="tv">
 
@@ -131,7 +133,54 @@
     </details>
 
     <details class="flow-sec">
-      <summary><span class="flow-sec-num">9</span>Live<span class="flow-sec-note">after 14 Dec</span></summary>
+      <summary><span class="flow-sec-num">9</span>Profile</summary>
+      <a href="#profile"><span class="nav-code">P1</span>My profile</a>
+      <a href="#edit-profile"><span class="nav-code">P9</span>Edit profile</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-waiting"><span class="nav-code">P2</span>Moments waiting to send</a>
+      <a class="is-start" href="#p-no-family"><span class="nav-code">P4</span>No family yet</a>
+      <a class="is-start" href="#p-person"><span class="nav-code">O5</span>Admin opens Tom’s profile</a>
+      <a class="is-start" href="#p-person-two"><span class="nav-code">O6b</span>Remove Tom: two families</a>
+      <a class="is-start" href="#p-person-error"><span class="nav-code">O10</span>Tom’s profile, could not load</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">10</span>Settings</summary>
+      <a href="#settings"><span class="nav-code">S1</span>Settings</a>
+      <a href="#tvs"><span class="nav-code">TV1</span>TVs</a>
+      <a href="#account"><span class="nav-code">S2</span>Account settings</a>
+      <a href="#email"><span class="nav-code">S2a</span>Email address</a>
+      <a href="#password"><span class="nav-code">S2c</span>Change password</a>
+      <a href="#who-sees"><span class="nav-code">S2d</span>Who can see my moments</a>
+      <a href="#notif-settings"><span class="nav-code">S3</span>Notifications</a>
+      <a href="#feedback"><span class="nav-code">S4</span>Help us improve</a>
+      <a href="#about"><span class="nav-code">S5</span>About TeaTime</a>
+      <a href="#privacy"><span class="nav-code">PV1</span>Your privacy choices</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-settings-two"><span class="nav-code">TV1</span>Two families’ TVs</a>
+      <a class="is-start" href="#p-settings-care"><span class="nav-code">S1c</span>Care community member</a>
+      <a class="is-start" href="#p-privacy"><span class="nav-code">PV1</span>New account: privacy first</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">11</span>Moment actions</summary>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-edit"><span class="nav-code">ED1</span>Edit my moment</a>
+      <a class="is-start" href="#p-rail-others"><span class="nav-code">MS2</span>Others’ moments: comments, report, hide</a>
+      <a class="is-start" href="#p-share-three"><span class="nav-code">SH1</span>Three families: share to another</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">12</span>New moment</summary>
+      <a href="#picker"><span class="nav-code">U1</span>Picker and albums</a>
+      <a href="#camera"><span class="nav-code">U2</span>Camera</a>
+      <p class="flow-sub">Start as</p>
+      <a class="is-start" href="#p-share-three"><span class="nav-code">M1</span>Choose families</a>
+      <a class="is-start" href="#p-save-later"><span class="nav-code">S3</span>No free uploads: save for later</a>
+    </details>
+
+    <details class="flow-sec">
+      <summary><span class="flow-sec-num">13</span>Live<span class="flow-sec-note">after 14 Dec</span></summary>
       <a class="is-start" href="#p-live">Lisa starts watching</a>
       <a class="is-start" href="#p-live-chat">Live screen, mid-chat</a>
       <a href="#live-end">Lisa stopped watching</a>
@@ -1080,7 +1129,7 @@
         <h2 id="confirm-title" class="confirm-title" data-confirm-title></h2>
         <p id="confirm-body" class="body-small" data-confirm-body></p>
         <button class="btn btn-danger" type="button" data-confirm-yes></button>
-        <button class="btn btn-tertiary" type="button" data-overlay-close>Cancel</button>
+        <button class="btn btn-tertiary" type="button" data-overlay-close data-confirm-no>Cancel</button>
       </div>
     </div>
 

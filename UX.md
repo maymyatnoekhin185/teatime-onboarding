@@ -1,7 +1,7 @@
 # TeaTime — UX spec
 
 ## Onboarding v2.1
-Source: Figma `Uk1zH52TS6WFucHkYVFKJY`, section `13871:2156` ("ONBOARDING v2.1", updated 18 Nov) and the flowchart `13903:5026` ("Onboarding v2.1 — flow, updated 17 Nov").
+Source: Figma `Uk1zH52TS6WFucHkYVFKJY`, section `13871:2156` ("ONBOARDING · one row per stage", rearranged 9 Dec: one row per stage in journey order, each screen once, as in the review menu; was one row per journey) and the flowchart `13903:5026` ("Onboarding v2.1 — flow, updated 17 Nov").
 No welcome screen. Straight after sign-in the person names their family (E1), pre-filled from their surname, or joins one that already exists.
 
 Seven journeys (one row each in Figma) plus the detail screens they share:
@@ -338,3 +338,33 @@ The TV side lives in the TV repo (`UX.md` → "Live / watch together"). Live sta
 
 ### Review links
 `#p-live` (Lisa starts watching: the notification arrives on Home) · `#p-live-chat` (Live screen mid-chat: Ed has said hi, Lisa reacted to yours) · `#live-end` (Lisa stops watching: ended state) · `#live` (the Live screen as it is).
+
+## The rest of the v2 screens (10 Dec, from the Figma page "May - Design Uplift Version 2")
+Every Figma screen that wasn't in the prototype yet is now built and connected (local only until pushed). Code: `screens-more.js` (Profile extras, Settings, Notifications options, Privacy) and `moments-more.js` (moment actions, New moment extras, camera, albums). Demo only: nothing leaves the phone.
+
+| Where | What happens |
+|---|---|
+| Profile | Pencil badge → **Edit profile** (P9): name field, Change Photo sheet (Take a Photo → camera · Choose from Library · Remove Photo · Cancel); Save lights up once something changed → back + "Profile updated". Gear → **Settings**. Locked moments show "N moments waiting until the family subscribes · Send Now" (P2/P7); tapping the line shows only those (P6), the chip's × undoes it. No family (P4): "No family yet · Add" and "Create or Join a Family". |
+| Someone else's profile (O1–O10) | From a member row on the family screen, or a current member's name on a moment. Families you share, their moments, "No moments from Tom yet". An admin sees one remove icon (no ⋯): one family you run → "Remove Tom from The Johnsons?" (Remove Tom / Keep Tom); two or more → tick one or more families (all ticked to start; "Remove Tom from 2 Families"). After: the family screen + toast. Your own row opens your profile. |
+| Settings (S1) | Family & TV (Connect to TV → TVs list, or Which TV when there's none · My families · Notifications) · Account (Edit profile · Account settings · Subscription → the paywall) · Support (Help us improve · About) · Log Out (confirm: Log Out / Stay Logged In → sign in). Care member: the room TV and the care community instead, "Included · {home} pays". |
+| Account settings (S2) | Email address → new email → 6-digit code with a resend countdown → "Email updated" · Change password (Save Password at 8+ characters and matching; "Forgotten Your Password?" → toast) · Who can see my moments (3 choices, saved on tap) · Analytics and crash reports → Privacy choices · Delete Account (confirm: Delete My Account / Keep My Account → sign in). |
+| Notifications settings (S3) | Switches by group: about the TV (seen, offline, Live), the family, the plan. Kept for the session. |
+| Help us improve / About (S4, S5) | Kind chips, message, optional screenshot; Send Feedback → "Thanks, we’ve got it" → Done. About: legal links (open in the browser), Rate, Share TeaTime with a Friend. |
+| TVs (TV1–TV5) | Every family's TVs with On / Off / Waiting. Admin: tap a TV → Rename This TV (the name sheet) or Unpair This TV (confirm: Unpair / Keep It Connected → toast); Add Another TV → Which TV. In a family you don't run the rows only say "Only an admin can change this TV". |
+| Notifications (NT2, NT5, NT9) | ⋯ → Mark All as Read · Clear All (confirm: Clear All / Keep Them) · Notification Settings. Press and hold (or right-click) a row → Mark as Read · Open the Moment (or See Plans, Name Them, Open the TV) · Delete This Notification. |
+| Privacy choices (PV1–PV3) | **Once, before the first Home of a new account** (signing in starts one), and from Account settings. Both switches on; Turn Off Both (hidden once both are off, the button then reads "Continue Without Sharing"); Save and Continue → Home + "Your privacy choices have been saved." |
+| More sheet (MS1–MS2) | Your moment: Save to Phone · Edit Moment · Share to Another Family (off with "You’re in one family" when there's one) · Copy Link · Unlock Moment (locked, admin only) · Delete Moment (confirm: Delete / Keep It). Someone else's: Save to Phone · Copy Link · Report · Hide. |
+| Save (SV0–SV3) | First save asks "Allow TeaTime to Add to Your Photos?" once. One photo saves straight away; several open the pick-what-to-keep sheet. |
+| Edit moment (ED1–ED3) | Big preview, thumbnails with × (at least one stays) and +, caption, the family (can't change). Save Changes once something changed → Home + "Moment updated". Also from "Add a caption" on your moment. |
+| Share to another family (SH1–SH3) | Families that already have it are ticked and dimmed ("Already shared"); pick the rest; "Share to Aunty Rose’s" / "Share to 2 Families"; with no free uploads the copy there waits (locked). All shared → "Done". |
+| Hide (HD1–HD4) | A centred card: Hide This Moment · Hide All Moments from Sarah (or Hide All from the care home) · Cancel. Toast with **Undo** for 5 s. On this phone only. |
+| Report (RP1–RP3) | Reason list (private; "call 000 first") → optional note with the reason and Change → Send Report → thanks, with "Also Hide Bev’s Moments". The reported moment leaves their feed while it's checked. |
+| Comments (CM0–CM6) | The comment icon shows the count. Sheet: name · time, the comment, heart with count, Reply, View N Replies (threads fold). Reply fills "@Name" with a "Replying to" strip. Send appears once there's text; the new comment lands at the bottom, "Just now". Empty: "No comments yet". |
+| New moment (M1–M3, S1, S3, S4) | In two or more families, Sharing to opens "Choose one or more families" (each with members and plan / free uploads left / will wait). Several → "2 families · 1 will get it now · 1 will wait to send" and "Shared to 2 families" after. Last free upload says so. No free uploads anywhere → the button reads **Save for Later** → "Saved · waiting to send" (Send Now / Keep It Locked for Now). A family on its own plan never waits. |
+| Camera (U2, U2v, U2r) | From the camera tile on the picker, or Take a Photo on Edit profile. Flash (Auto/On/Off), flip, Photo/Video. Tap = photo; hold or Video = recording with a timer (up to 60 s), tap to stop. Review: "Saved to your phone as well", Retake / Use Photo (or Use Video). |
+| Albums (U1 v2a+) | Recents ▾ on the picker → albums with counts; picking one changes the grid. |
+
+**Not built (no design yet):** email sign-in, "Settings › Hidden" to undo old hides, the family photo on Edit family, picking one photo at a time, invite links, typing a family code on the TV (TV side).
+
+### Review links
+`#p-waiting` · `#p-no-family` · `#p-person` · `#p-person-two` · `#p-person-error` · `#settings` · `#p-settings-two` · `#p-settings-care` · `#p-privacy` · `#p-rail-others` · `#p-share-three` · `#p-edit` · `#p-save-later` · `#camera` (all in the review menu, sections 9–12).
